@@ -8,6 +8,7 @@ using BioAlgorithm.Data.HittingSet.Data;
 using HittingSet.Data.Contract;
 using BioAlgorithmViewModel.HittingSet.Messages;
 using BioAlgorithm.Services.HittingSet;
+using BioAlgorithm.Services.Contract;
 
 namespace BioAlgorithmViewModel.HittingSet
 {
@@ -335,7 +336,7 @@ namespace BioAlgorithmViewModel.HittingSet
             ExecutionState = "Test calculation running...";
             testIsomorphismEnable = false;
 
-            HittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
+            IHittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             string error = await hittingSetService.TestIsomorphismAsync(string.Empty,
                 SelectedInputItem.Dimension,
                 SelectedInputItem.NumberOfSet,
@@ -367,7 +368,7 @@ namespace BioAlgorithmViewModel.HittingSet
             ExecutionState = "Test calculation running...";
             testIsomorphismEnable = false;
 
-            HittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
+            IHittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             string error = await hittingSetService.TestIsomorphismAsync(string.Empty,
                 SelectedInputItem.Dimension,
                 SelectedInputItem.NumberOfSet,

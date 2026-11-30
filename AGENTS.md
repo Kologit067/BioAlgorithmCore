@@ -1,32 +1,56 @@
 # AGENTS.md
 
-## Обзор проекта и стек
-- **Платформа:** .NET 8 (Windows Desktop) / C# 12
-- **UI-фреймворк:** WPF (Windows Presentation Foundation)
-- **Архитектура:** Строгий MVVM (используется CommunityToolkit.Mvvm)  при написании нового кода
-- **DI-контейнер:** Microsoft.Extensions.DependencyInjection
+## Что это за проект
 
-## Команды сборки и проверки
-Перед завершением любой задачи агент обязан убедиться, что проект собирается и тесты проходят:
-- **Сборка:** `dotnet build --configuration Debug`
-- **Запуск тестов:** `dotnet test`
-- **Форматирование:** `dotnet format --verify-no-changes`
+Проект посвящён исследованию задачи дискретной оптимизации Hitting Set (множество представителей). В нём разрабатываются и запускаются алгоритмы на различных входных данных, результаты вычислений сохраняются в базе данных, а WPF-интерфейс по MVVM предоставляет средства для запуска алгоритмов и работы с результатами.
 
-## Архитектурные правила (WPF & MVVM)
-- **Code-behind (`.xaml.cs`):** Должен оставаться максимально пустым. Разрешается только вызов `InitializeComponent()` и логика, жестко привязанная к UI-анимациям или фокусу. Вся бизнес-логика и обработка событий выносятся в `ViewModel` через команды (`[RelayCommand]`).
-- **Свойства и привязки:** Для уведомлений об изменениях использовать source generators из `CommunityToolkit.Mvvm` (`[ObservableProperty]`), а не ручную реализацию `INotifyPropertyChanged`. (при написании нового кода)
-- **Асинхронность:** Никогда не использовать `.Result` или `.Wait()` в UI-потоке во избежание deadlock. Для фоновых задач использовать `async Task` и при необходимости обновлять UI через `Application.Current.Dispatcher`.
-- **XAML-разметка:** Использовать `StaticResource` для статических стилей и кистей, `DynamicResource` — только для меняющихся тем оформления. Избегать жестко заданных размеров (`Width`/`Height`), отдавать предпочтение `Grid` и `StackPanel`.
+## Текущая цель
 
-## Структура solution
-- `Presentation/Views project BioAlgorithm.Core.csproj` — XAML-окна и UserControl'ы.
-- `Presentation/ViewModels project BioAlgorithmViewModel.csproj`  — классы логики представлений.
-- `/Models` — доменные модели и DTO.
-- `/Services project BioAlgorithm.Services.csproj` — работа с API, файловой системой и диалоговыми окнами.
-- `/Data project BioAlgorithm.Data.csproj` — работа с БД.
-- `/Resources` — словари ресурсов (`ResourceDictionary`), стили и конвертеры (`IValueConverter`).
+- Главная цель: разработать эффективные алгоритмы Hitting Set, подтвердить их эффективность экспериментами, сравнивать решения на различных входных данных и предоставить удобную WPF-систему для запуска и анализа вычислений.
+- Сейчас работаем над: рефакторингом `Services/BioAlgorithm.Services/BioAlgorithm.Services.csproj`; все обращения к классам этого проекта извне должны выполняться через интерфейсы из контрактного проекта.
+- Готово считается, когда: для классов `BioAlgorithm.Services` не остаётся внешних обращений напрямую, все нужные контракты выражены интерфейсами, а решение собирается без ошибок.
 
-## Ограничения и запреты
-- **Не устанавливать сторонние NuGet-пакеты** без предварительного согласования.
-- **Не изменять** файлы конфигурации сборки (`.csproj`, `Directory.Build.props`) без явного запроса.
-- **Не создавать** зависимости от `System.Windows` (UI-типов) внутри папок `/ViewModels` и `/Services` — для диалогов и уведомлений использовать интерфейсы сервисов.
+## Стек
+
+- ОС: Windows.
+- Технологии: .NET 8, WPF, MVVM, MSSQL, ADO.NET.
+- Как запустить локально: настроить доступ к MSSQL в локальной конфигурации, затем открыть `BioAlgorithm.Core.sln` в Visual Studio или выполнить `dotnet run --project BioAlgorithm.Core/BioAlgorithm.Core.csproj` из корня репозитория.
+
+## Область текущих работ
+
+Не анализировать и не изменять без отдельного запроса следующие проекты, не относящиеся к текущим задачам:
+
+- `Algorithm/Exponential/DNAMapping/DNAMapping.csproj`
+- `Algorithm/Exponential/FindingRegulatoryMotifs/FindingRegulatoryMotifs.csproj`
+- `Algorithm/Polynomial/Sorting/CompareSort/CompareSort.csproj`
+- `Algorithm/Polynomial/Strings/ExactStringCompare/ExactStringCompare.csproj`
+- `BioAlgorithm.API/BioAlgorithm.API.csproj`
+
+## Правила работы
+
+- Перед изменениями сначала кратко объясни план.
+- Не переписывай весь проект без необходимости.
+- Не удаляй файлы, если пользователь явно не попросил.
+- После изменений скажи, какие файлы изменены и как проверить результат.
+- Если задача неясна — задай 1-3 конкретных вопроса.
+
+## Запреты и безопасность
+
+- Не записывай API-ключи, пароли, токены в `AGENTS.md`, `wiki/` или `sessions/`.
+- Секреты — только в `.env` (и `.env` должен быть в `.gitignore`).
+- Не отправляй приватные данные во внешние сервисы без разрешения пользователя.
+- Не ломай существующую схему MSSQL и не удаляй накопленные результаты экспериментов.
+
+## Память проекта
+
+- Журнал работ: `wiki/log.md`
+- Решения: `wiki/decisions.md`
+- Последний handoff: самый свежий файл в `sessions/`
+
+## Ритуал handoff
+
+В конце каждой сессии:
+
+1. Обнови файл `sessions/YYYY-MM-DD-topic-handoff.md`.
+2. Добавь одну короткую запись в `wiki/log.md`.
+3. Укажи следующий конкретный шаг.

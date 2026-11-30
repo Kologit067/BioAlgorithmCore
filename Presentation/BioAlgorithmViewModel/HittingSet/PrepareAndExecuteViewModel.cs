@@ -4,6 +4,7 @@ using BioAlgorithmViewModel.Common;
 using System.Collections.ObjectModel;
 using BioAlgorithmViewModel.HittingSet.Messages;
 using BioAlgorithm.Services.HittingSet;
+using BioAlgorithm.Services.Contract;
 using BioAlgorithm.Core.HittingSet;
 
 namespace BioAlgorithmViewModel.HittingSet
@@ -124,7 +125,7 @@ namespace BioAlgorithmViewModel.HittingSet
             ExecutionState = "Task running...";
             ExecuteAlgorithmEnable = false;
 
-            HittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
+            IHittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             if (Dimension.HasValue && NumberOfSet.HasValue)
             {
                 var selectedAlgoriths = AlgorithmItems.Where(a => a.IsSelected).Select(a => (a.Algorithm, a.AlgorithmDetail)).ToList();

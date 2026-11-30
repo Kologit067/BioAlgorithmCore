@@ -1,5 +1,6 @@
 ﻿using BioAlgorithm.Data.HittingSet.Data;
 using BioAlgorithm.Services.HittingSet;
+using BioAlgorithm.Services.Contract;
 using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.HittingSet.Messages;
 using System.Windows.Input;
@@ -83,7 +84,7 @@ namespace BioAlgorithmViewModel.HittingSet
             ExecuteTaskEnable = false;
             string error;
 
-            HittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
+            IHittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             if (Dimension.HasValue && NumberOfSet.HasValue)
             {
                 switch(KindOfInputTask)

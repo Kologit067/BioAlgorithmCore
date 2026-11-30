@@ -2,13 +2,14 @@
 using HittingSetTest.Base;
 using StatisticsStorage.Accumulators;
 using StatisticsStorage.Savers;
+using BioAlgorithm.Services.Contract;
 
 namespace BioAlgorithm.Services.HittingSet
 {
     //--------------------------------------------------------------------------------------
     // class HittingSetAlgorithmRunner
     //--------------------------------------------------------------------------------------
-    public class HittingSetAlgorithmRunner : EnumerateHittingSetTestBase
+    public class HittingSetAlgorithmRunner : EnumerateHittingSetTestBase, IHittingSetAlgorithmRunner
     {
         protected List<HittingSetStatisticAccumulator> _statisticAccumulators;
 

@@ -2,6 +2,7 @@
 using BioAlgorithm.Data.Contract.HittingSet.Data.Contract;
 using BioAlgorithm.Data.HittingSet.Data;
 using BioAlgorithm.Services.HittingSet;
+using BioAlgorithm.Services.Contract;
 using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.HittingSet.Messages;
 using HittingSet.Data.Contract;
@@ -109,7 +110,7 @@ namespace BioAlgorithmViewModel.HittingSet
             string error;
 
             string? result = null;
-            HittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
+            IHittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             switch (deleteAlgorithmInputType)
             {
                 case DeleteAlgorithmInputTypeEnum.Algorithm:
