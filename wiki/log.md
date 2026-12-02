@@ -4,6 +4,8 @@
 
 ## 2026-11-30
 
+ViewModel Hitting Set освобождены от прямых обращений к репозиторию; доступ к данным идёт через `IHittingSetService`, сборка успешна.
+
 Добавлены контракты для всех классов `BioAlgorithm.Services`; ViewModel переведены на `IHittingSetService`.
 
 ## 2026-11-27

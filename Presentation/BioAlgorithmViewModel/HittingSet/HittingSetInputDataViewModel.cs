@@ -4,11 +4,10 @@ using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.Mappings;
 using BioAlgorithmViewModel.HittingSet.Utility;
 using BioAlgorithm.Data.Contract.HittingSet.Data.Contract;
-using BioAlgorithm.Data.HittingSet.Data;
 using HittingSet.Data.Contract;
 using BioAlgorithmViewModel.HittingSet.Messages;
-using BioAlgorithm.Services.HittingSet;
 using BioAlgorithm.Services.Contract;
+using BioAlgorithm.Data.Contract.Enums;
 
 namespace BioAlgorithmViewModel.HittingSet
 {
@@ -237,7 +236,7 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public HittingSetInputDataViewModel(HittingSetRepository hittingSetRepository) : base(hittingSetRepository)
+        public HittingSetInputDataViewModel(IHittingSetService hittingSetService) : base(hittingSetService)
         {
             InputDataList = new ObservableCollection<HittingSetInputDao>();
             InputDataSortItems = new List<string>()
@@ -273,37 +272,12 @@ namespace BioAlgorithmViewModel.HittingSet
             refreshHittingSetAlgorithmGroupEnable = false;
 
             InputDataList.Clear();
-            int taskTypeFilter = 0;
-            if (TaskTypeFilter1)
-                taskTypeFilter = taskTypeFilter | 1;
-            if (TaskTypeFilter2)
-                taskTypeFilter = taskTypeFilter | 2;
-            if (TaskTypeFilter4)
-                taskTypeFilter = taskTypeFilter | 4;
-            if (TaskTypeFilter8)
-                taskTypeFilter = taskTypeFilter | 8;
-            if (TaskTypeFilter16)
-                taskTypeFilter = taskTypeFilter | 16;
-            if (TaskTypeFilter32)
-                taskTypeFilter = taskTypeFilter | 32;
-
-            int greedyComparisonFilter = 0;
-            if (greedyImproveRDFilter)
-                greedyComparisonFilter = greedyComparisonFilter | 1;
-            if (greedyImproveFilter)
-                greedyComparisonFilter = greedyComparisonFilter | 2;
-            if (GreedyRelationFilter)
-                greedyComparisonFilter = greedyComparisonFilter | 4;
-            if (GreedySimpleFilter)
-                greedyComparisonFilter = greedyComparisonFilter | 8;
 
             HittingSetPerfomanceFilter? hittingSetPerfomanceFilterDto = HittingSetFilter.Map();
-            if (hittingSetPerfomanceFilterDto != null)
-            {
-                hittingSetPerfomanceFilterDto.TaskTypeFilter = taskTypeFilter;
-                hittingSetPerfomanceFilterDto.GreedyComparisonFilter = greedyComparisonFilter;
-            }
-            List<HittingSetInputDao> items = await hittingSetRepository.GetHittingSetInputsAsync(hittingSetPerfomanceFilterDto, SelectedInputDataSort);
+            List<HittingSetInputDao> items = await hittingSetService.GetHittingSetInputsAsync(hittingSetPerfomanceFilterDto,
+            TaskTypeFilter1, TaskTypeFilter2, TaskTypeFilter4, TaskTypeFilter8, TaskTypeFilter16, TaskTypeFilter32,
+            greedyImproveRDFilter, greedyImproveFilter, GreedyRelationFilter, GreedySimpleFilter, SelectedInputDataSort);
+
             foreach (HittingSetInputDao item in items)
                 InputDataList.Add(item);
             TotalNumberRows = items.Count;
@@ -336,7 +310,6 @@ namespace BioAlgorithmViewModel.HittingSet
             ExecutionState = "Test calculation running...";
             testIsomorphismEnable = false;
 
-            IHittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             string error = await hittingSetService.TestIsomorphismAsync(string.Empty,
                 SelectedInputItem.Dimension,
                 SelectedInputItem.NumberOfSet,
@@ -368,7 +341,6 @@ namespace BioAlgorithmViewModel.HittingSet
             ExecutionState = "Test calculation running...";
             testIsomorphismEnable = false;
 
-            IHittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             string error = await hittingSetService.TestIsomorphismAsync(string.Empty,
                 SelectedInputItem.Dimension,
                 SelectedInputItem.NumberOfSet,

@@ -1,5 +1,5 @@
 ﻿using System.Windows.Input;
-using BioAlgorithm.Data.HittingSet.Data;
+using BioAlgorithm.Services.Contract;
 using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.Mappings;
 using BioAlgorithmViewModel.HittingSet.Messages;
@@ -12,7 +12,7 @@ namespace BioAlgorithmViewModel.HittingSet
     //----------------------------------------------------------------------------------------------------------------------
     public abstract class HittingSetBaseViewModel : ViewModelBase
     {
-        protected readonly HittingSetRepository hittingSetRepository;
+        protected readonly IHittingSetService hittingSetService;
         //----------------------------------------------------------------------------------------------------------------------
         private int totalNumberRows;
         public int TotalNumberRows
@@ -42,9 +42,9 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public HittingSetBaseViewModel(HittingSetRepository hittingSetRepository)
+        public HittingSetBaseViewModel(IHittingSetService hittingSetService)
         {
-            this.hittingSetRepository = hittingSetRepository;
+            this.hittingSetService = hittingSetService;
             HittingSetFilter = new HittingSetFilterViewModel();
             HittingSetFilter.Top = 1000;
         }

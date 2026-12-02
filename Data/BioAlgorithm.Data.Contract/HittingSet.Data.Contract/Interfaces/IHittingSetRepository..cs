@@ -5,12 +5,14 @@ namespace BioAlgorithm.Data.Contract.HittingSet.Data.Contract.Interfaces
     public interface IHittingSetRepository
     {
         Task<string> DeleteHittingSetAlgorithmGroupAsync(HittingSetAlgorithmGroupDimension selectedAlgorithmGroup);
+        Task<string> DeleteHittingSetInputGroupAsync(HittingSetInputGroup selectedAlgorithmGroup);
 
         Task<string> DeleteAsync(string algorithm, int? numberOfSet = null, int? dimension = null, decimal? step = null);
 
 
         Task<string> DeleteHittingSetAlgorithmAsync(HittingSetAlgorithmGroup selectedAlgorithm);
         Task<List<HittingSetAlgorithmGroupDimension>> GetHittingSetAlgorithmGroupDimensionsAsync(string algorithmGroupListSort);
+        Task<List<HittingSetInputGroup>> GetHittingSetInputGroupAsync(string algorithmGroupListSort);
 
 
         Task<List<HittingSetAlgorithmGroup>> GetAlgorithmsAsync();

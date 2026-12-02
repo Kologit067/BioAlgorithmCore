@@ -16,7 +16,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Data\BioAlgorithm.Data.Contract\BioAlgorithm.Data.Contract.csproj" />
-    <ProjectReference Include="..\..\Data\BioAlgorithm.Data\BioAlgorithm.Data.csproj" />
     <ProjectReference Include="..\..\Services\BioAlgorithm.Services\BioAlgorithm.Services.csproj" />
     <ProjectReference Include="..\BioAlgorithmModel\BioAlgorithmModel.csproj" />
   </ItemGroup>

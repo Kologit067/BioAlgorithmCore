@@ -2,7 +2,7 @@
 using BioAlgorithmViewModel.Mappings;
 using BioAlgorithmViewModel.HittingSet.Messages;
 using BioAlgorithmViewModel.HittingSet.Utility;
-using BioAlgorithm.Data.HittingSet.Data;
+using BioAlgorithm.Services.Contract;
 using HittingSet.Data.Contract;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
@@ -83,7 +83,7 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public HittingSetPerformanceViewModel(HittingSetRepository hittingSetRepository) : base(hittingSetRepository)
+        public HittingSetPerformanceViewModel(IHittingSetService hittingSetService) : base(hittingSetService)
         {
             HittingSetPerformanceList = new ObservableCollection<HittingSetPerfomance>();
             HittingSetPerformanceSortItems = new List<string>()
@@ -98,15 +98,14 @@ namespace BioAlgorithmViewModel.HittingSet
                 "NumberOfSet, Dimension, Algorithm, Step, HittingSetPerfomanceId"
             };
             SelectedHittingSetPerformanceSort = HittingSetPerformanceSortItems[0];
-//            this.hittingSetRepository = hittingSetRepository;
             HittingSetPerfomanceFilter = new HittingSetFilterViewModel();
             Messenger.Default.Register<AlgorithmToFilterMessage>(this, OnAlgorithmToFilterMessageReceived, typeof(AlgorithmToFilterMessage));
             Messenger.Default.Register<AlgorithmGroupToFilterMessage>(this, OnAlgorithmGroupToFilterMessageReceived, typeof(AlgorithmGroupToFilterMessage));
             HittingSetPerfomanceFilter.Top = 1000;
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public HittingSetPerformanceViewModel(HittingSetRepository hittingSetRepository, AlgorithmGroupOpenWindowMessage message)
-            : this(hittingSetRepository)
+        public HittingSetPerformanceViewModel(IHittingSetService hittingSetService, AlgorithmGroupOpenWindowMessage message)
+            : this(hittingSetService)
         {
 
             hittingSetPerfomanceFilter = new HittingSetFilterViewModel();
@@ -139,7 +138,7 @@ namespace BioAlgorithmViewModel.HittingSet
 
             HittingSetPerformanceList.Clear();
             HittingSetPerfomanceFilter? hittingSetPerfomanceFilterDto = HittingSetPerfomanceFilter.Map();
-            List<HittingSetPerfomance> items = await hittingSetRepository.GetHittingSetPerformanceListAsync(hittingSetPerfomanceFilterDto, SelectedHittingSetPerformanceSort);
+            List<HittingSetPerfomance> items = await hittingSetService.GetHittingSetPerformanceListAsync(hittingSetPerfomanceFilterDto, SelectedHittingSetPerformanceSort);
             foreach (HittingSetPerfomance item in items)
                 HittingSetPerformanceList.Add(item);
             TotalNumberRows = items.Count;

@@ -2,9 +2,8 @@
 using System.Collections.ObjectModel;
 using BioAlgorithmViewModel.Helpers;
 using System.Windows.Input;
-using BioAlgorithm.Data.HittingSet.Data;
 using HittingSet.Data.Contract;
-using BioAlgorithm.Data.Contract.HittingSet.Data.Contract.Interfaces;
+using BioAlgorithm.Services.Contract;
 
 namespace BioAlgorithmViewModel.HittingSet
 {
@@ -13,7 +12,7 @@ namespace BioAlgorithmViewModel.HittingSet
     //----------------------------------------------------------------------------------------------------------------------
     public class HittingSetPerformanceAlgorithmCompareViewModel : ViewModelBase
     {
-        private IHittingSetRepository hittingSetRepository;
+        private readonly IHittingSetService hittingSetService;
         //----------------------------------------------------------------------------------------------------------------------
         private ObservableCollection<HittingSetAlgorithWithDimension> algorithmWithDimensions;
         public ObservableCollection<HittingSetAlgorithWithDimension> AlgorithmWithDimensions
@@ -295,7 +294,7 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public HittingSetPerformanceAlgorithmCompareViewModel(HittingSetRepository hittingSetRepository)
+        public HittingSetPerformanceAlgorithmCompareViewModel(IHittingSetService hittingSetService)
         {
             CompareOptionItems = new ObservableCollection<string>()
             {
@@ -306,14 +305,13 @@ namespace BioAlgorithmViewModel.HittingSet
                 "1 = 2"
             };
             PropertyChanged += HittingSetPerformanceAlgorithmCompareViewModel_PropertyChanged;
-            this.hittingSetRepository = hittingSetRepository;
+            this.hittingSetService = hittingSetService;
             HittingSetAlgorithmCompareList = new ObservableCollection<HittingSetAlgorithmCompare>();
             SelectedBestValueCompare = "1 > 2";
             SelectedcbNumberIterationCompare = "N/A";
             SelectedDurationCompare = "N/A";
             SelectedElemenationCountCompare = "N/A";
             refreshHittingSetCompareListEnable = false;
-            //Task<List<HittingSetAlgorithWithDimension>> task = hittingSetRepository.GetHittingSetAlgorithmWithDimensionsAsync();
             //task.ContinueWith(async antedecent =>
             //{
             //    List<HittingSetAlgorithWithDimension> listAlgorithms = await task;
@@ -324,7 +322,6 @@ namespace BioAlgorithmViewModel.HittingSet
             //        SelectedNumberOfSet = NumberOfSetItems[0];
             //    refreshHittingSetCompareListEnable = true;
             //});
-            //List<HittingSetAlgorithWithDimension> list = hittingSetRepository.GetHittingSetAlgorithmWithDimensionsAsync();
 
         }
         //----------------------------------------------------------------------------------------------------------------------
@@ -425,7 +422,7 @@ namespace BioAlgorithmViewModel.HittingSet
                 NumberIterationCompare = SelectedcbNumberIterationCompare,
                 ElemenationCountCompare = SelectedElemenationCountCompare
             };
-            List<HittingSetPerfomanceCompare> items = await hittingSetRepository.GetHittingSetPerformanceCompareListAsync(HittingSetPerfomanceCompareFilter);
+            List<HittingSetPerfomanceCompare> items = await hittingSetService.GetHittingSetPerformanceCompareListAsync(HittingSetPerfomanceCompareFilter);
             HittingSetPerfomanceCompareList = items.ToObservable();
             ExecutionState = "Query completed.";
             refreshHittingSetCompareListEnable = true;

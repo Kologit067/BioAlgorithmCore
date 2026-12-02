@@ -1,7 +1,9 @@
-﻿using BioAlgorithmViewModel.HittingSet;
-using BioAlgorithmViewModel.HittingSet.Messages;
+﻿using System.Windows;
 using BioAlgorithm.Data.HittingSet.Data;
-using System.Windows;
+using BioAlgorithm.Services.Contract;
+using BioAlgorithm.Services.HittingSet;
+using BioAlgorithmViewModel.HittingSet;
+using BioAlgorithmViewModel.HittingSet.Messages;
 
 namespace BioAlgorithm.Core.HittingSet
 {
@@ -20,8 +22,8 @@ namespace BioAlgorithm.Core.HittingSet
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            HittingSetRepository hittingSetRepository = new HittingSetRepository();
-            viewModel = new HittingSetPerformanceViewModel(hittingSetRepository, message);
+            IHittingSetService hittingSetService = new HittingSetService();
+            viewModel = new HittingSetPerformanceViewModel(hittingSetService);
             DataContext = viewModel;
         }
     }

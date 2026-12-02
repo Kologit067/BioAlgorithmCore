@@ -4,9 +4,10 @@ using BioAlgorithmViewModel.HittingSet.Messages;
 using BioAlgorithmViewModel.HittingSet.Utility;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
-using BioAlgorithm.Data.HittingSet.Data;
+using BioAlgorithm.Services.Contract;
 using HittingSet.Data.Contract;
 using BioAlgorithmViewModel.Interfaces;
+using BioAlgorithm.Data.Contract.Enums;
 
 namespace BioAlgorithmViewModel.HittingSet
 {
@@ -73,7 +74,7 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public HittingSetPerformanceGroupViewModel(HittingSetRepository hittingSetRepository) : base(hittingSetRepository)
+        public HittingSetPerformanceGroupViewModel(IHittingSetService hittingSetService) : base(hittingSetService)
         {
             HittingSetAlgorithmGroupByDimensions = new ObservableCollection<HittingSetAlgorithmGroupDimension>();
             AlgorithmGroupSortItems = new List<string>()
@@ -106,7 +107,7 @@ namespace BioAlgorithmViewModel.HittingSet
             refreshHittingSetAlgorithmGroupEnable = false;
 
             HittingSetAlgorithmGroupByDimensions.Clear();
-            List<HittingSetAlgorithmGroupDimension> algorithms = await hittingSetRepository.GetHittingSetAlgorithmGroupDimensionsAsync(AlgorithmGroupListSort);
+            List<HittingSetAlgorithmGroupDimension> algorithms = await hittingSetService.GetHittingSetAlgorithmGroupDimensionsAsync(AlgorithmGroupListSort);
             foreach (HittingSetAlgorithmGroupDimension a in algorithms)
                 HittingSetAlgorithmGroupByDimensions.Add(a);
             ExecutionState = "Query completed.";
@@ -315,7 +316,6 @@ namespace BioAlgorithmViewModel.HittingSet
 
             //ExecutionState = "Operation running...";
             //refreshHittingSetAlgorithmGroupEnable = false;
-            //string? result = await hittingSetRepository.DeleteHittingSetAlgorithmGroupAsync(SelectedAlgorithmGroup);
             //if (string.IsNullOrEmpty(result))
             //{
             //    HittingSetAlgorithmGroupByDimensions.Remove(SelectedAlgorithmGroup);

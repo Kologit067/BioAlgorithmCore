@@ -4,7 +4,7 @@ using BioAlgorithmViewModel.Mappings;
 using BioAlgorithmViewModel.HittingSet.Dto;
 using BioAlgorithmViewModel.HittingSet.Messages;
 using BioAlgorithmViewModel.HittingSet.Utility;
-using BioAlgorithm.Data.HittingSet.Data;
+using BioAlgorithm.Services.Contract;
 using HittingSet.Data.Contract;
 using System.Collections.ObjectModel;
 using System.Linq.Expressions;
@@ -18,7 +18,7 @@ namespace BioAlgorithmViewModel.HittingSet
     //----------------------------------------------------------------------------------------------------------------------
     public class HittingSetPerformanceAlgorithmWithGroupViewModel : ViewModelBase
     {
-        private readonly HittingSetRepository hittingSetRepository;
+        private readonly IHittingSetService hittingSetService;
         //----------------------------------------------------------------------------------------------------------------------
         private ObservableCollection<HittingSetPerfomanceAsGroup> hittingSetPerformanceAsGroupList;
         public ObservableCollection<HittingSetPerfomanceAsGroup> HittingSetPerformanceAsGroupList
@@ -118,7 +118,7 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public HittingSetPerformanceAlgorithmWithGroupViewModel(HittingSetRepository hittingSetRepository)
+        public HittingSetPerformanceAlgorithmWithGroupViewModel(IHittingSetService hittingSetService)
         {
             GroupColumnItems =
             [
@@ -138,7 +138,7 @@ namespace BioAlgorithmViewModel.HittingSet
             };
             PropertyChanged += HittingSetPerformanceAlgorithmWithGroupViewModel_PropertyChanged;
             SelectedGroupColumn = GroupColumnItems.FirstOrDefault();
-            this.hittingSetRepository = hittingSetRepository;
+            this.hittingSetService = hittingSetService;
             SelectedHittingSetPerformanceSort = HittingSetPerformanceSortItems[0];
             HittingSetPerfomanceFilter = new HittingSetFilterViewModel();
 
@@ -192,7 +192,7 @@ namespace BioAlgorithmViewModel.HittingSet
             HittingSetPerfomanceFilter hittingSetPerfomanceFilterDto = HittingSetPerfomanceFilter.Map();
             string order = SelectedHittingSetPerformanceSort.Replace(SelectedGroupColumn, string.Empty);
             order = $"{SelectedGroupColumn},{order}".Replace(",,", ",").TrimEnd(new char[] { ',', ' ' });
-            List<HittingSetPerfomance> rp = await hittingSetRepository.GetHittingSetPerformanceListAsync(
+            List<HittingSetPerfomance> rp = await hittingSetService.GetHittingSetPerformanceListAsync(
                 hittingSetPerfomanceFilterDto, order);
             List<HittingSetPerfomanceDto> items = rp.Map().ToList();
             HittingSetPerformanceAsGroupList = items.GroupBy(GetGroupKey(SelectedGroupColumn).Compile()).Select(g => 

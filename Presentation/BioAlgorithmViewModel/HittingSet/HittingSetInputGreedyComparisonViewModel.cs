@@ -1,7 +1,5 @@
 ﻿using System.Collections.ObjectModel;
 using BioAlgorithm.Data.Contract.HittingSet.Data.Contract;
-using BioAlgorithm.Data.HittingSet.Data;
-using BioAlgorithm.Services.HittingSet;
 using BioAlgorithm.Services.Contract;
 using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.Mappings;
@@ -9,6 +7,7 @@ using BioAlgorithmViewModel.HittingSet.Messages;
 using BioAlgorithmViewModel.HittingSet.Utility;
 using HittingSet.Data.Contract;
 using System.Windows.Input;
+using BioAlgorithm.Data.Contract.Enums;
 
 namespace BioAlgorithmViewModel.HittingSet
 {
@@ -233,7 +232,7 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public HittingSetInputGreedyComparisonViewModel(HittingSetRepository hittingSetRepository) : base(hittingSetRepository)
+        public HittingSetInputGreedyComparisonViewModel(IHittingSetService hittingSetService) : base(hittingSetService)
         {
             InputDataList = new ObservableCollection<InputDataGreedyComparison>();
             InputDataSortItems = new List<string>()
@@ -301,7 +300,7 @@ namespace BioAlgorithmViewModel.HittingSet
                 hittingSetPerfomanceFilter.GreedyComparisonFilter = greedyComparisonFilter;
             }
 
-            List<InputDataGreedyComparison> items = await hittingSetRepository.GetInputDataGreedyComparisonsAsync(hittingSetPerfomanceFilter, SelectedInputDataSort);
+            List<InputDataGreedyComparison> items = await hittingSetService.GetInputDataGreedyComparisonsAsync(hittingSetPerfomanceFilter, SelectedInputDataSort);
             foreach (InputDataGreedyComparison item in items)
                 InputDataList.Add(item);
             TotalNumberRows = items.Count;
@@ -334,7 +333,6 @@ namespace BioAlgorithmViewModel.HittingSet
             ExecutionState = "Test calculation running...";
             testIsomorphismEnable = false;
 
-            IHittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             string error = await hittingSetService.TestIsomorphismAsync(string.Empty,
                 SelectedInputItem.Dimension,
                 SelectedInputItem.NumberOfSet,
@@ -366,7 +364,6 @@ namespace BioAlgorithmViewModel.HittingSet
             ExecutionState = "Test calculation running...";
             testIsomorphismEnable = false;
 
-            IHittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             string error = await hittingSetService.TestIsomorphismAsync(string.Empty,
                 SelectedInputItem.Dimension,
                 SelectedInputItem.NumberOfSet,

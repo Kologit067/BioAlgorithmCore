@@ -1,7 +1,7 @@
 ﻿using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.HittingSet.Messages;
 using BioAlgorithmViewModel.HittingSet.Utility;
-using BioAlgorithm.Data.HittingSet.Data;
+using BioAlgorithm.Services.Contract;
 using HittingSet.Data.Contract;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
@@ -14,7 +14,7 @@ namespace BioAlgorithmViewModel.HittingSet
     //----------------------------------------------------------------------------------------------------------------------
     public class HittingSetPerformanceAlgorithmViewModel : ViewModelBase, IInputAlgorithmViewModel
     {
-        private HittingSetRepository hittingSetRepository;
+        private readonly IHittingSetService hittingSetService;
         //----------------------------------------------------------------------------------------------------------------------
         private ObservableCollection<HittingSetAlgorithmGroup> hittingSetAlgorithmGroups;
         public ObservableCollection<HittingSetAlgorithmGroup> HittingSetAlgorithmGroups
@@ -44,9 +44,9 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public HittingSetPerformanceAlgorithmViewModel(HittingSetRepository hittingSetRepository)
+        public HittingSetPerformanceAlgorithmViewModel(IHittingSetService hittingSetService)
         {
-            this.hittingSetRepository = hittingSetRepository;
+            this.hittingSetService = hittingSetService;
             HittingSetAlgorithmGroups = new ObservableCollection<HittingSetAlgorithmGroup>();
         }
         //----------------------------------------------------------------------------------------------------------------------
@@ -70,7 +70,7 @@ namespace BioAlgorithmViewModel.HittingSet
             refreshHittingSetAlgorithmListEnable = false;
 
             HittingSetAlgorithmGroups.Clear();
-            List<HittingSetAlgorithmGroup> algorithms = await hittingSetRepository.GetAlgorithmsAsync();
+            List<HittingSetAlgorithmGroup> algorithms = await hittingSetService.GetAlgorithmsAsync();
             foreach (HittingSetAlgorithmGroup a in algorithms)
                 HittingSetAlgorithmGroups.Add(a);
             ExecutionState = "Query completed.";
@@ -161,7 +161,6 @@ namespace BioAlgorithmViewModel.HittingSet
 
             //ExecutionState = "Operation running...";
             //refreshHittingSetAlgorithmListEnable = false;
-            //string? result = await hittingSetRepository.DeleteHittingSetAlgorithmAsync(SelectedAlgorithm);
             //if (string.IsNullOrEmpty(result))
             //{
             //    HittingSetAlgorithmGroups.Remove(SelectedAlgorithm);

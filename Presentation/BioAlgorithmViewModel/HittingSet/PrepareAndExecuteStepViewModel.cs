@@ -1,7 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using System.Windows.Input;
 using BioAlgorithm.Core.HittingSet;
-using BioAlgorithm.Data.HittingSet.Data;
 using BioAlgorithm.Services.Contract;
 using BioAlgorithm.Services.HittingSet;
 using BioAlgorithmViewModel.Common;
@@ -113,7 +112,6 @@ namespace BioAlgorithmViewModel.HittingSet
             {
                 MaxCount = message.MaxCount;
             }
-            hittingSetRepository = new HittingSetRepository();
             FillAlgorithm();
             FillStepDetails();
             PropertyChanged += PrepareAndExecuteViewModel_PropertyChanged;
@@ -156,7 +154,6 @@ namespace BioAlgorithmViewModel.HittingSet
             ExecutionState = "Task running...";
             ExecuteAlgorithmEnable = false;
 
-            IHittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             if (Dimension.HasValue && NumberOfSet.HasValue)
             {
                 var selectedAlgoriths = AlgorithmItems.Where(a => a.IsSelected).Select(a => (a.Algorithm, a.AlgorithmDetail)).ToList();

@@ -1,4 +1,3 @@
-﻿using BioAlgorithm.Data.HittingSet.Data;
 using System.Windows.Input;
 using BioAlgorithmViewModel.Common;
 using System.Collections.ObjectModel;
@@ -14,7 +13,7 @@ namespace BioAlgorithmViewModel.HittingSet
     //----------------------------------------------------------------------------------------------------------------------
     public class PrepareAndExecuteViewModel : CaseDefinitionViewModel
     {
-        protected HittingSetRepository hittingSetRepository;
+        protected readonly IHittingSetService hittingSetService;
         //----------------------------------------------------------------------------------------------------------------------
         protected ObservableCollection<AlgorithmDetailViewModel> algorithmItems;
         public ObservableCollection<AlgorithmDetailViewModel> AlgorithmItems
@@ -65,7 +64,7 @@ namespace BioAlgorithmViewModel.HittingSet
             {
                 Dimension = message.Dimension;
             }
-            hittingSetRepository = new HittingSetRepository();
+            hittingSetService = new HittingSetService();
             FillAlgorithm();
             PropertyChanged += PrepareAndExecuteViewModel_PropertyChanged;
         }
@@ -125,7 +124,6 @@ namespace BioAlgorithmViewModel.HittingSet
             ExecutionState = "Task running...";
             ExecuteAlgorithmEnable = false;
 
-            IHittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             if (Dimension.HasValue && NumberOfSet.HasValue)
             {
                 var selectedAlgoriths = AlgorithmItems.Where(a => a.IsSelected).Select(a => (a.Algorithm, a.AlgorithmDetail)).ToList();
