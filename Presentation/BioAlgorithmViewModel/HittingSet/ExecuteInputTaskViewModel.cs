@@ -1,7 +1,6 @@
 using System.Windows.Input;
 using BioAlgorithm.Data.Contract.Enums;
 using BioAlgorithm.Services.Contract;
-using BioAlgorithm.Services.HittingSet;
 using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.HittingSet.Messages;
 
@@ -28,8 +27,9 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public ExecuteInputTaskViewModel(StartInputTaskMessage message)
+        public ExecuteInputTaskViewModel(StartInputTaskMessage message, IHittingSetService hittingSetService)
         {
+            this.hittingSetService = hittingSetService;
             KindOfInputTask = message.KindOfInputTask;
             if (message.NumberOfSet != null)
             {
@@ -51,8 +51,6 @@ namespace BioAlgorithmViewModel.HittingSet
             {
                 MaxCount = 0;
             }
-            hittingSetService = new HittingSetService();
-
             Title = message.KindOfInputTask switch
             {
                 KindOfInputTaskEnum.Isomorphism => "Define Isomorphism of Graph",

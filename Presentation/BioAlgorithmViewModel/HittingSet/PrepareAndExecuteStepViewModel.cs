@@ -2,7 +2,6 @@
 using System.Windows.Input;
 using BioAlgorithm.Core.HittingSet;
 using BioAlgorithm.Services.Contract;
-using BioAlgorithm.Services.HittingSet;
 using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.HittingSet.Messages;
 
@@ -82,10 +81,8 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public PrepareAndExecuteStepViewModel()
-        { }
-        //----------------------------------------------------------------------------------------------------------------------
-        public PrepareAndExecuteStepViewModel(StartTaskStepMessage message)
+        public PrepareAndExecuteStepViewModel(StartTaskStepMessage message, IHittingSetService hittingSetService)
+            : base(hittingSetService)
         {
             if (message.Algorithm != null && algorithmItems != null)
             {

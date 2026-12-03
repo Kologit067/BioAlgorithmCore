@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using BioAlgorithmViewModel.HittingSet.Messages;
 using BioAlgorithmViewModel.HittingSet;
+using BioAlgorithm.Services.Contract;
 
 namespace BioAlgorithm.Core.HittingSet
 {
@@ -22,15 +23,17 @@ namespace BioAlgorithm.Core.HittingSet
     public partial class ExecuteInputTaskWindow : Window
     {
         private readonly StartInputTaskMessage _message;
-        public ExecuteInputTaskWindow(StartInputTaskMessage message)
+        private readonly IHittingSetService hittingSetService;
+        public ExecuteInputTaskWindow(StartInputTaskMessage message, IHittingSetService hittingSetService)
         {
             InitializeComponent();
             _message = message;
+            this.hittingSetService = hittingSetService;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            DataContext = new ExecuteInputTaskViewModel(_message);
+            DataContext = new ExecuteInputTaskViewModel(_message, hittingSetService);
         }
 
     }

@@ -1,6 +1,5 @@
 ﻿
 using BioAlgorithm.Data.Contract.HittingSet.Data.Contract;
-using BioAlgorithm.Services.HittingSet;
 using BioAlgorithm.Services.Contract;
 using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.HittingSet.Messages;
@@ -45,8 +44,9 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public DeleteAlgorithmInputViewModel(DeleteAlgorithmInputMessage message)
+        public DeleteAlgorithmInputViewModel(DeleteAlgorithmInputMessage message, IHittingSetService hittingSetService)
         {
+            this.hittingSetService = hittingSetService;
             _message = message;
             deleteAlgorithmInputType = message.DeleteAlgorithmInputType;
             if (message.NumberOfSet != null)
@@ -69,8 +69,6 @@ namespace BioAlgorithmViewModel.HittingSet
             {
                 MaxCount = 0;
             }
-            hittingSetService = new HittingSetService();
-
             Title = message.DeleteAlgorithmInputType switch
             {
                 DeleteAlgorithmInputTypeEnum.Algorithm => "Delete from HittingSetPerfomance table",

@@ -1,5 +1,6 @@
 ﻿using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.HittingSet;
+using BioAlgorithm.Services.Contract;
 
 namespace BioAlgorithmViewModel
 {
@@ -21,9 +22,9 @@ namespace BioAlgorithmViewModel
                 OnPropertyChanged(nameof(HittingSets));
             }
         }
-        public AlgorithmViewModel()
+        public AlgorithmViewModel(IHittingSetService hittingSetService)
         {
-            HittingSets = new HittingSetViewModel();
+            HittingSets = new HittingSetViewModel(hittingSetService);
         }
 
     }

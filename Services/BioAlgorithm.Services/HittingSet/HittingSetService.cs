@@ -8,7 +8,6 @@ using BaseContract.Interfaces;
 using BioAlgorithm.Data.Contract.Enums;
 using BioAlgorithm.Data.Contract.HittingSet.Data.Contract;
 using BioAlgorithm.Data.Contract.HittingSet.Data.Contract.Interfaces;
-using BioAlgorithm.Data.HittingSet.Data;
 using BioAlgorithm.Services.Contract;
 using BioAlgorithmModel.BipartiteGraphModel;
 using GraphLib;
@@ -24,10 +23,6 @@ namespace BioAlgorithm.Services.HittingSet
     public class HittingSetService : IHittingSetService
     {
         private readonly IHittingSetRepository hittingSetRepository;
-        //----------------------------------------------------------------------------------------------------------------------
-        public HittingSetService() : this(new HittingSetRepository())
-        {
-        }
         //----------------------------------------------------------------------------------------------------------------------
         public HittingSetService(IHittingSetRepository hittingSetRepository)
         {
@@ -224,7 +219,7 @@ namespace BioAlgorithm.Services.HittingSet
 
                         };
 
-                        HittingSetAlgorithmRunner enumeration = new HittingSetAlgorithmRunner(hittingSetAlgorithms, dimension, numberOfSet, 1000, 1, 1);
+                        HittingSetAlgorithmRunner enumeration = new HittingSetAlgorithmRunner(hittingSetAlgorithms, hittingSetRepository, dimension, numberOfSet, 1000, 1, 1);
                         await enumeration.ExecuteAsync();
 
                     }
@@ -239,7 +234,7 @@ namespace BioAlgorithm.Services.HittingSet
                             new HittingSetGreedyImproveRD()
 
                         };
-                        HittingSetAlgorithmStepRunner enumerationStep = new HittingSetAlgorithmStepRunner(hittingSetAlgorithms,
+                        HittingSetAlgorithmStepRunner enumerationStep = new HittingSetAlgorithmStepRunner(hittingSetAlgorithms, hittingSetRepository,
     "SkipEnumerationBigInteger", "Without Matrix", dimension, numberOfSet, maxCount, 1000, 1, 1);
                         await enumerationStep.ExecuteAsync();
 
@@ -380,7 +375,7 @@ namespace BioAlgorithm.Services.HittingSet
 
             if (isInputForce)
             {
-                HittingSetAlgorithmRunner enumeration = new HittingSetAlgorithmRunner(hittingSetAlgorithms, сardinality, length, 1000, 1, 1);
+                HittingSetAlgorithmRunner enumeration = new HittingSetAlgorithmRunner(hittingSetAlgorithms, hittingSetRepository, сardinality, length, 1000, 1, 1);
                 await enumeration.ExecuteAsync();
             }
             else
@@ -388,13 +383,13 @@ namespace BioAlgorithm.Services.HittingSet
                 List<InputDataSlim> inputDataList = await hittingSetRepository.GetInputDataAsync(dimension, numberOfSet, 0);
                 if (inputDataList.Count > 0)
                 {
-                    HittingSetAlgorithmDbRunner enumeration = new HittingSetAlgorithmDbRunner(hittingSetAlgorithms, inputDataList, сardinality, length, 0, 1000, 1, 1);
+                    HittingSetAlgorithmDbRunner enumeration = new HittingSetAlgorithmDbRunner(hittingSetAlgorithms, hittingSetRepository, inputDataList, сardinality, length, 0, 1000, 1, 1);
                     await enumeration.ExecuteAsync();
 
                 }
                 else
                 {
-                    HittingSetAlgorithmRunner enumeration = new HittingSetAlgorithmRunner(hittingSetAlgorithms, сardinality, length, 1000, 1, 1);
+                    HittingSetAlgorithmRunner enumeration = new HittingSetAlgorithmRunner(hittingSetAlgorithms, hittingSetRepository, сardinality, length, 1000, 1, 1);
                     await enumeration.ExecuteAsync();
                 }
             }
@@ -409,7 +404,7 @@ namespace BioAlgorithm.Services.HittingSet
 
             if (isInputForce)
             {
-                HittingSetAlgorithmStepRunner enumerationStep = new HittingSetAlgorithmStepRunner(hittingSetAlgorithms,
+                HittingSetAlgorithmStepRunner enumerationStep = new HittingSetAlgorithmStepRunner(hittingSetAlgorithms, hittingSetRepository,
                     CalculationStep, CombinationType, сardinality, length, maxCount, 1000, 1, 1);
                 await enumerationStep.ExecuteAsync();
             }
@@ -418,12 +413,12 @@ namespace BioAlgorithm.Services.HittingSet
                 List<InputDataSlim> inputDataList = await hittingSetRepository.GetInputDataAsync(dimension, numberOfSet, maxCount);
                 if (inputDataList.Count > 0)
                 {
-                    HittingSetAlgorithmDbRunner enumeration = new HittingSetAlgorithmDbRunner(hittingSetAlgorithms, inputDataList, сardinality, length, maxCount, 1000, 1, 1);
+                    HittingSetAlgorithmDbRunner enumeration = new HittingSetAlgorithmDbRunner(hittingSetAlgorithms, hittingSetRepository, inputDataList, сardinality, length, maxCount, 1000, 1, 1);
                     await enumeration.ExecuteAsync();
                 }
                 else
                 {
-                    HittingSetAlgorithmStepRunner enumerationStep = new HittingSetAlgorithmStepRunner(hittingSetAlgorithms,
+                    HittingSetAlgorithmStepRunner enumerationStep = new HittingSetAlgorithmStepRunner(hittingSetAlgorithms, hittingSetRepository,
                         CalculationStep, CombinationType, сardinality, length, maxCount, 1000, 1, 1);
                     await enumerationStep.ExecuteAsync();
                 }

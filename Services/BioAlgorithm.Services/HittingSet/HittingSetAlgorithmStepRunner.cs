@@ -5,6 +5,7 @@ using BaseContract.Interfaces;
 using StatisticsStorage.Accumulators;
 using AlgorithmHittingSet.Test;
 using BioAlgorithm.Services.Contract;
+using BioAlgorithm.Data.Contract.HittingSet.Data.Contract.Interfaces;
 
 namespace BioAlgorithm.Services.HittingSet
 {
@@ -35,7 +36,7 @@ namespace BioAlgorithm.Services.HittingSet
             }
         }
         //--------------------------------------------------------------------------------------
-        public HittingSetAlgorithmStepRunner(List<IHittingSetAlgorithm> hittingSetAlgorithms, string calculationStep, 
+        public HittingSetAlgorithmStepRunner(List<IHittingSetAlgorithm> hittingSetAlgorithms, IHittingSetRepository hittingSetRepository, string calculationStep,
             string combinationType, int pCardinality, int pLength, long maxCount, int bufferSize, int pMinimumValue = 1, 
             int pForwardAdditive = 1, bool isSave = true )
         {
@@ -58,11 +59,11 @@ namespace BioAlgorithm.Services.HittingSet
                     IHittingSetSaver saver = null;
                     if (algorithm.AlgorithmName == "Empty")
                     {
-                        saver = new HittingSetInputSaver();
+                        saver = new HittingSetInputSaver(hittingSetRepository);
                     }
                     else
                     {
-                        saver = new HittingSetSaver();
+                        saver = new HittingSetSaver(hittingSetRepository);
                     }
 
                     var statisticAccumulator = new HittingSetStatisticAccumulator(saver, pLength, pCardinality, (decimal)_maxCount, (decimal)_step, bufferSize);

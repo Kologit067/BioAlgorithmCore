@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using BioAlgorithmViewModel.HittingSet;
 using BioAlgorithmViewModel.HittingSet.Messages;
+using BioAlgorithm.Services.Contract;
 
 namespace BioAlgorithm.Core.HittingSet
 {
@@ -10,15 +11,17 @@ namespace BioAlgorithm.Core.HittingSet
     public partial class PrepareAndExecuteStepWindow : Window
     {
         private readonly StartTaskStepMessage _message;
-        public PrepareAndExecuteStepWindow(StartTaskStepMessage message)
+        private readonly IHittingSetService hittingSetService;
+        public PrepareAndExecuteStepWindow(StartTaskStepMessage message, IHittingSetService hittingSetService)
         {
             InitializeComponent();
             _message = message;
+            this.hittingSetService = hittingSetService;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            DataContext = new PrepareAndExecuteStepViewModel(_message);
+            DataContext = new PrepareAndExecuteStepViewModel(_message, hittingSetService);
         }
     }
 }
