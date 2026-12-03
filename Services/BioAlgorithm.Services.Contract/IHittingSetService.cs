@@ -11,7 +11,10 @@ namespace BioAlgorithm.Services.Contract
         Task<List<HittingSetAlgorithmGroupDimension>> GetHittingSetAlgorithmGroupDimensionsAsync(string order);
         Task<List<HittingSetInputGroup>> GetHittingSetInputGroupsAsync(string order);
         Task<List<HittingSetPerfomance>> GetHittingSetPerformanceListAsync(HittingSetPerfomanceFilter hittingSetPerfomanceFilter, string order);
-        Task<List<InputDataGreedyComparison>> GetInputDataGreedyComparisonsAsync(HittingSetPerfomanceFilter hittingSetPerfomanceFilter, string order);
+        Task<List<InputDataGreedyComparison>> GetInputDataGreedyComparisonsAsync(HittingSetPerfomanceFilter? hittingSetPerfomanceFilter,
+            bool taskTypeFilter1, bool taskTypeFilter2, bool taskTypeFilter4, bool taskTypeFilter8, bool taskTypeFilter16, bool taskTypeFilter32,
+            bool greedyImproveRDFilter, bool greedyImproveFilter, bool greedyRelationFilter, bool greedySimpleFilter,
+            string order);
         Task<List<HittingSetPerfomanceCompare>> GetHittingSetPerformanceCompareListAsync(HittingSetPerfomanceCompareFilter hittingSetPerfomanceCompareFilter);
         Task<string?> DeleteHittingSetAlgorithmAsync(HittingSetAlgorithmGroup algorithm);
         Task<string?> DeleteHittingSetAlgorithmGroupAsync(HittingSetAlgorithmGroupDimension algorithmGroup);

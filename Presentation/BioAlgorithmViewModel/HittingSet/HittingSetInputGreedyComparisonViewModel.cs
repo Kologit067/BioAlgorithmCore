@@ -269,38 +269,11 @@ namespace BioAlgorithmViewModel.HittingSet
 
             InputDataList.Clear();
 
-            int taskTypeFilter = 0;
-            if (TaskTypeFilter1)
-                taskTypeFilter = taskTypeFilter | 1;
-            if (TaskTypeFilter2)
-                taskTypeFilter = taskTypeFilter | 2;
-            if (TaskTypeFilter4)
-                taskTypeFilter = taskTypeFilter | 4;
-            if (TaskTypeFilter8)
-                taskTypeFilter = taskTypeFilter | 8;
-            if (TaskTypeFilter16)
-                taskTypeFilter = taskTypeFilter | 16;
-            if (TaskTypeFilter32)
-                taskTypeFilter = taskTypeFilter | 32;
-
-            int greedyComparisonFilter = 0;
-            if (greedyImproveRDFilter)
-                greedyComparisonFilter = greedyComparisonFilter | 1;
-            if (greedyImproveFilter)
-                greedyComparisonFilter = greedyComparisonFilter | 2;
-            if (GreedyRelationFilter)
-                greedyComparisonFilter = greedyComparisonFilter | 4;
-            if (GreedySimpleFilter)
-                greedyComparisonFilter = greedyComparisonFilter | 8;
-
             HittingSetPerfomanceFilter? hittingSetPerfomanceFilter = HittingSetFilter.Map();
-            if (hittingSetPerfomanceFilter != null)
-            {
-                hittingSetPerfomanceFilter.TaskTypeFilter = taskTypeFilter;
-                hittingSetPerfomanceFilter.GreedyComparisonFilter = greedyComparisonFilter;
-            }
-
-            List<InputDataGreedyComparison> items = await hittingSetService.GetInputDataGreedyComparisonsAsync(hittingSetPerfomanceFilter, SelectedInputDataSort);
+            List<InputDataGreedyComparison> items = await hittingSetService.GetInputDataGreedyComparisonsAsync(hittingSetPerfomanceFilter,
+                TaskTypeFilter1, TaskTypeFilter2, TaskTypeFilter4, TaskTypeFilter8, TaskTypeFilter16, TaskTypeFilter32,
+                GreedyImproveRDFilter, GreedyImproveFilter, GreedyRelationFilter, GreedySimpleFilter,
+                SelectedInputDataSort);
             foreach (InputDataGreedyComparison item in items)
                 InputDataList.Add(item);
             TotalNumberRows = items.Count;

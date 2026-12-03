@@ -274,8 +274,41 @@ namespace BioAlgorithm.Services.HittingSet
             return await hittingSetRepository.GetHittingSetPerformanceListAsync(hittingSetPerfomanceFilter, order);
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public async Task<List<InputDataGreedyComparison>> GetInputDataGreedyComparisonsAsync(HittingSetPerfomanceFilter hittingSetPerfomanceFilter, string order)
+        public async Task<List<InputDataGreedyComparison>> GetInputDataGreedyComparisonsAsync(HittingSetPerfomanceFilter? hittingSetPerfomanceFilter,
+            bool taskTypeFilter1, bool taskTypeFilter2, bool taskTypeFilter4, bool taskTypeFilter8, bool taskTypeFilter16, bool taskTypeFilter32,
+            bool greedyImproveRDFilter, bool greedyImproveFilter, bool greedyRelationFilter, bool greedySimpleFilter,
+            string order)
         {
+            int taskTypeFilter = 0;
+            if (taskTypeFilter1)
+                taskTypeFilter |= 1;
+            if (taskTypeFilter2)
+                taskTypeFilter |= 2;
+            if (taskTypeFilter4)
+                taskTypeFilter |= 4;
+            if (taskTypeFilter8)
+                taskTypeFilter |= 8;
+            if (taskTypeFilter16)
+                taskTypeFilter |= 16;
+            if (taskTypeFilter32)
+                taskTypeFilter |= 32;
+
+            int greedyComparisonFilter = 0;
+            if (greedyImproveRDFilter)
+                greedyComparisonFilter |= 1;
+            if (greedyImproveFilter)
+                greedyComparisonFilter |= 2;
+            if (greedyRelationFilter)
+                greedyComparisonFilter |= 4;
+            if (greedySimpleFilter)
+                greedyComparisonFilter |= 8;
+
+            if (hittingSetPerfomanceFilter != null)
+            {
+                hittingSetPerfomanceFilter.TaskTypeFilter = taskTypeFilter;
+                hittingSetPerfomanceFilter.GreedyComparisonFilter = greedyComparisonFilter;
+            }
+
             return await hittingSetRepository.GetInputDataGreedyComparisonsAsync(hittingSetPerfomanceFilter, order);
         }
         //----------------------------------------------------------------------------------------------------------------------
