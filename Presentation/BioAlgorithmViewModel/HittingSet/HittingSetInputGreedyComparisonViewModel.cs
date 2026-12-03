@@ -1,13 +1,13 @@
 ﻿using System.Collections.ObjectModel;
 using BioAlgorithm.Data.Contract.HittingSet.Data.Contract;
-using BioAlgorithm.Data.HittingSet.Data;
-using BioAlgorithm.Services.HittingSet;
+using BioAlgorithm.Services.Contract;
 using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.Mappings;
 using BioAlgorithmViewModel.HittingSet.Messages;
 using BioAlgorithmViewModel.HittingSet.Utility;
 using HittingSet.Data.Contract;
 using System.Windows.Input;
+using BioAlgorithm.Data.Contract.Enums;
 
 namespace BioAlgorithmViewModel.HittingSet
 {
@@ -232,7 +232,7 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public HittingSetInputGreedyComparisonViewModel(HittingSetRepository hittingSetRepository) : base(hittingSetRepository)
+        public HittingSetInputGreedyComparisonViewModel(IHittingSetService hittingSetService) : base(hittingSetService)
         {
             InputDataList = new ObservableCollection<InputDataGreedyComparison>();
             InputDataSortItems = new List<string>()
@@ -269,38 +269,11 @@ namespace BioAlgorithmViewModel.HittingSet
 
             InputDataList.Clear();
 
-            int taskTypeFilter = 0;
-            if (TaskTypeFilter1)
-                taskTypeFilter = taskTypeFilter | 1;
-            if (TaskTypeFilter2)
-                taskTypeFilter = taskTypeFilter | 2;
-            if (TaskTypeFilter4)
-                taskTypeFilter = taskTypeFilter | 4;
-            if (TaskTypeFilter8)
-                taskTypeFilter = taskTypeFilter | 8;
-            if (TaskTypeFilter16)
-                taskTypeFilter = taskTypeFilter | 16;
-            if (TaskTypeFilter32)
-                taskTypeFilter = taskTypeFilter | 32;
-
-            int greedyComparisonFilter = 0;
-            if (greedyImproveRDFilter)
-                greedyComparisonFilter = greedyComparisonFilter | 1;
-            if (greedyImproveFilter)
-                greedyComparisonFilter = greedyComparisonFilter | 2;
-            if (GreedyRelationFilter)
-                greedyComparisonFilter = greedyComparisonFilter | 4;
-            if (GreedySimpleFilter)
-                greedyComparisonFilter = greedyComparisonFilter | 8;
-
             HittingSetPerfomanceFilter? hittingSetPerfomanceFilter = HittingSetFilter.Map();
-            if (hittingSetPerfomanceFilter != null)
-            {
-                hittingSetPerfomanceFilter.TaskTypeFilter = taskTypeFilter;
-                hittingSetPerfomanceFilter.GreedyComparisonFilter = greedyComparisonFilter;
-            }
-
-            List<InputDataGreedyComparison> items = await hittingSetRepository.GetInputDataGreedyComparisonsAsync(hittingSetPerfomanceFilter, SelectedInputDataSort);
+            List<InputDataGreedyComparison> items = await hittingSetService.GetInputDataGreedyComparisonsAsync(hittingSetPerfomanceFilter,
+                TaskTypeFilter1, TaskTypeFilter2, TaskTypeFilter4, TaskTypeFilter8, TaskTypeFilter16, TaskTypeFilter32,
+                GreedyImproveRDFilter, GreedyImproveFilter, GreedyRelationFilter, GreedySimpleFilter,
+                SelectedInputDataSort);
             foreach (InputDataGreedyComparison item in items)
                 InputDataList.Add(item);
             TotalNumberRows = items.Count;
@@ -333,7 +306,6 @@ namespace BioAlgorithmViewModel.HittingSet
             ExecutionState = "Test calculation running...";
             testIsomorphismEnable = false;
 
-            HittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             string error = await hittingSetService.TestIsomorphismAsync(string.Empty,
                 SelectedInputItem.Dimension,
                 SelectedInputItem.NumberOfSet,
@@ -365,7 +337,6 @@ namespace BioAlgorithmViewModel.HittingSet
             ExecutionState = "Test calculation running...";
             testIsomorphismEnable = false;
 
-            HittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             string error = await hittingSetService.TestIsomorphismAsync(string.Empty,
                 SelectedInputItem.Dimension,
                 SelectedInputItem.NumberOfSet,

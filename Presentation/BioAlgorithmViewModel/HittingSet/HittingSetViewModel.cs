@@ -2,7 +2,8 @@
 using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.HittingSet.Messages;
 using BioAlgorithmViewModel.HittingSet.Utility;
-using BioAlgorithm.Data.HittingSet.Data;
+using BioAlgorithm.Services.Contract;
+using BioAlgorithm.Services.HittingSet;
 
 namespace BioAlgorithmViewModel.HittingSet
 {
@@ -11,7 +12,7 @@ namespace BioAlgorithmViewModel.HittingSet
     //----------------------------------------------------------------------------------------------------------------------
     public class HittingSetViewModel : ViewModelBase
     {
-        private HittingSetRepository hittingSetRepository;
+        private readonly IHittingSetService hittingSetService;
         //----------------------------------------------------------------------------------------------------------------------
         private HittingSetPerformanceViewModel hittingSetPerformance;
         public HittingSetPerformanceViewModel HittingSetPerformance
@@ -156,15 +157,15 @@ namespace BioAlgorithmViewModel.HittingSet
         //----------------------------------------------------------------------------------------------------------------------
         public HittingSetViewModel()
         {
-            hittingSetRepository = new HittingSetRepository();
-            HittingSetPerformance = new HittingSetPerformanceViewModel(hittingSetRepository);
-            HittingSetPerformanceAlgorithm = new HittingSetPerformanceAlgorithmViewModel(hittingSetRepository);
-            HittingSetPerformanceGroup = new HittingSetPerformanceGroupViewModel(hittingSetRepository);
-            HittingSetInputGroup = new HittingSetInputGroupViewModel(hittingSetRepository);
-            HittingSetPerformanceAlgorithmCompare = new HittingSetPerformanceAlgorithmCompareViewModel(hittingSetRepository);
-            HittingSetPerformanceAlgorithmWithGroup = new HittingSetPerformanceAlgorithmWithGroupViewModel(hittingSetRepository);
-            HittingSetInput = new HittingSetInputDataViewModel(hittingSetRepository);
-            HittingSetInputGreedyComparison = new HittingSetInputGreedyComparisonViewModel(hittingSetRepository);
+            hittingSetService = new HittingSetService();
+            HittingSetPerformance = new HittingSetPerformanceViewModel(hittingSetService);
+            HittingSetPerformanceAlgorithm = new HittingSetPerformanceAlgorithmViewModel(hittingSetService);
+            HittingSetPerformanceGroup = new HittingSetPerformanceGroupViewModel(hittingSetService);
+            HittingSetInputGroup = new HittingSetInputGroupViewModel(hittingSetService);
+            HittingSetPerformanceAlgorithmCompare = new HittingSetPerformanceAlgorithmCompareViewModel(hittingSetService);
+            HittingSetPerformanceAlgorithmWithGroup = new HittingSetPerformanceAlgorithmWithGroupViewModel(hittingSetService);
+            HittingSetInput = new HittingSetInputDataViewModel(hittingSetService);
+            HittingSetInputGreedyComparison = new HittingSetInputGreedyComparisonViewModel(hittingSetService);
             BipartiteGraph = new BipartiteGraphViewModel();
             Messenger.Default.Register<HittingSetTabChangeMessage>(this, OnAlgorithmGroupToFilterMessageReceived, typeof(HittingSetTabChangeMessage));
         }

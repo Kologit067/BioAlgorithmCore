@@ -4,11 +4,12 @@ using System.Numerics;
 using BaseContract.Interfaces;
 using StatisticsStorage.Accumulators;
 using AlgorithmHittingSet.Test;
+using BioAlgorithm.Services.Contract;
 
 namespace BioAlgorithm.Services.HittingSet
 {
 
-    public class HittingSetAlgorithmStepRunner : EnumerateHittingSetWithStepTestBase
+    public class HittingSetAlgorithmStepRunner : EnumerateHittingSetWithStepTestBase, IHittingSetAlgorithmStepRunner
     {
         protected List<HittingSetStatisticAccumulator> _statisticAccumulators;
         protected readonly List<IHittingSetAlgorithm> hittingSetAlgorithms;

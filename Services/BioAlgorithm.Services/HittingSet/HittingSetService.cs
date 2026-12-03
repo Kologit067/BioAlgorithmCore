@@ -5,13 +5,16 @@ using AlgorithmHittingSet.Greedy;
 using AlgorithmHittingSet.TriangleEnumeration;
 using AlgorithmHittingSet.TriangleEnumeration.SelectElement;
 using BaseContract.Interfaces;
+using BioAlgorithm.Data.Contract.Enums;
 using BioAlgorithm.Data.Contract.HittingSet.Data.Contract;
 using BioAlgorithm.Data.Contract.HittingSet.Data.Contract.Interfaces;
+using BioAlgorithm.Data.HittingSet.Data;
 using BioAlgorithm.Services.Contract;
 using BioAlgorithmModel.BipartiteGraphModel;
 using GraphLib;
 using HittingSet.Data.Contract;
 using IsomorphismGraph;
+using Microsoft.Identity.Client;
 
 namespace BioAlgorithm.Services.HittingSet
 {
@@ -22,9 +25,55 @@ namespace BioAlgorithm.Services.HittingSet
     {
         private readonly IHittingSetRepository hittingSetRepository;
         //----------------------------------------------------------------------------------------------------------------------
+        public HittingSetService() : this(new HittingSetRepository())
+        {
+        }
+        //----------------------------------------------------------------------------------------------------------------------
         public HittingSetService(IHittingSetRepository hittingSetRepository)
         {
             this.hittingSetRepository = hittingSetRepository;
+        }
+        //----------------------------------------------------------------------------------------------------------------------
+        public async Task<string> ExecuteTaskAsync(KindOfInputTaskEnum kindOfInputTask, int? dimension, int? numberOfSet, long? maxCount)
+        {
+            string error;
+            string executionState = string.Empty;
+
+            if (dimension.HasValue && numberOfSet.HasValue)
+            {
+                switch (kindOfInputTask)
+                {
+                    case KindOfInputTaskEnum.Isomorphism:
+                        error = await TestIsomorphismAsync(string.Empty,
+                            dimension.Value,
+                            numberOfSet.Value,
+                            maxCount ?? 0, false);
+                        executionState = !string.IsNullOrEmpty(error) ? $"Test calculation failed: {error}" : "Test calculation completed";
+                        break;
+                    case KindOfInputTaskEnum.IsomorphismByPart:
+                        error = await TestIsomorphismAsync(string.Empty,
+                            dimension.Value,
+                            numberOfSet.Value,
+                            maxCount ?? 0, true);
+                        executionState = !string.IsNullOrEmpty(error) ? $"Test calculation failed: {error}" : "Test calculation completed";
+                        break;
+                    case KindOfInputTaskEnum.DefineTypeTask:
+                        error = await DefineTaskTypeAsync(string.Empty,
+                            dimension.Value,
+                            numberOfSet.Value,
+                            maxCount ?? 0);
+                        executionState = !string.IsNullOrEmpty(error) ? $"Task failed: {error}" : "Task completed";
+                        break;
+                    case KindOfInputTaskEnum.DefineGreedyComparison:
+                        error = await DefineGreedyComparisonAsync(string.Empty,
+                            dimension.Value,
+                            numberOfSet.Value,
+                            maxCount ?? 0);
+                        executionState = !string.IsNullOrEmpty(error) ? $"Task failed: {error}" : "Task completed";
+                        break;
+                }
+            }
+            return executionState;
         }
         //----------------------------------------------------------------------------------------------------------------------
         public async Task<string> TestIsomorphismAsync(string algorithmName, int dimension, int numberOfSet, long maxCount, bool isBipart = false)
@@ -214,10 +263,111 @@ namespace BioAlgorithm.Services.HittingSet
         {
             return await hittingSetRepository.GetHittingSetAlgorithmGroupDimensionsAsync(order);
         }
+        //----------------------------------------------------------------------------------------------------------------------
+        public async Task<List<HittingSetInputGroup>> GetHittingSetInputGroupsAsync(string order)
+        {
+            return await hittingSetRepository.GetHittingSetInputGroupAsync(order);
+        }
+        //----------------------------------------------------------------------------------------------------------------------
+        public async Task<List<HittingSetPerfomance>> GetHittingSetPerformanceListAsync(HittingSetPerfomanceFilter hittingSetPerfomanceFilter, string order)
+        {
+            return await hittingSetRepository.GetHittingSetPerformanceListAsync(hittingSetPerfomanceFilter, order);
+        }
+        //----------------------------------------------------------------------------------------------------------------------
+        public async Task<List<InputDataGreedyComparison>> GetInputDataGreedyComparisonsAsync(HittingSetPerfomanceFilter? hittingSetPerfomanceFilter,
+            bool taskTypeFilter1, bool taskTypeFilter2, bool taskTypeFilter4, bool taskTypeFilter8, bool taskTypeFilter16, bool taskTypeFilter32,
+            bool greedyImproveRDFilter, bool greedyImproveFilter, bool greedyRelationFilter, bool greedySimpleFilter,
+            string order)
+        {
+            int taskTypeFilter = 0;
+            if (taskTypeFilter1)
+                taskTypeFilter |= 1;
+            if (taskTypeFilter2)
+                taskTypeFilter |= 2;
+            if (taskTypeFilter4)
+                taskTypeFilter |= 4;
+            if (taskTypeFilter8)
+                taskTypeFilter |= 8;
+            if (taskTypeFilter16)
+                taskTypeFilter |= 16;
+            if (taskTypeFilter32)
+                taskTypeFilter |= 32;
+
+            int greedyComparisonFilter = 0;
+            if (greedyImproveRDFilter)
+                greedyComparisonFilter |= 1;
+            if (greedyImproveFilter)
+                greedyComparisonFilter |= 2;
+            if (greedyRelationFilter)
+                greedyComparisonFilter |= 4;
+            if (greedySimpleFilter)
+                greedyComparisonFilter |= 8;
+
+            if (hittingSetPerfomanceFilter != null)
+            {
+                hittingSetPerfomanceFilter.TaskTypeFilter = taskTypeFilter;
+                hittingSetPerfomanceFilter.GreedyComparisonFilter = greedyComparisonFilter;
+            }
+
+            return await hittingSetRepository.GetInputDataGreedyComparisonsAsync(hittingSetPerfomanceFilter, order);
+        }
+        //----------------------------------------------------------------------------------------------------------------------
+        public async Task<List<HittingSetPerfomanceCompare>> GetHittingSetPerformanceCompareListAsync(HittingSetPerfomanceCompareFilter hittingSetPerfomanceCompareFilter)
+        {
+            return await hittingSetRepository.GetHittingSetPerformanceCompareListAsync(hittingSetPerfomanceCompareFilter);
+        }
+        //----------------------------------------------------------------------------------------------------------------------
+        public async Task<string?> DeleteHittingSetAlgorithmAsync(HittingSetAlgorithmGroup algorithm)
+        {
+            return await hittingSetRepository.DeleteHittingSetAlgorithmAsync(algorithm);
+        }
+        //----------------------------------------------------------------------------------------------------------------------
+        public async Task<string?> DeleteHittingSetAlgorithmGroupAsync(HittingSetAlgorithmGroupDimension algorithmGroup)
+        {
+            return await hittingSetRepository.DeleteHittingSetAlgorithmGroupAsync(algorithmGroup);
+        }
+        //----------------------------------------------------------------------------------------------------------------------
+        public async Task<string?> DeleteHittingSetInputGroupAsync(HittingSetInputGroup inputGroup)
+        {
+            return await hittingSetRepository.DeleteHittingSetInputGroupAsync(inputGroup);
+        }
 
         //----------------------------------------------------------------------------------------------------------------------
-        public async Task<List<HittingSetInputDao>> GetHittingSetInputsAsync(HittingSetPerfomanceFilter hittingSetPerfomanceFilter, string SelectedInputDataSort)
+        public async Task<List<HittingSetInputDao>> GetHittingSetInputsAsync(HittingSetPerfomanceFilter? hittingSetPerfomanceFilter,
+            bool TaskTypeFilter1, bool TaskTypeFilter2, bool TaskTypeFilter4, bool TaskTypeFilter8, bool TaskTypeFilter16, bool TaskTypeFilter32,
+            bool greedyImproveRDFilter, bool greedyImproveFilter, bool GreedyRelationFilter, bool GreedySimpleFilter,
+            string SelectedInputDataSort)
         {
+            int taskTypeFilter = 0;
+            if (TaskTypeFilter1)
+                taskTypeFilter = taskTypeFilter | 1;
+            if (TaskTypeFilter2)
+                taskTypeFilter = taskTypeFilter | 2;
+            if (TaskTypeFilter4)
+                taskTypeFilter = taskTypeFilter | 4;
+            if (TaskTypeFilter8)
+                taskTypeFilter = taskTypeFilter | 8;
+            if (TaskTypeFilter16)
+                taskTypeFilter = taskTypeFilter | 16;
+            if (TaskTypeFilter32)
+                taskTypeFilter = taskTypeFilter | 32;
+
+            int greedyComparisonFilter = 0;
+            if (greedyImproveRDFilter)
+                greedyComparisonFilter = greedyComparisonFilter | 1;
+            if (greedyImproveFilter)
+                greedyComparisonFilter = greedyComparisonFilter | 2;
+            if (GreedyRelationFilter)
+                greedyComparisonFilter = greedyComparisonFilter | 4;
+            if (GreedySimpleFilter)
+                greedyComparisonFilter = greedyComparisonFilter | 8;
+
+            
+            if (hittingSetPerfomanceFilter != null)
+            {
+                hittingSetPerfomanceFilter.TaskTypeFilter = taskTypeFilter;
+                hittingSetPerfomanceFilter.GreedyComparisonFilter = greedyComparisonFilter;
+            }
             List<HittingSetInputDao> items = await hittingSetRepository.GetHittingSetInputsAsync(hittingSetPerfomanceFilter, SelectedInputDataSort);
             return items;
         }

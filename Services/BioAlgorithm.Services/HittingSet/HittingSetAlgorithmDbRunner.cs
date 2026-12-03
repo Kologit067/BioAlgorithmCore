@@ -3,10 +3,11 @@ using BaseLibrary.Helpers;
 using BioAlgorithm.Data.Contract.HittingSet.Data.Contract;
 using StatisticsStorage.Accumulators;
 using StatisticsStorage.Savers;
+using BioAlgorithm.Services.Contract;
 
 namespace BioAlgorithm.Services.HittingSet
 {
-    public class HittingSetAlgorithmDbRunner 
+    public class HittingSetAlgorithmDbRunner : IHittingSetAlgorithmDbRunner
     {
         protected List<HittingSetStatisticAccumulator> _statisticAccumulators;
         protected readonly List<IHittingSetAlgorithm> hittingSetAlgorithms;

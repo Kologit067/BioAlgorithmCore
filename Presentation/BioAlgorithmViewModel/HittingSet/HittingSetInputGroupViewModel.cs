@@ -1,5 +1,5 @@
 ﻿using System.Collections.ObjectModel;
-using BioAlgorithm.Data.HittingSet.Data;
+using BioAlgorithm.Services.Contract;
 using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.Mappings;
 using BioAlgorithmViewModel.HittingSet.Messages;
@@ -7,7 +7,7 @@ using BioAlgorithmViewModel.HittingSet.Utility;
 using System.Windows.Input;
 using BioAlgorithm.Data.Contract.HittingSet.Data.Contract;
 using BioAlgorithmViewModel.Interfaces;
-using HittingSet.Data.Contract;
+using BioAlgorithm.Data.Contract.Enums;
 
 namespace BioAlgorithmViewModel.HittingSet
 {
@@ -74,7 +74,7 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public HittingSetInputGroupViewModel(HittingSetRepository hittingSetRepository) : base(hittingSetRepository)
+        public HittingSetInputGroupViewModel(IHittingSetService hittingSetService) : base(hittingSetService)
         {
             HittingSetInputGroups = new ObservableCollection<HittingSetInputGroup>();
             HittingSetInputGroupSortItems = new List<string>()
@@ -105,7 +105,7 @@ namespace BioAlgorithmViewModel.HittingSet
             refreshHittingSetInputGroupEnable = false;
 
             HittingSetInputGroups.Clear();
-            List<HittingSetInputGroup> algorithms = await hittingSetRepository.GetHittingSetInputGroupAsync(HittingSetInputGroupSort);
+            List<HittingSetInputGroup> algorithms = await hittingSetService.GetHittingSetInputGroupsAsync(HittingSetInputGroupSort);
             foreach (HittingSetInputGroup a in algorithms)
                 HittingSetInputGroups.Add(a);
             ExecutionState = "Query completed.";
@@ -245,7 +245,6 @@ namespace BioAlgorithmViewModel.HittingSet
 
             //ExecutionState = "Operation running...";
             //refreshHittingSetInputGroupEnable = false;
-            //string? result = await hittingSetRepository.DeleteHittingSetInputGroupAsync(SelectedHittingSetInputGroup);
             //if (string.IsNullOrEmpty(result))
             //{
             //    HittingSetInputGroups.Remove(SelectedHittingSetInputGroup);

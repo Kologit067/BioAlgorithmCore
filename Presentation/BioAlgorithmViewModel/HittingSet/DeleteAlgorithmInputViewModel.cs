@@ -1,7 +1,7 @@
 ﻿
 using BioAlgorithm.Data.Contract.HittingSet.Data.Contract;
-using BioAlgorithm.Data.HittingSet.Data;
 using BioAlgorithm.Services.HittingSet;
+using BioAlgorithm.Services.Contract;
 using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.HittingSet.Messages;
 using HittingSet.Data.Contract;
@@ -14,7 +14,7 @@ namespace BioAlgorithmViewModel.HittingSet
     //----------------------------------------------------------------------------------------------------------------------
     public class DeleteAlgorithmInputViewModel : CaseDefinitionViewModel
     {
-        protected readonly HittingSetRepository hittingSetRepository;
+        private readonly IHittingSetService hittingSetService;
         private readonly DeleteAlgorithmInputTypeEnum  deleteAlgorithmInputType;
         private readonly DeleteAlgorithmInputMessage _message;
         private string title;
@@ -69,7 +69,7 @@ namespace BioAlgorithmViewModel.HittingSet
             {
                 MaxCount = 0;
             }
-            hittingSetRepository = new HittingSetRepository();
+            hittingSetService = new HittingSetService();
 
             Title = message.DeleteAlgorithmInputType switch
             {
@@ -109,12 +109,11 @@ namespace BioAlgorithmViewModel.HittingSet
             string error;
 
             string? result = null;
-            HittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             switch (deleteAlgorithmInputType)
             {
                 case DeleteAlgorithmInputTypeEnum.Algorithm:
 
-                    result = await hittingSetRepository.DeleteHittingSetAlgorithmAsync(new HittingSetAlgorithmGroup() { Algorithm = Algorithm });
+                    result = await hittingSetService.DeleteHittingSetAlgorithmAsync(new HittingSetAlgorithmGroup() { Algorithm = Algorithm });
                     if (string.IsNullOrEmpty(result))
                     {
                         _message.InputAlgorithmViewModel.DeleteSelectedItem();
@@ -126,7 +125,7 @@ namespace BioAlgorithmViewModel.HittingSet
 
                     break;
                 case DeleteAlgorithmInputTypeEnum.AlgorithmInput:
-                    result = await hittingSetRepository.DeleteHittingSetAlgorithmGroupAsync(new HittingSetAlgorithmGroupDimension()
+                    result = await hittingSetService.DeleteHittingSetAlgorithmGroupAsync(new HittingSetAlgorithmGroupDimension()
                     {
                         Algorithm = Algorithm,
                         Dimension = Dimension.Value,
@@ -144,7 +143,7 @@ namespace BioAlgorithmViewModel.HittingSet
                     }
                     break;
                 case DeleteAlgorithmInputTypeEnum.Input:
-                    result = await hittingSetRepository.DeleteHittingSetInputGroupAsync(new HittingSetInputGroup() 
+                    result = await hittingSetService.DeleteHittingSetInputGroupAsync(new HittingSetInputGroup()
                     { 
                         Dimension = Dimension.Value,
                         NumberOfSet = NumberOfSet.Value,

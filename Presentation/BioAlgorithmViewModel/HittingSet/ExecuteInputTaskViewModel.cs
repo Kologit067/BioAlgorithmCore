@@ -1,8 +1,9 @@
-﻿using BioAlgorithm.Data.HittingSet.Data;
+using System.Windows.Input;
+using BioAlgorithm.Data.Contract.Enums;
+using BioAlgorithm.Services.Contract;
 using BioAlgorithm.Services.HittingSet;
 using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.HittingSet.Messages;
-using System.Windows.Input;
 
 namespace BioAlgorithmViewModel.HittingSet
 {
@@ -11,7 +12,7 @@ namespace BioAlgorithmViewModel.HittingSet
     //----------------------------------------------------------------------------------------------------------------------
     public class ExecuteInputTaskViewModel : CaseDefinitionViewModel
     {
-        protected readonly HittingSetRepository hittingSetRepository;
+        private readonly IHittingSetService hittingSetService;
         private readonly KindOfInputTaskEnum KindOfInputTask;
         private string title;
         public string Title
@@ -50,7 +51,7 @@ namespace BioAlgorithmViewModel.HittingSet
             {
                 MaxCount = 0;
             }
-            hittingSetRepository = new HittingSetRepository();
+            hittingSetService = new HittingSetService();
 
             Title = message.KindOfInputTask switch
             {
@@ -81,42 +82,10 @@ namespace BioAlgorithmViewModel.HittingSet
         {
             ExecutionState = "Task running...";
             ExecuteTaskEnable = false;
-            string error;
 
-            HittingSetService hittingSetService = new HittingSetService(hittingSetRepository);
             if (Dimension.HasValue && NumberOfSet.HasValue)
             {
-                switch(KindOfInputTask)
-                {
-                    case KindOfInputTaskEnum.Isomorphism:
-                        error = await hittingSetService.TestIsomorphismAsync(string.Empty,
-                            Dimension.Value,
-                            NumberOfSet.Value,
-                            MaxCount ?? 0, false);
-                        ExecutionState = !string.IsNullOrEmpty(error) ? $"Test calculation failed: {error}" : "Test calculation completed";
-                        break;
-                    case KindOfInputTaskEnum.IsomorphismByPart:
-                        error = await hittingSetService.TestIsomorphismAsync(string.Empty,
-                            Dimension.Value,
-                            NumberOfSet.Value,
-                            MaxCount ?? 0, true);
-                        ExecutionState = !string.IsNullOrEmpty(error) ? $"Test calculation failed: {error}" : "Test calculation completed";
-                        break;
-                    case KindOfInputTaskEnum.DefineTypeTask:
-                        error = await hittingSetService.DefineTaskTypeAsync(string.Empty,
-                            Dimension.Value,
-                            NumberOfSet.Value,
-                            MaxCount ?? 0);
-                        ExecutionState = !string.IsNullOrEmpty(error) ? $"Task failed: {error}" : "Task completed";
-                        break;
-                    case KindOfInputTaskEnum.DefineGreedyComparison:
-                        error = await hittingSetService.DefineGreedyComparisonAsync(string.Empty,
-                            Dimension.Value,
-                            NumberOfSet.Value,
-                            MaxCount ?? 0);
-                        ExecutionState = !string.IsNullOrEmpty(error) ? $"Task failed: {error}" : "Task completed";
-                        break;
-                }
+                executionState = await hittingSetService.ExecuteTaskAsync(KindOfInputTask, Dimension, NumberOfSet, MaxCount);
             }
 
             ExecuteTaskEnable = true;
