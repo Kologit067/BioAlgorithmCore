@@ -1,7 +1,7 @@
 using BioAlgorithm.Data.Contract.Representatives.Data.Contract.Interfaces;
 using BioAlgorithm.Data.Representatives.Data;
 using BioAlgorithm.Services.Contract;
-using RepresentativeServices;
+using BioAlgorithm.Services.HittingSet;
 
 var builder = WebApplication.CreateBuilder(args);
 if ( builder == null)
@@ -27,6 +27,13 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+//builder.Services.AddCors(options => options.AddPolicy("AllowAngular", builder => builder
+//                    .WithOrigins("https://localhost:4200")
+//                    .AllowAnyHeader()
+//                    .AllowAnyMethod())
+//               );
+builder.Services.AddCors();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -39,6 +46,9 @@ app.UseOutputCache();
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+
+app.UseRouting();
+app.UseCors(builder => builder.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader()); 
 
 app.MapControllers();
 

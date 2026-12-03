@@ -1,7 +1,7 @@
 ﻿using BioAlgorithmViewModel;
-using BioAlgorithmViewModel.Representatives.Messages;
-using BioAlgorithmViewModel.Representatives.Utility;
-using BioAlgorithm.Core.Representatives;
+using BioAlgorithmViewModel.HittingSet.Messages;
+using BioAlgorithmViewModel.HittingSet.Utility;
+using BioAlgorithm.Core.HittingSet;
 using FindingRegulatoryMotifs.Enumeration;
 using StatisticsStorage.Accumulators;
 using System.Windows;
@@ -18,13 +18,41 @@ namespace BioAlgorithm
         {
             InitializeComponent();
             Messenger.Default.Register<AlgorithmGroupOpenWindowMessage>(this, OnAlgorithmGroupOpenWindowMessageReceived, typeof(AlgorithmGroupOpenWindowMessage));
+            Messenger.Default.Register<StartTaskMessage>(this, OnStartTaskMessageMessageReceived, typeof(StartTaskMessage));
+            Messenger.Default.Register<StartTaskStepMessage>(this, OnStartTaskStepMessageMessageReceived, typeof(StartTaskStepMessage));
+            Messenger.Default.Register<StartInputTaskMessage>(this, OnStartInputTaskMessageMessageReceived, typeof(StartInputTaskMessage));
+            Messenger.Default.Register<DeleteAlgorithmInputMessage>(this, OnStartDeleteAlgorithmInputReceived, typeof(DeleteAlgorithmInputMessage));
 
         }
 
         private void OnAlgorithmGroupOpenWindowMessageReceived(AlgorithmGroupOpenWindowMessage message)
         {
-            RepresentativeAlgorithmWindow window = new(message);
+            HittingSetAlgorithmWindow window = new(message);
             window.Show();
+        }
+
+        private void OnStartTaskMessageMessageReceived(StartTaskMessage message)
+        {
+            PrepareAndExecuteWindow window = new(message);
+            window.Show();
+        }
+
+        private void OnStartTaskStepMessageMessageReceived(StartTaskStepMessage message)
+        {
+            PrepareAndExecuteStepWindow window = new(message);
+            window.Show();
+        }
+
+        private void OnStartInputTaskMessageMessageReceived(StartInputTaskMessage message)
+        {
+            ExecuteInputTaskWindow window = new(message);
+            window.Show();
+        }
+
+        private void OnStartDeleteAlgorithmInputReceived(DeleteAlgorithmInputMessage message)
+        {
+            DeleteAlgorithmInputWindow window = new(message);
+            window.ShowDialog();
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)

@@ -1,4 +1,6 @@
-﻿using BioAlgorithm.Services.Contract;
+﻿using BioAlgorithm.Data.Contract.Representatives.Data.Contract;
+using BioAlgorithm.Services.Contract;
+using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using Representatives.Data.Contract;
@@ -6,6 +8,10 @@ using WebApi.OutputCache.V2;
 
 namespace BioAlgorythm.API.Controllers
 {
+    //    [EnableCors("AllowAngular")]
+    //----------------------------------------------------------------------------------------------------------------------
+    // class HittingSetController
+    //----------------------------------------------------------------------------------------------------------------------
     public class HittingSetController : Controller
     {
         private readonly IRepresentativeService _representativeService;
@@ -15,7 +21,7 @@ namespace BioAlgorythm.API.Controllers
             _representativeService = representativeService;
             _memoryCache = cache;
         }
-
+        //----------------------------------------------------------------------------------------------------------------------
         // GET: api/HittingSet/Algorithms
         [HttpGet]
         [Route("/api/HittingSet/Algorithms")]
@@ -25,24 +31,56 @@ namespace BioAlgorythm.API.Controllers
             if (!_memoryCache.TryGetValue("Algorithms", out List<RepresentativeAlgorithmGroup>? result))
             { 
                 result = await _representativeService.GetAlgorithmsAsync();
-                _memoryCache.Set("Algorithms", result, new MemoryCacheEntryOptions().SetAbsoluteExpiration(TimeSpan.FromMinutes(15)));
+                _memoryCache.Set("Algorithms", result, new MemoryCacheEntryOptions().SetAbsoluteExpiration(TimeSpan.FromMinutes(30)));
             }
             return Json(result);
         }
+        //----------------------------------------------------------------------------------------------------------------------
         // GET: api/HittingSet/Algorithms
         [HttpGet]
-        [Route("/api/HittingSet/GroupAlgorithms")]
+        [Route("/api/HittingSet/GroupAlgorithms/{order}")]
         [CacheOutput]
         public async Task<ActionResult> GroupAlgorithms(string order)
         {
-            if (!_memoryCache.TryGetValue("GroupAlgorithms", out List<RepresentativeAlgorithmGroupDimension>? result))
+            string cacheKey = $"GroupAlgorithms-{order}";
+            if (!_memoryCache.TryGetValue(cacheKey, out List<RepresentativeAlgorithmGroupDimension>? result))
             {
-                result = await _representativeService.GetRepresentativeAlgorithmGroupDimensionsAsync(order);
-                _memoryCache.Set("GroupAlgorithms", result, new MemoryCacheEntryOptions().SetAbsoluteExpiration(TimeSpan.FromMinutes(15)));
+                try
+                {
+                    result = await _representativeService.GetRepresentativeAlgorithmGroupDimensionsAsync(order);
+                    _memoryCache.Set(cacheKey, result, new MemoryCacheEntryOptions().SetAbsoluteExpiration(TimeSpan.FromMinutes(30)));
+                }
+                catch (Exception ex)
+                {
+                    return BadRequest(ex.Message);
+                }
             }
-            return Json(result);
+             return Json(result);
         }
-
+        //----------------------------------------------------------------------------------------------------------------------
+        // POST: api/HittingSet/Inputs
+        [HttpPost]
+        [Route("/api/HittingSet/Inputs/{order}")]
+        [CacheOutput]
+        public async Task<ActionResult> GetRepresentativeInputsAsync([FromBody] RepresentativesPerfomanceFilter representativesPerfomanceFilter, string order)
+        {
+            string cacheKey = $"HittingSetInputs-{representativesPerfomanceFilter.GetStringKey()}-{order}";
+            if (!_memoryCache.TryGetValue(cacheKey, out List<RepresentativesInput>? result))
+            {
+                try
+                {
+                    var list = await _representativeService.GetRepresentativeInputsAsync(representativesPerfomanceFilter, order);
+                    _memoryCache.Set(cacheKey, result, new MemoryCacheEntryOptions().SetAbsoluteExpiration(TimeSpan.FromMinutes(30)));
+                    return Json(list);
+                }
+                catch (Exception ex)
+                {
+                    return BadRequest(ex.Message);
+                }
+            }
+            return Json(null);
+        }
+        //----------------------------------------------------------------------------------------------------------------------
     }
+    //----------------------------------------------------------------------------------------------------------------------
 }
- 
