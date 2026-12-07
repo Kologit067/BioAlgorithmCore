@@ -11,7 +11,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition />
         </Grid.RowDefinitions>
-        <Label Grid.Row="0" FontWeight="Bold" HorizontalAlignment="Center" Margin="5">Hitting Set Bipartite Graph</Label>
+        <Label Grid.Row="0" Style="{StaticResource labelHeaderStyle}">Hitting Set Bipartite Graph</Label>
         <Grid Grid.Row="1">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>

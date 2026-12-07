@@ -27,7 +27,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
-        <Label Grid.Row="0" FontWeight="Bold" HorizontalAlignment="Center" Margin="5">Hitting Set Input Data</Label>
+        <Label Grid.Row="0" Style="{StaticResource labelHeaderStyle}">Hitting Set Input Data</Label>
         <Grid Grid.Row="1">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>

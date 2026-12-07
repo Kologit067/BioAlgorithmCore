@@ -19,10 +19,10 @@
             <ColumnDefinition/>
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
-        <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="5" FontSize="16" HorizontalAlignment="Center" Content="{Binding Title}"/>
+        <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource labelHeaderStyle}"  Content="{Binding Title}"/>
         <TextBlock  Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="15" FontSize="14" TextWrapping="Wrap" Text="{Binding Content}"/>
         <Button Grid.Row="2" Grid.Column="0" FontSize="16" Padding="3" Command="{Binding DeleteCommand}">Delete</Button>
         <Button Grid.Row="2" Grid.Column="1" FontSize="16" Padding="3" Command="{Binding CancelCommand}">Cancel</Button>
-        <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Margin="5" FontSize="16" Content="{Binding ExecutionState}"/>
+        <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource labelHeaderStyle}"  Content="{Binding ExecutionState}"/>
     </Grid>
 </Window>
