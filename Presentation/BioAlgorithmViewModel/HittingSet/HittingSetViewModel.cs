@@ -3,7 +3,6 @@ using BioAlgorithmViewModel.Common;
 using BioAlgorithmViewModel.HittingSet.Messages;
 using BioAlgorithmViewModel.HittingSet.Utility;
 using BioAlgorithm.Services.Contract;
-using BioAlgorithm.Services.HittingSet;
 
 namespace BioAlgorithmViewModel.HittingSet
 {
@@ -155,9 +154,9 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public HittingSetViewModel()
+        public HittingSetViewModel(IHittingSetService hittingSetService)
         {
-            hittingSetService = new HittingSetService();
+            this.hittingSetService = hittingSetService;
             HittingSetPerformance = new HittingSetPerformanceViewModel(hittingSetService);
             HittingSetPerformanceAlgorithm = new HittingSetPerformanceAlgorithmViewModel(hittingSetService);
             HittingSetPerformanceGroup = new HittingSetPerformanceGroupViewModel(hittingSetService);

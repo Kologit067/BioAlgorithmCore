@@ -4,6 +4,7 @@ using BioAlgorithm.Data.Contract.HittingSet.Data.Contract;
 using StatisticsStorage.Accumulators;
 using StatisticsStorage.Savers;
 using BioAlgorithm.Services.Contract;
+using BioAlgorithm.Data.Contract.HittingSet.Data.Contract.Interfaces;
 
 namespace BioAlgorithm.Services.HittingSet
 {
@@ -19,7 +20,7 @@ namespace BioAlgorithm.Services.HittingSet
         protected decimal _maxCount;
         protected bool _isSave;
         //--------------------------------------------------------------------------------------
-        public HittingSetAlgorithmDbRunner(List<IHittingSetAlgorithm> hittingSetAlgorithms, List<InputDataSlim> inputDataList, int pCardinality, int pLength, decimal maxCount,
+        public HittingSetAlgorithmDbRunner(List<IHittingSetAlgorithm> hittingSetAlgorithms, IHittingSetRepository hittingSetRepository, List<InputDataSlim> inputDataList, int pCardinality, int pLength, decimal maxCount,
             int bufferSize, int pMinimumValue = 1, int pForwardAdditive = 1, bool isSave = true)
         {
             this.hittingSetAlgorithms = hittingSetAlgorithms;
@@ -40,11 +41,11 @@ namespace BioAlgorithm.Services.HittingSet
                     IHittingSetSaver saver = null;
                     if (algorithm.AlgorithmName == "Empty")
                     {
-                        saver = new HittingSetInputSaver();
+                        saver = new HittingSetInputSaver(hittingSetRepository);
                     }
                     else
                     {
-                        saver = new HittingSetSaver();
+                        saver = new HittingSetSaver(hittingSetRepository);
                     }
 
                     var statisticAccumulator = new HittingSetStatisticAccumulator(saver, pLength, pCardinality, (decimal)_maxCount, (decimal)1, bufferSize);

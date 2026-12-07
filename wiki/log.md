@@ -2,6 +2,10 @@
 
 Новые записи добавлять сверху, старую историю не переписывать.
 
+## 2026-12-03
+
+В WPF добавлен `Microsoft.Extensions.DependencyInjection`: `IHittingSetRepository` и `IHittingSetService` зарегистрированы как singleton, а ViewModel и окна Hitting Set получают сервис и репозиторий через конструкторы; сборка успешна.
+
 ## 2026-12-02
 
 Подготовка фильтра сравнения жадных алгоритмов перенесена из ViewModel в `HittingSetService`; сборка успешна.

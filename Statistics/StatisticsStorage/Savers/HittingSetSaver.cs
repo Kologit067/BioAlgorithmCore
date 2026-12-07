@@ -1,6 +1,6 @@
 ﻿using System.Data;
 using StatisticsStorage.Accumulators.Objects;
-using BioAlgorithm.Data.HittingSet.Data;
+using BioAlgorithm.Data.Contract.HittingSet.Data.Contract.Interfaces;
 using Microsoft.Data.SqlClient;
 using BaseContract.Interfaces;
 
@@ -9,12 +9,12 @@ namespace StatisticsStorage.Savers
     public class HittingSetSaver : IHittingSetSaver
     {
         private string _connectionString;
-        private readonly HittingSetRepository _hittingSetRepository;
-        public HittingSetSaver()
+        private readonly IHittingSetRepository _hittingSetRepository;
+        public HittingSetSaver(IHittingSetRepository hittingSetRepository)
         {
  //           _connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["bioalgorithmhs"].ConnectionString;
             _connectionString = "Data Source=LAPTOP-8098K11E\\SQLEXPRESS;Initial Catalog=BioAlgorithmHS;Integrated Security=true;TrustServerCertificate=True";
-            _hittingSetRepository = new HittingSetRepository(_connectionString);
+            _hittingSetRepository = hittingSetRepository;
         }
 
         public string Save(List<HittingSetPerfomance> hittingSetPerfomances)

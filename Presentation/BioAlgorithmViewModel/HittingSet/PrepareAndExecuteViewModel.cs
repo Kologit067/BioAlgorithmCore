@@ -2,7 +2,6 @@ using System.Windows.Input;
 using BioAlgorithmViewModel.Common;
 using System.Collections.ObjectModel;
 using BioAlgorithmViewModel.HittingSet.Messages;
-using BioAlgorithm.Services.HittingSet;
 using BioAlgorithm.Services.Contract;
 using BioAlgorithm.Core.HittingSet;
 
@@ -42,11 +41,12 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public PrepareAndExecuteViewModel()
+        protected PrepareAndExecuteViewModel(IHittingSetService hittingSetService)
         {
-
+            this.hittingSetService = hittingSetService;
         }
-        public PrepareAndExecuteViewModel(StartTaskMessage message)
+        public PrepareAndExecuteViewModel(StartTaskMessage message, IHittingSetService hittingSetService)
+            : this(hittingSetService)
         {
             if (message.Algorithm != null && algorithmItems != null)
             {
@@ -64,7 +64,6 @@ namespace BioAlgorithmViewModel.HittingSet
             {
                 Dimension = message.Dimension;
             }
-            hittingSetService = new HittingSetService();
             FillAlgorithm();
             PropertyChanged += PrepareAndExecuteViewModel_PropertyChanged;
         }

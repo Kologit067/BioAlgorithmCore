@@ -6,6 +6,7 @@ using FindingRegulatoryMotifs.Enumeration;
 using StatisticsStorage.Accumulators;
 using System.Windows;
 using System.Windows.Data;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BioAlgorithm
 {
@@ -14,9 +15,13 @@ namespace BioAlgorithm
     /// </summary>
     public partial class BioAlgorithmView : Window
     {
-        public BioAlgorithmView()
+        private readonly IServiceProvider serviceProvider;
+
+        public BioAlgorithmView(AlgorithmViewModel viewModel, IServiceProvider serviceProvider)
         {
             InitializeComponent();
+            this.serviceProvider = serviceProvider;
+            DataContext = viewModel;
             Messenger.Default.Register<AlgorithmGroupOpenWindowMessage>(this, OnAlgorithmGroupOpenWindowMessageReceived, typeof(AlgorithmGroupOpenWindowMessage));
             Messenger.Default.Register<StartTaskMessage>(this, OnStartTaskMessageMessageReceived, typeof(StartTaskMessage));
             Messenger.Default.Register<StartTaskStepMessage>(this, OnStartTaskStepMessageMessageReceived, typeof(StartTaskStepMessage));
@@ -27,31 +32,31 @@ namespace BioAlgorithm
 
         private void OnAlgorithmGroupOpenWindowMessageReceived(AlgorithmGroupOpenWindowMessage message)
         {
-            HittingSetAlgorithmWindow window = new(message);
+            HittingSetAlgorithmWindow window = ActivatorUtilities.CreateInstance<HittingSetAlgorithmWindow>(serviceProvider, message);
             window.Show();
         }
 
         private void OnStartTaskMessageMessageReceived(StartTaskMessage message)
         {
-            PrepareAndExecuteWindow window = new(message);
+            PrepareAndExecuteWindow window = ActivatorUtilities.CreateInstance<PrepareAndExecuteWindow>(serviceProvider, message);
             window.Show();
         }
 
         private void OnStartTaskStepMessageMessageReceived(StartTaskStepMessage message)
         {
-            PrepareAndExecuteStepWindow window = new(message);
+            PrepareAndExecuteStepWindow window = ActivatorUtilities.CreateInstance<PrepareAndExecuteStepWindow>(serviceProvider, message);
             window.Show();
         }
 
         private void OnStartInputTaskMessageMessageReceived(StartInputTaskMessage message)
         {
-            ExecuteInputTaskWindow window = new(message);
+            ExecuteInputTaskWindow window = ActivatorUtilities.CreateInstance<ExecuteInputTaskWindow>(serviceProvider, message);
             window.Show();
         }
 
         private void OnStartDeleteAlgorithmInputReceived(DeleteAlgorithmInputMessage message)
         {
-            DeleteAlgorithmInputWindow window = new(message);
+            DeleteAlgorithmInputWindow window = ActivatorUtilities.CreateInstance<DeleteAlgorithmInputWindow>(serviceProvider, message);
             window.ShowDialog();
         }
 
@@ -87,11 +92,6 @@ namespace BioAlgorithm
 
         }
 
-        private void Window_Loaded(object sender, RoutedEventArgs e)
-        {
-            var viewModel = new AlgorithmViewModel();
-            DataContext = viewModel;
-        }
     }
     //-------------------------------------------------------------------------------------------------------------------
     // class VisibilityConverter
