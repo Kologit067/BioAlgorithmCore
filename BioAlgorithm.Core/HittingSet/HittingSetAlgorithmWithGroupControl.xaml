@@ -36,7 +36,7 @@
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
                 <Label Grid.Row="0" Grid.Column="2" Content="Top" Margin="2"/>
-                <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding HittingSetPerfomanceFilter.Top}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding HittingSetPerfomanceFilter.Top}"/>
                 <Label Grid.Column="0" Content="Sort" Margin="2"/>
                 <ComboBox Grid.Column="1" Name="cbRPOrder"  ItemsSource="{Binding HittingSetPerformanceSortItems}"
                                   SelectedItem="{Binding SelectedHittingSetPerformanceSort}" IsEditable="true" IsReadOnly="true"/>
@@ -47,35 +47,35 @@
                     <Image Width="25" Height="25" Source="/Pictures/reload.png" ToolTip="Reload"/>
                 </Button>
                 <Label Grid.Row="1" Grid.Column="0" Content="Algorithm" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding HittingSetPerfomanceFilter.Algorithm}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding HittingSetPerfomanceFilter.Algorithm}"/>
                 <Label Grid.Row="1" Grid.Column="2" Content="Dimension" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding HittingSetPerfomanceFilter.Dimension}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding HittingSetPerfomanceFilter.Dimension}"/>
                 <Label Grid.Row="1" Grid.Column="4" Content="NumberOfSet" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="5" Text="{Binding HittingSetPerfomanceFilter.NumberOfSet}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="5" Text="{Binding HittingSetPerfomanceFilter.NumberOfSet}"/>
                 <Label Grid.Row="1" Grid.Column="6" Content="MaxCount" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="7" Text="{Binding HittingSetPerfomanceFilter.MaxCount}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="7" Text="{Binding HittingSetPerfomanceFilter.MaxCount}"/>
                 <Label Grid.Row="2" Grid.Column="6" Content="Step" Margin="2"/>
-                <TextBox Grid.Row="2" Grid.Column="7" Text="{Binding HittingSetPerfomanceFilter.Step}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="2" Grid.Column="7" Text="{Binding HittingSetPerfomanceFilter.Step}"/>
                 <Label Grid.Row="2" Grid.Column="0" Content="InputLen" Margin="2"/>
-                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding HittingSetPerfomanceFilter.InputLen}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding HittingSetPerfomanceFilter.InputLen}"/>
                 <Label Grid.Row="2" Grid.Column="2" Content="InputLenSort" Margin="2"/>
-                <TextBox Grid.Row="2" Grid.Column="3" Text="{Binding HittingSetPerfomanceFilter.InputLenSort}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="2" Grid.Column="3" Text="{Binding HittingSetPerfomanceFilter.InputLenSort}"/>
                 <Label Grid.Row="2" Grid.Column="4" Content="IsComplete" Margin="2"/>
-                <TextBox Grid.Row="2" Grid.Column="5" Text="{Binding HittingSetPerfomanceFilter.IsComplete}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="2" Grid.Column="5" Text="{Binding HittingSetPerfomanceFilter.IsComplete}"/>
                 <Label Grid.Row="3" Grid.Column="0" Content="NumberOfIteration From" Margin="2"/>
-                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding HittingSetPerfomanceFilter.NumberOfIterationFrom}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding HittingSetPerfomanceFilter.NumberOfIterationFrom}"/>
                 <Label Grid.Row="3" Grid.Column="2" Content="To" Margin="2"/>
-                <TextBox Grid.Row="3" Grid.Column="3" Text="{Binding HittingSetPerfomanceFilter.NumberOfIterationTo}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="3" Grid.Column="3" Text="{Binding HittingSetPerfomanceFilter.NumberOfIterationTo}"/>
                 <Label Grid.Row="3" Grid.Column="4" Content="Duration From" Margin="2"/>
-                <TextBox Grid.Row="3" Grid.Column="5" Text="{Binding HittingSetPerfomanceFilter.DurationFrom}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="3" Grid.Column="5" Text="{Binding HittingSetPerfomanceFilter.DurationFrom}"/>
                 <Label Grid.Row="3" Grid.Column="6" Content="To" Margin="2"/>
-                <TextBox Grid.Row="3" Grid.Column="7" Text="{Binding HittingSetPerfomanceFilter.DurationTo}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="3" Grid.Column="7" Text="{Binding HittingSetPerfomanceFilter.DurationTo}"/>
                 <Label Grid.Row="4" Grid.Column="0" Content="CountTermina lFrom" Margin="2"/>
-                <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding HittingSetPerfomanceFilter.CountTerminalFrom}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding HittingSetPerfomanceFilter.CountTerminalFrom}"/>
                 <Label Grid.Row="4" Grid.Column="2" Content="To" Margin="2"/>
-                <TextBox Grid.Row="4" Grid.Column="3" Text="{Binding HittingSetPerfomanceFilter.CountTerminalTo}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="4" Grid.Column="3" Text="{Binding HittingSetPerfomanceFilter.CountTerminalTo}"/>
                 <Label Grid.Row="4" Grid.Column="4" Content="BestValue" Margin="2"/>
-                <TextBox Grid.Row="4" Grid.Column="5" Text="{Binding HittingSetPerfomanceFilter.BestValue}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="4" Grid.Column="5" Text="{Binding HittingSetPerfomanceFilter.BestValue}"/>
             </Grid>
             <Grid Grid.Row="1">
                 <Grid.ColumnDefinitions>

@@ -25,9 +25,9 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <Label Grid.Row="0" Grid.Column="0" Content="Dimension" Margin="2,2,2,2"/>
-        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Dimension}" Margin="2,2,2,2" VerticalContentAlignment="Center"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Dimension}"/>
         <Label Grid.Row="0" Grid.Column="2" Content="NumberOfSet" Margin="2,2,2,2"/>
-        <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding NumberOfSet}" Margin="2,2,2,2" VerticalContentAlignment="Center" />
+        <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding NumberOfSet}" />
         <CheckBox Grid.Row="0" Grid.Column="4" IsChecked="{Binding IsInputForce}" Content="Is Input Force " Margin="2,2,2,2" VerticalContentAlignment="Center" />
 
         <Label Grid.Row="3" Grid.Column="0" Content="Algorithm" Margin="2,2,2,2"/>

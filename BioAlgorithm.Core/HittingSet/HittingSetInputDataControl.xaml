@@ -56,8 +56,8 @@
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
                 <Label Grid.Row="0" Grid.Column="2" Content="Top" Margin="2"/>
-                <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding HittingSetFilter.Top}" Margin="2" 
-                         Width="70" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding HittingSetFilter.Top}"
+                         Width="70"/>
                 <StackPanel Grid.Column="4" Grid.ColumnSpan="6" Orientation="Horizontal">
                     <Button  ToolTip="Reload" Command="{Binding RefreshHittingSetInputListCommand}" Margin="2">
                         <Image Width="25" Height="25" Source="/Pictures/reload.png" ToolTip="Reload"/>
@@ -85,21 +85,21 @@
                 <ComboBox Grid.Column="1" Name="cbRPOrder"  ItemsSource="{Binding InputDataSortItems}"
                                   SelectedItem="{Binding SelectedInputDataSort}" IsEditable="true" IsReadOnly="true"/>
                 <Label Grid.Row="1" Grid.Column="0" Content="Dimension" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding HittingSetFilter.Dimension}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding HittingSetFilter.Dimension}"/>
                 <Label Grid.Row="1" Grid.Column="2" Content="NumberOfSet" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding HittingSetFilter.NumberOfSet}" Margin="2" 
-                         Width="70" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding HittingSetFilter.NumberOfSet}"
+                         Width="70"/>
                 <Label Grid.Row="1" Grid.Column="4" Content="MaxCount" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="5" Text="{Binding HittingSetFilter.MaxCount}" Margin="2" 
-                         Width="150" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="5" Text="{Binding HittingSetFilter.MaxCount}"
+                         Width="150"/>
                 <Label Grid.Row="2" Grid.Column="0" Content="Step" Margin="2"/>
-                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding HittingSetFilter.Step}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding HittingSetFilter.Step}"/>
                 <Label Grid.Row="1" Grid.Column="6" Content="InputLen" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="7" Text="{Binding HittingSetFilter.InputLen}" Margin="2" 
-                         Width="100" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="7" Text="{Binding HittingSetFilter.InputLen}"
+                         Width="100"/>
                 <Label Grid.Row="1" Grid.Column="8" Content="InputLenSort" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="9" Text="{Binding HittingSetFilter.InputLenSort}" Margin="2" 
-                         Width="100" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="9" Text="{Binding HittingSetFilter.InputLenSort}"
+                         Width="100"/>
                 <StackPanel Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="4" Orientation="Horizontal" Margin="5,0,0,0">
                     <ComboBox Name="cbTaskTypeFilter"  ItemsSource="{Binding TaskTypeFilterTypeSource}" Margin="0,0,10,0"
                   SelectedItem="{Binding HittingSetFilter.TaskTypeFilterType}" IsEditable="true" IsReadOnly="true"/>

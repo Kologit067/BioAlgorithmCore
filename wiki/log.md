@@ -2,6 +2,10 @@
 
 Новые записи добавлять сверху, старую историю не переписывать.
 
+## 2026-12-07
+
+Стили `TextBox` вынесены в общий словарь ресурсов; локальные `Margin`, `VerticalContentAlignment` и стили удалены из XAML. Сборка решения успешна (0 ошибок, 656 существующих предупреждений).
+
 ## 2026-12-03
 
 В WPF добавлен `Microsoft.Extensions.DependencyInjection`: `IHittingSetRepository` и `IHittingSetService` зарегистрированы как singleton, а ViewModel и окна Hitting Set получают сервис и репозиторий через конструкторы; сборка успешна.

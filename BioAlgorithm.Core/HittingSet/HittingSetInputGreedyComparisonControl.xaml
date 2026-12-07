@@ -57,8 +57,8 @@
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
                 <Label Grid.Row="0" Grid.Column="2" Content="Top" Margin="2"/>
-                <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding HittingSetFilter.Top}" Margin="2" 
-                         VerticalContentAlignment="Center" Width="100"/>
+                <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding HittingSetFilter.Top}"
+                         Width="100"/>
                 <StackPanel Grid.Column="4" Grid.ColumnSpan="6" Orientation="Horizontal">
                     <Button  ToolTip="Reload" Command="{Binding RefreshHittingSetInputListCommand}" Margin="2">
                         <Image Width="25" Height="25" Source="/Pictures/reload.png" ToolTip="Reload"/>
@@ -74,12 +74,12 @@
                 <ComboBox Grid.Column="1" Name="cbRPOrder"  ItemsSource="{Binding InputDataSortItems}"
                                   SelectedItem="{Binding SelectedInputDataSort}" IsEditable="true" IsReadOnly="true"/>
                 <Label Grid.Row="1" Grid.Column="0" Content="Dimension" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding HittingSetFilter.Dimension}" Margin="2" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding HittingSetFilter.Dimension}"/>
                 <Label Grid.Row="1" Grid.Column="2" Content="NumberOfSet" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding HittingSetFilter.NumberOfSet}" Margin="2" VerticalContentAlignment="Center"
+                <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding HittingSetFilter.NumberOfSet}"
                           Width="100"/>
                 <Label Grid.Row="1" Grid.Column="4" Content="MaxCount" Margin="2" />
-                <TextBox Grid.Row="1" Grid.Column="5" Text="{Binding HittingSetFilter.MaxCount}" Margin="2" VerticalContentAlignment="Center"
+                <TextBox Grid.Row="1" Grid.Column="5" Text="{Binding HittingSetFilter.MaxCount}"
                          Width="100"/>
                 <StackPanel Grid.Row="1" Grid.Column="6" Grid.ColumnSpan="4" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
                     <Label Content="Input ask Type"  Width="150"/>
