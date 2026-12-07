@@ -313,7 +313,7 @@ SELECT [Algorithm],
 	SUM(SumDuration)/SUM(cnt) AS AverageDuration
 FROM CTE
 GROUP BY [Algorithm]";
-                algorithmGroups = ( await db.QueryAsync<HittingSetAlgorithmGroup>(sql,commandTimeout: 300)).ToList();
+                algorithmGroups = ( await db.QueryAsync<HittingSetAlgorithmGroup>(sql,commandTimeout: 600)).ToList();
             }
             return algorithmGroups;
         }
