@@ -253,9 +253,9 @@
                 </DataGrid.Columns>
             </DataGrid>
             <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="4">
-                <TextBlock Text="{Binding ExecutionState}" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding ExecutionState}"/>
                 <Label Content="Total number of rows" Margin="10,0,5,0"/>
-                <TextBlock Text="{Binding TotalNumberRows}" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding TotalNumberRows}"/>
             </StackPanel>
         </Grid>
     </Grid>
