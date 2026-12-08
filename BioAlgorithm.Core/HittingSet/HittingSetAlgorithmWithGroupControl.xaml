@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="BioAlgorithm.Core.HittingSet.HittingSetAlgorithmWithGroupControl"
+<UserControl x:Class="BioAlgorithm.Core.HittingSet.HittingSetAlgorithmWithGroupControl"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -43,8 +43,8 @@
                 <Label Grid.Column="4" Content="Group Column" Margin="2"/>
                 <ComboBox Grid.Column="5" Name="cbGroupColumn"  ItemsSource="{Binding GroupColumnItems}"
                                   SelectedItem="{Binding SelectedGroupColumn}" IsEditable="true" IsReadOnly="true"/>
-                <Button Grid.Column="7" Width="30" Command="{Binding RefreshHittingSetPerformanceListCommand}">
-                    <Image Width="25" Height="25" Source="/Pictures/reload.png" ToolTip="Reload"/>
+                <Button Style="{StaticResource imageButtonStyle}" Grid.Column="7" Command="{Binding RefreshHittingSetPerformanceListCommand}">
+                    <Image Style="{StaticResource buttonImageStyle}" Source="/Pictures/reload.png" ToolTip="Reload"/>
                 </Button>
                 <Label Grid.Row="1" Grid.Column="0" Content="Algorithm" Margin="2"/>
                 <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding HittingSetPerfomanceFilter.Algorithm}"/>
