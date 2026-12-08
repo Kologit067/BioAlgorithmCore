@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="BioAlgorithm.Core.HittingSet.HittingSetAlgorithmCompareControl"
+<UserControl x:Class="BioAlgorithm.Core.HittingSet.HittingSetAlgorithmCompareControl"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -6,27 +6,12 @@
              xmlns:local="clr-namespace:BioAlgorithm.Core.HittingSet"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <UserControl.Resources>
-        <Style TargetType="{x:Type Label}">
-            <Setter Property="Margin" Value="2,3,5,5" />
-            <Setter Property="Padding" Value="0,0,0,5" />
-            <Setter Property="Foreground" Value="Black" />
-        </Style>
-        <Style TargetType="{x:Type TextBox}">
-            <Setter Property="Margin" Value="0,0,0,5" />
-        </Style>
-        <Style TargetType="{x:Type Button}">
-            <Setter Property="Width" Value="70" />
-            <Setter Property="Height" Value="25" />
-            <Setter Property="Margin" Value="5,0,0,0" />
-        </Style>
-    </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition />
         </Grid.RowDefinitions>
-        <Label Grid.Row="0" FontWeight="Bold" HorizontalAlignment="Center" Margin="5">Hitting Set Algorithm Compare</Label>
+        <Label Grid.Row="0" Style="{StaticResource labelHeaderStyle}">Hitting Set Algorithm Compare</Label>
         <Grid Grid.Row="1">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -45,8 +30,8 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
-            <Button Grid.Row="0" Grid.Column="7" HorizontalAlignment="Left" Width="30" Height="30" Command="{Binding RefreshHittingSetCompareListCommand}">
-                <Image Width="25" Height="25" Source="/Pictures/reload.png" ToolTip="Reload"/>
+            <Button Style="{StaticResource imageButtonStyle}" Grid.Row="0" Grid.Column="7" HorizontalAlignment="Left" Command="{Binding RefreshHittingSetCompareListCommand}">
+                <Image Style="{StaticResource buttonImageStyle}" Source="/Pictures/reload.png" ToolTip="Reload"/>
             </Button>
             <Label Content="Number Of Set" Grid.Row="0" Grid.Column="0"/>
             <ComboBox Grid.Row="0" Grid.Column="1" Name="cbNumberOfSet"  ItemsSource="{Binding NumberOfSetItems}"
@@ -79,10 +64,8 @@
             <ComboBox Grid.Row="2" Grid.Column="7" Name="cbElemenationCount"  ItemsSource="{Binding CompareOptionItems}"
                       SelectedItem="{Binding SelectedElemenationCountCompare}" IsEditable="true" IsReadOnly="true"/>
             <DataGrid Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="8"
-                      ItemsSource="{Binding HittingSetPerfomanceCompareList}" IsReadOnly="false" AutoGenerateColumns="False" Margin="1"
-                               AlternationCount="2" RowBackground="#DDDDFF" AlternatingRowBackground="#CCCCEE"
-                               SelectedItem="{Binding SelectedHittingSetPerfomanceCompare}"
-                               SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False" CanUserDeleteRows="False">
+                      ItemsSource="{Binding HittingSetPerfomanceCompareList}"
+                               SelectedItem="{Binding SelectedHittingSetPerfomanceCompare}">
                 <DataGrid.Columns>
                     <DataGridTemplateColumn>
                         <DataGridTemplateColumn.CellTemplate>
