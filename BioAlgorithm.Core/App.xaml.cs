@@ -1,6 +1,6 @@
 using System.Windows;
 using BioAlgorithm.Data.Contract.HittingSet.Data.Contract.Interfaces;
-using BioAlgorithm.Data.HittingSet.Data;
+using BioAlgorithm.Dapper.Data.HittingSet.Data;
 using BioAlgorithm.Services.Contract;
 using BioAlgorithm.Services.HittingSet;
 using BioAlgorithmViewModel;

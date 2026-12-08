@@ -50,6 +50,7 @@
     <ProjectReference Include="..\Algorithm\Exponential\FindingRegulatoryMotifs\FindingRegulatoryMotifs.csproj" />
     <ProjectReference Include="..\Presentation\BioAlgorithmViewModel\BioAlgorithmViewModel.csproj" />
     <ProjectReference Include="..\Services\BioAlgorithm.Services\BioAlgorithm.Services.csproj" />
+    <ProjectReference Include="..\Data\BioAlgorithm.Dapper.Data\BioAlgorithm.Dapper.Data.csproj" />
     <ProjectReference Include="..\Statistics\StatisticsStorage\StatisticsStorage.csproj" />
   </ItemGroup>
 
