@@ -82,18 +82,14 @@
                     <ColumnDefinition Width="1*"/>
                     <ColumnDefinition Width="6*"/>
                 </Grid.ColumnDefinitions>
-                <DataGrid Grid.Column="0" ItemsSource="{Binding Path=HittingSetPerformanceAsGroupList}" IsReadOnly="false" AutoGenerateColumns="False" Margin="1"
-                           AlternationCount="2" RowBackground="#DDDDFF" AlternatingRowBackground="#CCCCEE"
-                           SelectedItem="{Binding SelectedHittingSetPerformanceAsGroup}" IsSynchronizedWithCurrentItem="True"
-                           SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False" CanUserDeleteRows="False">
+                <DataGrid Grid.Column="0" ItemsSource="{Binding Path=HittingSetPerformanceAsGroupList}"
+                           SelectedItem="{Binding SelectedHittingSetPerformanceAsGroup}" IsSynchronizedWithCurrentItem="True">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="{Binding ColumnGroupName}" Binding="{Binding ColumnGroupValue}" MinWidth="200"></DataGridTextColumn>
                     </DataGrid.Columns>
                 </DataGrid>
-                <DataGrid Grid.Column="1" ItemsSource="{Binding Path=HittingSetPerformanceAsGroupList/HittingSetPerfomanceList}" IsReadOnly="false" AutoGenerateColumns="False" Margin="1"
-                           AlternationCount="2" RowBackground="#DDDDFF" AlternatingRowBackground="#CCCCEE"
-                           SelectedItem="{Binding SelectdHittingSetItem}"
-                           SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False" CanUserDeleteRows="False">
+                <DataGrid Grid.Column="1" ItemsSource="{Binding Path=HittingSetPerformanceAsGroupList/HittingSetPerfomanceList}"
+                           SelectedItem="{Binding SelectdHittingSetItem}">
                     <DataGrid.Columns>
                         <DataGridTemplateColumn>
                             <DataGridTemplateColumn.CellTemplate>

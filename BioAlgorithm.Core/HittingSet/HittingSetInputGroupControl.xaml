@@ -22,10 +22,8 @@
                                  SelectedItem="{Binding HittingSetInputGroupSort}" IsEditable="true" IsReadOnly="true"/>
                 <Label FontWeight="Bold" Margin="50,0,0,0" VerticalAlignment="Center" Style="{StaticResource labelHeaderStyle}">Hitting Set Group Input List</Label>
             </StackPanel>
-            <DataGrid Grid.Row="1" ItemsSource="{Binding HittingSetInputGroups}" IsReadOnly="false" AutoGenerateColumns="False" Margin="1"
-                          AlternationCount="2" RowBackground="#DDDDFF" AlternatingRowBackground="#CCCCEE"
-                          SelectedItem="{Binding SelectedHittingSetInputGroup}"
-                          SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False" CanUserDeleteRows="False">
+            <DataGrid Grid.Row="1" ItemsSource="{Binding HittingSetInputGroups}"
+                          SelectedItem="{Binding SelectedHittingSetInputGroup}">
                 <DataGrid.Columns>
                     <DataGridTemplateColumn>
                         <DataGridTemplateColumn.CellTemplate>

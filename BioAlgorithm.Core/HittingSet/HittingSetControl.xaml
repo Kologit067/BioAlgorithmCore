@@ -75,10 +75,8 @@
                 <Label Grid.Row="4" Grid.Column="4" Content="BestValue" Margin="2"/>
                 <TextBox Grid.Row="4" Grid.Column="5" Text="{Binding HittingSetPerfomanceFilter.BestValue}"/>
             </Grid>
-            <DataGrid Grid.Row="1" ItemsSource="{Binding HittingSetPerformanceList}" IsReadOnly="false" AutoGenerateColumns="False" Margin="1"
-                           AlternationCount="2" RowBackground="#DDDDFF" AlternatingRowBackground="#CCCCEE"
-                           SelectedItem="{Binding SelectedHittingSetItem}"
-                           SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False" CanUserDeleteRows="False">
+            <DataGrid Grid.Row="1" ItemsSource="{Binding HittingSetPerformanceList}"
+                           SelectedItem="{Binding SelectedHittingSetItem}">
                 <DataGrid.Columns>
                     <DataGridTemplateColumn>
                         <DataGridTemplateColumn.CellTemplate>

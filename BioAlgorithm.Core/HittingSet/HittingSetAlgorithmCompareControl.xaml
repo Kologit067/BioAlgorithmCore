@@ -64,10 +64,8 @@
             <ComboBox Grid.Row="2" Grid.Column="7" Name="cbElemenationCount"  ItemsSource="{Binding CompareOptionItems}"
                       SelectedItem="{Binding SelectedElemenationCountCompare}" IsEditable="true" IsReadOnly="true"/>
             <DataGrid Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="8"
-                      ItemsSource="{Binding HittingSetPerfomanceCompareList}" IsReadOnly="false" AutoGenerateColumns="False" Margin="1"
-                               AlternationCount="2" RowBackground="#DDDDFF" AlternatingRowBackground="#CCCCEE"
-                               SelectedItem="{Binding SelectedHittingSetPerfomanceCompare}"
-                               SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False" CanUserDeleteRows="False">
+                      ItemsSource="{Binding HittingSetPerfomanceCompareList}"
+                               SelectedItem="{Binding SelectedHittingSetPerfomanceCompare}">
                 <DataGrid.Columns>
                     <DataGridTemplateColumn>
                         <DataGridTemplateColumn.CellTemplate>

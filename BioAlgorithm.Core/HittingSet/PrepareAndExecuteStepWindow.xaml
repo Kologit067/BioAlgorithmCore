@@ -1,4 +1,4 @@
-﻿<Window x:Class="BioAlgorithm.Core.HittingSet.PrepareAndExecuteStepWindow"
+<Window x:Class="BioAlgorithm.Core.HittingSet.PrepareAndExecuteStepWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -37,9 +37,7 @@
         <ComboBox Grid.Row="2" Grid.Column="3" Name="cbCombinationType"  ItemsSource="{Binding CombinationTypeItems}"
                   SelectedItem="{Binding CombinationType}" Grid.ColumnSpan="2"  />
         <Label Grid.Row="3" Grid.Column="0" Content="Algorithm" Margin="2,2,2,2"/>
-        <DataGrid Grid.Row="3"  Grid.ColumnSpan="4" Grid.Column="1" ItemsSource="{Binding AlgorithmItems}" IsReadOnly="false" AutoGenerateColumns="False" Margin="1"
-                           AlternationCount="2" RowBackground="#DDDDFF" AlternatingRowBackground="#CCCCEE"
-                           SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False" CanUserDeleteRows="False">
+        <DataGrid Grid.Row="3"  Grid.ColumnSpan="4" Grid.Column="1" ItemsSource="{Binding AlgorithmItems}">
             <DataGrid.Resources>
                 <Style TargetType="{x:Type DataGridCellsPresenter}">
                     <Setter Property="VerticalAlignment" Value="Center"/>

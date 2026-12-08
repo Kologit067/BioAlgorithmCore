@@ -20,10 +20,8 @@
                     <Image Style="{StaticResource buttonImageStyle}" Source="/Pictures/reload.png" ToolTip="Reload"/>
                 </Button>
             </StackPanel>
-            <DataGrid Grid.Row="2" ItemsSource="{Binding HittingSetAlgorithmGroups}" IsReadOnly="false" AutoGenerateColumns="False" Margin="1"
-                           AlternationCount="2" RowBackground="#DDDDFF" AlternatingRowBackground="#CCCCEE"
-                           SelectedItem="{Binding SelectedAlgorithm}"
-                           SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False" CanUserDeleteRows="False">
+            <DataGrid Grid.Row="2" ItemsSource="{Binding HittingSetAlgorithmGroups}"
+                           SelectedItem="{Binding SelectedAlgorithm}">
                 <DataGrid.Columns>
                     <DataGridTemplateColumn>
                     <DataGridTemplateColumn.CellTemplate>

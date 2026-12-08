@@ -40,4 +40,17 @@
         <Setter Property="Height" Value="30" />
     </Style>
 
+    <Style TargetType="{x:Type DataGrid}">
+        <Setter Property="IsReadOnly" Value="False" />
+        <Setter Property="AutoGenerateColumns" Value="False" />
+        <Setter Property="Margin" Value="1" />
+        <Setter Property="AlternationCount" Value="2" />
+        <Setter Property="RowBackground" Value="#DDDDFF" />
+        <Setter Property="AlternatingRowBackground" Value="#CCCCEE" />
+        <Setter Property="SelectionMode" Value="Single" />
+        <Setter Property="SelectionUnit" Value="FullRow" />
+        <Setter Property="CanUserAddRows" Value="False" />
+        <Setter Property="CanUserDeleteRows" Value="False" />
+    </Style>
+
 </ResourceDictionary>
