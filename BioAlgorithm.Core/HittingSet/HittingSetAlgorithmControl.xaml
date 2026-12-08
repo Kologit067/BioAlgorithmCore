@@ -15,7 +15,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Label Style="{StaticResource labelHeaderStyle}">Hitting Set Algorithm List</Label>
-            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="4">
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0">
                 <Button Command="{Binding RefreshHittingSetAlgorithmListCommand}">
                     <Image Width="25" Height="25" Source="/Pictures/reload.png" ToolTip="Reload"/>
                 </Button>

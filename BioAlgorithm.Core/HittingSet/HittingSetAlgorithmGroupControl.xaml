@@ -20,7 +20,7 @@
                 <Label Content="Sort" Margin="15,1,5,1"/>
                 <ComboBox Name="cbPerformanceOrder"  ItemsSource="{Binding AlgorithmGroupSortItems}"
                                   SelectedItem="{Binding AlgorithmGroupListSort}" IsEditable="true" IsReadOnly="true"/>
-                <Label FontWeight="Bold" Margin="50,0,0,0">Hitting Set Group Input-Algorithm List</Label>
+                <Label FontWeight="Bold" Margin="50,0,0,0" VerticalAlignment="Center" Style="{StaticResource labelHeaderStyle}">Hitting Set Group Input-Algorithm List</Label>
             </StackPanel>
             <DataGrid Grid.Row="1" ItemsSource="{Binding HittingSetAlgorithmGroupByDimensions}" IsReadOnly="false" AutoGenerateColumns="False" Margin="1"
                            AlternationCount="2" RowBackground="#DDDDFF" AlternatingRowBackground="#CCCCEE"
