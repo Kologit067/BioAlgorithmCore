@@ -15,6 +15,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{2F
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BioAlgorithm.Data", "Data\BioAlgorithm.Data\BioAlgorithm.Data.csproj", "{8D6BF5CA-4AE2-457D-8869-4FD73EAB9DEF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BioAlgorithm.Dapper.Data", "Data\BioAlgorithm.Dapper.Data\BioAlgorithm.Dapper.Data.csproj", "{A1E27544-E07C-4B69-A92B-01D3BB5A4408}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BioAlgorithm.Services", "Services\BioAlgorithm.Services\BioAlgorithm.Services.csproj", "{2A030C23-838B-4DD1-9651-F7E2E9EBC101}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BioAlgorithm.Services.Contract", "Services\BioAlgorithm.Services.Contract\BioAlgorithm.Services.Contract.csproj", "{DE51F23E-62B0-4A7F-A8CA-E779F475DE05}"
@@ -81,6 +83,10 @@ Global
 		{8D6BF5CA-4AE2-457D-8869-4FD73EAB9DEF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8D6BF5CA-4AE2-457D-8869-4FD73EAB9DEF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8D6BF5CA-4AE2-457D-8869-4FD73EAB9DEF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1E27544-E07C-4B69-A92B-01D3BB5A4408}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1E27544-E07C-4B69-A92B-01D3BB5A4408}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1E27544-E07C-4B69-A92B-01D3BB5A4408}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1E27544-E07C-4B69-A92B-01D3BB5A4408}.Release|Any CPU.Build.0 = Release|Any CPU
 		{2A030C23-838B-4DD1-9651-F7E2E9EBC101}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{2A030C23-838B-4DD1-9651-F7E2E9EBC101}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2A030C23-838B-4DD1-9651-F7E2E9EBC101}.Release|Any CPU.ActiveCfg = Release|Any CPU
