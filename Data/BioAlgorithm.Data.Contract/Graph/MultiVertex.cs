@@ -30,10 +30,15 @@ namespace GraphLib
         {
         }
         //--------------------------------------------------------------------------------------
-        public MultiVertex( int ind)
+        public MultiVertex(int ind)
         {
             Ind = ind;
             Edges = new List<MultiEdge>();
+        }
+
+        public override string ToString()
+        {
+            return string.Join(";", Edges.Select(edge => $"({string.Join(',', edge.VertexSet)})"));
         }
         //--------------------------------------------------------------------------------------
 

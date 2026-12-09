@@ -54,3 +54,31 @@
 1. Обнови файл `sessions/YYYY-MM-DD-topic-handoff.md`.
 2. Добавь одну короткую запись в `wiki/log.md`.
 3. Укажи следующий конкретный шаг.
+
+## C# Coding Style & Formatting
+
+### General & Tooling
+- Follow standard Microsoft C# coding conventions and project `.editorconfig`.
+- Always run `dotnet format` before finishing a task to ensure compliance.
+- Target modern C# (C# 12/13) features where appropriate (primary constructors, collection expressions, pattern matching).
+
+### Naming Conventions
+- **PascalCase**: Classes, records, structs, interfaces (prefix with `I`), methods, properties, constants, public fields, namespaces.
+- **camelCase**: Local variables, method parameters.
+- **_camelCase**: Private instance fields (prefix with underscore `_`).
+- **Async methods**: Always suffix with `Async` (e.g., `GetUserByIdAsync`).
+
+### Layout & Syntax
+- **Braces**: Use Allman style (opening and closing braces on a new line) for all blocks, including single-line `if`/`else`/`for`/`foreach` statements.
+- **Indentation**: 4 spaces, no tabs.
+- **Namespaces**: Use file-scoped namespaces (`namespace MyProject.Services;`).
+- **Types**: Prefer explicit types (`int`, `string`) for built-in types; use `var` only when the type is obvious from the right-hand side (e.g., `var user = new User();`).
+- **Nullability**: Nullable reference types (`#nullable enable`) are enabled. Avoid null-forgiving operator (`!`) unless strictly justified.
+- **Modifiers**: Always explicitly specify access modifiers (`private`, `public`, `internal`). Order modifiers consistently (`public static readonly`).
+
+### Best Practices
+- Prefer expression-bodied members (`=>`) only for simple single-line methods and properties if length of statement <= 50 symbols.
+- Use `string.Empty` instead of `""`.
+- Place `using` directives at the top of the file outside the namespace, sorted alphabetically with `System.*` namespaces first.
+- Keep methods concise and focused on a single responsibility.
+
