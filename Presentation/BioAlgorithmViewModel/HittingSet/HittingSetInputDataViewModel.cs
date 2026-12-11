@@ -236,6 +236,20 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
+        private bool isomorphicFilter;
+        public bool IsomorphicFilter
+        {
+            get
+            {
+                return isomorphicFilter;
+            }
+            set
+            {
+                isomorphicFilter = value;
+                OnPropertyChanged(nameof(IsomorphicFilter));
+            }
+        }
+        //----------------------------------------------------------------------------------------------------------------------
         public HittingSetInputDataViewModel(IHittingSetService hittingSetService) : base(hittingSetService)
         {
             InputDataList = new ObservableCollection<HittingSetInputDao>();
@@ -244,7 +258,8 @@ namespace BioAlgorithmViewModel.HittingSet
                 "Dimension, NumberOfSet, Step, InputDataShort",
                 "Dimension, NumberOfSet, Step, HittingSetInputId",
                 "NumberOfSet, Dimension, Step, InputDataShort",
-                "NumberOfSet, Dimension, Step, HittingSetInputId"
+                "NumberOfSet, Dimension, Step, HittingSetInputId",
+                "Isomorphic, HittingSetInputId"
             };
             SelectedInputDataSort = InputDataSortItems[0];
             HittingSetFilter.TaskTypeFilterType = TaskTypeFilterTypeSource[0];
@@ -276,7 +291,7 @@ namespace BioAlgorithmViewModel.HittingSet
             HittingSetPerfomanceFilter? hittingSetPerfomanceFilterDto = HittingSetFilter.Map();
             List<HittingSetInputDao> items = await hittingSetService.GetHittingSetInputsAsync(hittingSetPerfomanceFilterDto,
             TaskTypeFilter1, TaskTypeFilter2, TaskTypeFilter4, TaskTypeFilter8, TaskTypeFilter16, TaskTypeFilter32,
-            greedyImproveRDFilter, greedyImproveFilter, GreedyRelationFilter, GreedySimpleFilter, SelectedInputDataSort);
+            greedyImproveRDFilter, greedyImproveFilter, GreedyRelationFilter, GreedySimpleFilter, IsomorphicFilter, SelectedInputDataSort);
 
             foreach (HittingSetInputDao item in items)
                 InputDataList.Add(item);

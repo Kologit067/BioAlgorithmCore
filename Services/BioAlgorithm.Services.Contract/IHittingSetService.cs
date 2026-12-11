@@ -28,6 +28,7 @@ namespace BioAlgorithm.Services.Contract
         Task<List<HittingSetInputDao>> GetHittingSetInputsAsync(HittingSetPerfomanceFilter? hittingSetPerfomanceFilter,
             bool TaskTypeFilter1, bool TaskTypeFilter2, bool TaskTypeFilter4, bool TaskTypeFilter8, bool TaskTypeFilter16, bool TaskTypeFilter32,
             bool greedyImproveRDFilter, bool greedyImproveFilter, bool GreedyRelationFilter, bool GreedySimpleFilter,
+            bool isomorphicFilter,
             string SelectedInputDataSort);
         Task<string> ExecuteTaskAsync(KindOfInputTaskEnum kindOfInputTask, int? dimension, int? numberOfSet, long? maxCount);
  }

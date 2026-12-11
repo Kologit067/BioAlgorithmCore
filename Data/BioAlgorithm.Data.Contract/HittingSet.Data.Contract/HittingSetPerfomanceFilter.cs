@@ -23,6 +23,7 @@ namespace HittingSet.Data.Contract
         public string TaskTypeFilterType { get; set; }
         public int GreedyComparisonFilter { get; set; }
         public string GreedyComparisonFilterType { get; set; }
+        public bool IsomorphicFilter { get; set; }
         public string PairComparison { get; set; }
         public string SelectedGreedy { get; set; }
 
@@ -66,6 +67,7 @@ namespace HittingSet.Data.Contract
                 key += $"TaskTypeFilterType-{TaskTypeFilterType}";
             if (!string.IsNullOrEmpty(GreedyComparisonFilterType))
                 key += $"GreedyComparisonFilterType-{GreedyComparisonFilterType}";
+            key += $"IsomorphicFilter-{IsomorphicFilter}";
             return key;
         }
     }

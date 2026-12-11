@@ -331,6 +331,7 @@ namespace BioAlgorithm.Services.HittingSet
         public async Task<List<HittingSetInputDao>> GetHittingSetInputsAsync(HittingSetPerfomanceFilter? hittingSetPerfomanceFilter,
             bool TaskTypeFilter1, bool TaskTypeFilter2, bool TaskTypeFilter4, bool TaskTypeFilter8, bool TaskTypeFilter16, bool TaskTypeFilter32,
             bool greedyImproveRDFilter, bool greedyImproveFilter, bool GreedyRelationFilter, bool GreedySimpleFilter,
+            bool isomorphicFilter,
             string SelectedInputDataSort)
         {
             int taskTypeFilter = 0;
@@ -362,6 +363,7 @@ namespace BioAlgorithm.Services.HittingSet
             {
                 hittingSetPerfomanceFilter.TaskTypeFilter = taskTypeFilter;
                 hittingSetPerfomanceFilter.GreedyComparisonFilter = greedyComparisonFilter;
+                hittingSetPerfomanceFilter.IsomorphicFilter = isomorphicFilter;
             }
             List<HittingSetInputDao> items = await hittingSetRepository.GetHittingSetInputsAsync(hittingSetPerfomanceFilter, SelectedInputDataSort);
             return items;
