@@ -445,6 +445,10 @@ ORDER BY {order}";
             {
                 whereList.Add($"[InputLenSort] = '{hittingSetPerfomanceFilter.InputLenSort}'");
             }
+            if (hittingSetPerfomanceFilter.IsomorphicFilter)
+            {
+                whereList.Add("[Isomorphic] <> '0' AND [Isomorphic] <> [InputData]");
+            }
 
             if (hittingSetPerfomanceFilter.TaskTypeFilter != 0 )
             {

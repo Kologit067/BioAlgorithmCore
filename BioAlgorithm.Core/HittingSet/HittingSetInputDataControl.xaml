@@ -22,7 +22,7 @@
             <Setter Property="Control.VerticalAlignment" Value="Center" />
         </Style>
     </UserControl.Resources>
-    <Grid x:Name="InputDataGrid">
+    <Grid x:Name="InputDataGrid" Margin="0,0,-154,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition/>
@@ -100,6 +100,9 @@
                 <Label Grid.Row="1" Grid.Column="8" Content="InputLenSort" Margin="2"/>
                 <TextBox Grid.Row="1" Grid.Column="9" Text="{Binding HittingSetFilter.InputLenSort}"
                          Width="100"/>
+                <CheckBox Grid.Row="1" Grid.Column="10" Grid.ColumnSpan="2" Content="Isomorphic" 
+                          ToolTip="Isomorphic is not 0 and differs from InputData"
+                          IsChecked="{Binding IsomorphicFilter}" VerticalAlignment="Center"/>
                 <StackPanel Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="4" Orientation="Horizontal" Margin="5,0,0,0">
                     <ComboBox Name="cbTaskTypeFilter"  ItemsSource="{Binding TaskTypeFilterTypeSource}" Margin="0,0,10,0"
                   SelectedItem="{Binding HittingSetFilter.TaskTypeFilterType}" IsEditable="true" IsReadOnly="true"/>
