@@ -244,7 +244,8 @@ namespace BioAlgorithmViewModel.HittingSet
                 "Dimension, NumberOfSet, Step, InputDataShort",
                 "Dimension, NumberOfSet, Step, HittingSetInputId",
                 "NumberOfSet, Dimension, Step, InputDataShort",
-                "NumberOfSet, Dimension, Step, HittingSetInputId"
+                "NumberOfSet, Dimension, Step, HittingSetInputId",
+                "Isomorphic, HittingSetInputId"
             };
             SelectedInputDataSort = InputDataSortItems[0];
             HittingSetFilter.TaskTypeFilterType = TaskTypeFilterTypeSource[0];

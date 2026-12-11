@@ -16,6 +16,10 @@
 
 Для кнопок с изображениями задан общий стиль с `Margin="1"` и `Padding="1"`.
 
+## 2026-12-11
+
+В `HittingSetInputDataControl` добавлен вариант сортировки по `Isomorphic`; выбранный `cbRPOrder` уже передаётся в запрос `GetHittingSetInputsAsync` как `ORDER BY`.
+
 ## 2026-12-07
 
 Для всех `Label` с `FontSize="16"` применён `labelHeaderStyle`.
