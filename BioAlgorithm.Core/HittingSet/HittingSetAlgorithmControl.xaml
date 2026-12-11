@@ -60,12 +60,48 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTextColumn Header="Algorithm" Binding="{Binding Algorithm}" MinWidth="200"></DataGridTextColumn>
-                    <DataGridTextColumn Header="TotalCount" Binding="{Binding TotalCount}" MinWidth="150"></DataGridTextColumn>
-                    <DataGridTextColumn Header="CountByDimension" Binding="{Binding CountByDimension}" MinWidth="150"></DataGridTextColumn>
-                    <DataGridTextColumn Header="NumberOfIteration" Binding="{Binding NumberOfIteration}" MinWidth="150"></DataGridTextColumn>
-                    <DataGridTextColumn Header="TotalDuration" Binding="{Binding TotalDuration}" MinWidth="150"></DataGridTextColumn>
-                    <DataGridTextColumn Header="AverageDuration" Binding="{Binding AverageDuration}" MinWidth="150"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Algorithm" Binding="{Binding Algorithm}" MinWidth="200">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Algorithm" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="TotalCount" Binding="{Binding TotalCount}" MinWidth="150">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Total Number of Tasks" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="CountByDimension" Binding="{Binding CountByDimension}" MinWidth="150">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Number of Different Dimensions" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="NumberOfIteration" Binding="{Binding NumberOfIteration}" MinWidth="150">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Total Number of Iteration of all tasks" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="TotalDuration" Binding="{Binding TotalDuration}" MinWidth="150">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Total Duration of all Tasks" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="AverageDuration" Binding="{Binding AverageDuration}" MinWidth="150">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Average time of task execution" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
                 </DataGrid.Columns>
 
             </DataGrid>
