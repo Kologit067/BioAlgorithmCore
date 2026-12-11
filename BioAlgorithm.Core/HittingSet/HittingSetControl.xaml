@@ -90,27 +90,153 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTextColumn Header="Algorithm" Binding="{Binding Algorithm}" MinWidth="200"></DataGridTextColumn>
-                    <DataGridTextColumn Header="NumberOfSet" Binding="{Binding NumberOfSet}" MinWidth="50"></DataGridTextColumn>
-                    <DataGridTextColumn Header="Dimension" Binding="{Binding Dimension}" MinWidth="50"></DataGridTextColumn>
-                    <DataGridTextColumn Header="MaxCount" Binding="{Binding MaxCount}" MinWidth="80"></DataGridTextColumn>
-                    <DataGridTextColumn Header="Step" Binding="{Binding Step}" MinWidth="80"></DataGridTextColumn>
-                    <DataGridTextColumn Header="InputLen" Binding="{Binding InputLen}" MinWidth="100"></DataGridTextColumn>
-                    <DataGridTextColumn Header="InputLenSort" Binding="{Binding InputLenSort}" MinWidth="100"></DataGridTextColumn>
-                    <DataGridTextColumn Header="InputLenAvg" Binding="{Binding InputLenAvg}" MinWidth="50"></DataGridTextColumn>
-                    <DataGridTextColumn Header="InputData" Binding="{Binding InputData}" MinWidth="200"></DataGridTextColumn>
-                    <DataGridTextColumn Header="InputDataShort" Binding="{Binding InputDataShort}" MinWidth="200"></DataGridTextColumn>
-                    <DataGridTextColumn Header="NumberOfIteration" Binding="{Binding NumberOfIteration}" MinWidth="200"></DataGridTextColumn>
-                    <DataGridTextColumn Header="Duration" Binding="{Binding Duration}" MinWidth="200"></DataGridTextColumn>
-                    <DataGridTextColumn Header="DurationMilliSeconds" Binding="{Binding DurationMilliSeconds}" MinWidth="100"></DataGridTextColumn>
-                    <DataGridTextColumn Header="DateComplete" Binding="{Binding DateComplete}" MinWidth="150"></DataGridTextColumn>
-                    <DataGridTextColumn Header="IsComplete" Binding="{Binding IsComplete}" MinWidth="50"></DataGridTextColumn>
-                    <DataGridTextColumn Header="LastRoute" Binding="{Binding LastRoute}" MinWidth="200"></DataGridTextColumn>
-                    <DataGridTextColumn Header="OptimalRoute" Binding="{Binding OptimalRoute}" MinWidth="200"></DataGridTextColumn>
-                    <DataGridTextColumn Header="CountTerminal" Binding="{Binding CountTerminal}" MinWidth="100"></DataGridTextColumn>
-                    <DataGridTextColumn Header="BestValue" Binding="{Binding BestValue}" MinWidth="50"></DataGridTextColumn>
-                    <DataGridTextColumn Header="UpdateOptcount" Binding="{Binding UpdateOptcount}" MinWidth="100"></DataGridTextColumn>
-                    <DataGridTextColumn Header="ElemenationCount" Binding="{Binding ElemenationCount}" MinWidth="100"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Algorithm" Binding="{Binding Algorithm}" MinWidth="200">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Name Of Algorithm" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="NumberOfSet" Binding="{Binding NumberOfSet}" MinWidth="50">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Number of Sets" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Dimension" Binding="{Binding Dimension}" MinWidth="50">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Number of Elements in Sets" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="MaxCount" Binding="{Binding MaxCount}" MinWidth="80">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Limit Of Tasks" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Step" Binding="{Binding Step}" MinWidth="80">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Step (Distance between task in enumeration. How many tasks was passed during enumeration)" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="InputLen" Binding="{Binding InputLen}" MinWidth="100">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Array of Lengths of Sets" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="InputLenSort" Binding="{Binding InputLenSort}" MinWidth="100">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Ordered Array of Lengths of Sets" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="InputLenAvg" Binding="{Binding InputLenAvg}" MinWidth="50">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Average Length of Set" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="InputData" Binding="{Binding InputData}" MinWidth="200">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Input Data. Set as List of Elements" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="InputDataShort" Binding="{Binding InputDataShort}" MinWidth="200">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Input Data. Set as One Number" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="NumberOfIteration" Binding="{Binding NumberOfIteration}" MinWidth="200">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Total Number of Iterations" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Duration" Binding="{Binding Duration}" MinWidth="200">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Duration of Task Exceution" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="DurationMilliSeconds" Binding="{Binding DurationMilliSeconds}" MinWidth="100">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Duration of Task Exceution in MilliSeconds" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="DateComplete" Binding="{Binding DateComplete}" MinWidth="150">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Date of Complete" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="IsComplete" Binding="{Binding IsComplete}" MinWidth="50">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="If all node of tree was processed" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="LastRoute" Binding="{Binding LastRoute}" MinWidth="200">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Last Route is actual in case when all node were not completed" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="OptimalRoute" Binding="{Binding OptimalRoute}" MinWidth="200">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="OptimalRoute - solution. list of elements covering all sets." />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="CountTerminal" Binding="{Binding CountTerminal}" MinWidth="100">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Number of terminal node during calculation" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="BestValue" Binding="{Binding BestValue}" MinWidth="50">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Best Value - calculation result of Algorithm" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="UpdateOptcount" Binding="{Binding UpdateOptcount}" MinWidth="100">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Number of changes candidate value" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="ElemenationCount" Binding="{Binding ElemenationCount}" MinWidth="100">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip" Value="Number of applying elemenation rules" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
                 </DataGrid.Columns>
 
             </DataGrid>

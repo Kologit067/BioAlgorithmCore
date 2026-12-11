@@ -676,7 +676,7 @@ FROM [dbo].[HittingSetInput] AS ri
   ON rgd.HittingSetInputId = ri.HittingSetInputId AND rgd.Algorithm = 'HittingSetGreedyImproveRD' AND ri.Dimension = {hittingSetPerfomanceFilter.Dimension} AND ri.NumberOfSet = {hittingSetPerfomanceFilter.NumberOfSet} AND ri.MaxCount = {hittingSetPerfomanceFilter.MaxCount}
 {where}
 ORDER BY {order}";
-                HittingSetInputs = (await db.QueryAsync<InputDataGreedyComparison>(query, commandTimeout: 300)).ToList();
+                HittingSetInputs = (await db.QueryAsync<InputDataGreedyComparison>(query, commandTimeout: 600)).ToList();
             }
             return HittingSetInputs;
         }

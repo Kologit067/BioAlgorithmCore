@@ -170,14 +170,73 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTextColumn Header="NumberOfSet" Binding="{Binding NumberOfSet}" MinWidth="50"></DataGridTextColumn>
-                    <DataGridTextColumn Header="Dimension" Binding="{Binding Dimension}" MinWidth="50"></DataGridTextColumn>
-                    <DataGridTextColumn Header="MaxCount" Binding="{Binding MaxCount}" MinWidth="100"></DataGridTextColumn>
-                    <DataGridTextColumn Header="TotalCount" Binding="{Binding TotalCount}" MinWidth="100"></DataGridTextColumn>
-                    <DataGridTextColumn Header="SumTypaTask" Binding="{Binding SumTypaTask}" MinWidth="150"></DataGridTextColumn>
-                    <DataGridTextColumn Header="TypeTaskRelation" Binding="{Binding TypeTaskRelation}" MinWidth="150"></DataGridTextColumn>
-                    <DataGridTextColumn Header="SumIsomorphic" Binding="{Binding SumIsomorphic}" MinWidth="150"></DataGridTextColumn>
-                    <DataGridTextColumn Header="SumIsomorphicBipart" Binding="{Binding SumIsomorphicBipart}" MinWidth="150"></DataGridTextColumn>
+                    <DataGridTextColumn Header="NumberOfSet" Binding="{Binding NumberOfSet}"  MinWidth="50">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip"
+                    Value="Number of Sets." />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Dimension" Binding="{Binding Dimension}" MinWidth="50">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip"
+                    Value="Number of Elements in Sets." />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="MaxCount" Binding="{Binding MaxCount}" MinWidth="100">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip"
+                    Value="Limit Of Tasks." />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="TotalCount" Binding="{Binding TotalCount}" MinWidth="100">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip"
+                    Value="Total number Of executed Tasks." />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="SumTypaTask" Binding="{Binding SumTypeTask}" MinWidth="150">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip"
+                    Value="Number Of degenerate Tasks. Type != 0" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="TypeTaskRelation" Binding="{Binding TypeTaskRelation}" MinWidth="150">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip"
+                    Value="Relation Number Of degenerate Tasks to Total number of Tasks. " />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="SumIsomorphic" Binding="{Binding SumIsomorphic}" MinWidth="150">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip"
+                    Value="Number Of Tasks that has isomorphic prev task. " />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="SumIsomorphicBipart" Binding="{Binding SumIsomorphicBipart}" MinWidth="150">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="ToolTip"
+                    Value="Number Of Tasks that has isomorphic prev bipart graph. " />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+
+                    </DataGridTextColumn>
                 </DataGrid.Columns>
 
             </DataGrid>
