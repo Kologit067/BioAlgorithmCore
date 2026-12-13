@@ -290,7 +290,24 @@
                     <DataGridTemplateColumn  MinWidth="50" Header="Task Type">
                         <DataGridTemplateColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader">
-                                <Setter Property="ToolTip" Value="Task Type" />
+                                <Setter Property="ToolTip">
+                                    <Setter.Value>
+                                        <ToolTip>
+                                            <StackPanel>
+                                                <TextBlock FontWeight="SemiBold" Text="Task Type" />
+                                                <TextBlock Text="0 - regular" />
+                                                <TextBlock Text="1 - with element with only 1 set - reduce" />
+                                                <TextBlock Text="2 - element with element.set.count &gt;= sets.count - 1 - solvable" />
+                                                <TextBlock Text="4 - set with only 1 element - reduce" />
+                                                <TextBlock Text="8 - there is set that contains all elements - reduce" />
+                                                <TextBlock Text="16 - other division on 2 separate parts of sets - reduce" />
+                                                <TextBlock MaxWidth="600"
+                                                           Text="32 - if set of sets that contain element e1 is subset of set of sets that contain element el2"
+                                                           TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </ToolTip>
+                                    </Setter.Value>
+                                </Setter>
                             </Style>
                         </DataGridTemplateColumn.HeaderStyle>
                         <DataGridTemplateColumn.CellTemplate>
