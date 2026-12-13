@@ -192,7 +192,24 @@
                     <DataGridTemplateColumn  MinWidth="50" Header="Task Type">
                         <DataGridTemplateColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader">
-                                <Setter Property="ToolTip" Value="Task Type" />
+                                <Setter Property="ToolTip">
+                                    <Setter.Value>
+                                        <ToolTip>
+                                            <StackPanel>
+                                                <TextBlock FontWeight="SemiBold" Text="Task Type" />
+                                                <TextBlock Text="0 - regular" />
+                                                <TextBlock Text="1 - with element with only 1 set - reduce" />
+                                                <TextBlock Text="2 - element with element.set.count &gt;= sets.count - 1 - solvable" />
+                                                <TextBlock Text="4 - set with only 1 element - reduce" />
+                                                <TextBlock Text="8 - there is set that contains all elements - reduce" />
+                                                <TextBlock Text="16 - other division on 2 separate parts of sets - reduce" />
+                                                <TextBlock MaxWidth="600"
+                                                           Text="32 - if set of sets that contain element e1 is subset of set of sets that contain element el2"
+                                                           TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </ToolTip>
+                                    </Setter.Value>
+                                </Setter>
                             </Style>
                         </DataGridTemplateColumn.HeaderStyle>
                         <DataGridTemplateColumn.CellTemplate>
@@ -220,7 +237,62 @@
                     <DataGridTemplateColumn  MinWidth="50" Header="GreedyComparison">
                         <DataGridTemplateColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader">
-                                <Setter Property="ToolTip" Value="Greedy Algorithm Comparison" />
+                                <Setter Property="ToolTip">
+                                    <Setter.Value>
+                                        <ToolTip>
+                                            <ScrollViewer MaxHeight="700"
+                                                          HorizontalScrollBarVisibility="Auto"
+                                                          VerticalScrollBarVisibility="Auto">
+                                                <StackPanel MaxWidth="1000">
+                                                    <StackPanel.Resources>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="TextWrapping" Value="Wrap" />
+                                                        </Style>
+                                                    </StackPanel.Resources>
+                                                    <TextBlock FontWeight="SemiBold"
+                                                               Text="Greedy Algorithm Comparison - which greedy algorithms are not equal to the exact value" />
+                                                    <TextBlock Text="r - exact value" />
+                                                    <TextBlock Text="rgs - HittingSetGreedySimple" />
+                                                    <TextBlock Text="rgr - HittingSetGreedyRelation" />
+                                                    <TextBlock Text="rgi - HittingSetGreedyImprove" />
+                                                    <TextBlock Text="rgd - HittingSetGreedyImproveRD" />
+                                                    <TextBlock Margin="0,8,0,0" Text="0 - r.BestValue = rgs.BestValue AND r.BestValue = rgr.BestValue AND r.BestValue = rgi.BestValue AND r.BestValue = rgd.BestValue" />
+                                                    <TextBlock Text="All algorithms are exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="1 - r.BestValue = rgs.BestValue AND r.BestValue = rgr.BestValue AND r.BestValue = rgi.BestValue AND r.BestValue &lt;&gt; rgd.BestValue" />
+                                                    <TextBlock Text="HittingSetGreedyImproveRD is not exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="2 - r.BestValue = rgs.BestValue AND r.BestValue = rgr.BestValue AND r.BestValue &lt;&gt; rgi.BestValue AND r.BestValue = rgd.BestValue" />
+                                                    <TextBlock Text="HittingSetGreedyImprove is not exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="3 - r.BestValue = rgs.BestValue AND r.BestValue = rgr.BestValue AND r.BestValue &lt;&gt; rgi.BestValue AND r.BestValue &lt;&gt; rgd.BestValue" />
+                                                    <TextBlock Text="HittingSetGreedyImproveRD and HittingSetGreedyImprove are not exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="4 - r.BestValue = rgs.BestValue AND r.BestValue &lt;&gt; rgr.BestValue AND r.BestValue = rgi.BestValue AND r.BestValue = rgd.BestValue" />
+                                                    <TextBlock Text="HittingSetGreedyRelation is not exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="5 - r.BestValue = rgs.BestValue AND r.BestValue &lt;&gt; rgr.BestValue AND r.BestValue = rgi.BestValue AND r.BestValue &lt;&gt; rgd.BestValue" />
+                                                    <TextBlock Text="HittingSetGreedyRelation and HittingSetGreedyImproveRD are not exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="6 - r.BestValue = rgs.BestValue AND r.BestValue &lt;&gt; rgr.BestValue AND r.BestValue &lt;&gt; rgi.BestValue AND r.BestValue = rgd.BestValue" />
+                                                    <TextBlock Text="HittingSetGreedyRelation and HittingSetGreedyImprove are not exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="7 - r.BestValue = rgs.BestValue AND r.BestValue &lt;&gt; rgr.BestValue AND r.BestValue &lt;&gt; rgi.BestValue AND r.BestValue &lt;&gt; rgd.BestValue" />
+                                                    <TextBlock Text="HittingSetGreedyRelation, HittingSetGreedyImprove and HittingSetGreedyImproveRD are not exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="8 - r.BestValue &lt;&gt; rgs.BestValue AND r.BestValue = rgr.BestValue AND r.BestValue = rgi.BestValue AND r.BestValue = rgd.BestValue" />
+                                                    <TextBlock Text="HittingSetGreedySimple is not exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="9 - r.BestValue &lt;&gt; rgs.BestValue AND r.BestValue = rgr.BestValue AND r.BestValue = rgi.BestValue AND r.BestValue &lt;&gt; rgd.BestValue" />
+                                                    <TextBlock Text="HittingSetGreedyImproveRD and HittingSetGreedySimple are not exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="10 - r.BestValue &lt;&gt; rgs.BestValue AND r.BestValue = rgr.BestValue AND r.BestValue &lt;&gt; rgi.BestValue AND r.BestValue = rgd.BestValue" />
+                                                    <TextBlock Text="HittingSetGreedyImprove and HittingSetGreedySimple are not exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="11 - r.BestValue &lt;&gt; rgs.BestValue AND r.BestValue = rgr.BestValue AND r.BestValue &lt;&gt; rgi.BestValue AND r.BestValue &lt;&gt; rgd.BestValue" />
+                                                    <TextBlock Text="HittingSetGreedyImprove, HittingSetGreedySimple and HittingSetGreedyImproveRD are not exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="12 - r.BestValue &lt;&gt; rgs.BestValue AND r.BestValue &lt;&gt; rgr.BestValue AND r.BestValue = rgi.BestValue AND r.BestValue = rgd.BestValue" />
+                                                    <TextBlock Text="HittingSetGreedyRelation and HittingSetGreedySimple are not exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="13 - r.BestValue &lt;&gt; rgs.BestValue AND r.BestValue &lt;&gt; rgr.BestValue AND r.BestValue = rgi.BestValue AND r.BestValue &lt;&gt; rgd.BestValue" />
+                                                    <TextBlock Text="HittingSetGreedyRelation, HittingSetGreedySimple and HittingSetGreedyImproveRD are not exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="14 - r.BestValue &lt;&gt; rgs.BestValue AND r.BestValue &lt;&gt; rgr.BestValue AND r.BestValue &lt;&gt; rgi.BestValue AND r.BestValue = rgd.BestValue" />
+                                                    <TextBlock Text="HittingSetGreedyRelation, HittingSetGreedySimple and HittingSetGreedyImprove are not exact" />
+                                                    <TextBlock Margin="0,6,0,0" Text="15 - r.BestValue &lt;&gt; rgs.BestValue AND r.BestValue &lt;&gt; rgr.BestValue AND r.BestValue &lt;&gt; rgi.BestValue AND r.BestValue &lt;&gt; rgd.BestValue" />
+                                                    <TextBlock Text="All greedy algorithms are not exact" />
+                                                </StackPanel>
+                                            </ScrollViewer>
+                                        </ToolTip>
+                                    </Setter.Value>
+                                </Setter>
                             </Style>
                         </DataGridTemplateColumn.HeaderStyle>
                         <DataGridTemplateColumn.CellTemplate>

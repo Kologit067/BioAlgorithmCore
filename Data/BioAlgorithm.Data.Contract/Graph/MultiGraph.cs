@@ -37,6 +37,7 @@ namespace GraphLib
 
         //--------------------------------------------------------------------------------------
         /// <summary>
+        ///     0  - regular
         /// 	1  - with element with only 1 set					- reduce
         ///	    2  - elemуnt with element.set.count >= sets.count - 1 - solable
         ///	    4  - set with only 1 element							- reduce
