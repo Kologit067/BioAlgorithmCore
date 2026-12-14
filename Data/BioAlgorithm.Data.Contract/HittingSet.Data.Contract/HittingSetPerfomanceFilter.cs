@@ -4,6 +4,8 @@ namespace HittingSet.Data.Contract
     public class HittingSetPerfomanceFilter
     {
         public int? Top { get; set; }
+        public int? PageSize { get; set; }
+        public int? PageNumber { get; set; }
         public string Algorithm { get; set; }
         public int? NumberOfSet { get; set; }
         public int? Dimension { get; set; }
@@ -32,6 +34,10 @@ namespace HittingSet.Data.Contract
             string key = "I";
             if (Top.HasValue)
                 key += $"Top-{Top.Value.ToString()}";
+            if (PageSize.HasValue)
+                key += $"PageSize-{PageSize.Value.ToString()}";
+            if (PageNumber.HasValue)
+                key += $"PageNumber-{PageNumber.Value.ToString()}";
             if (!string.IsNullOrEmpty(Algorithm))
                 key += $"Algorithm-{Algorithm}";
             if (NumberOfSet.HasValue)

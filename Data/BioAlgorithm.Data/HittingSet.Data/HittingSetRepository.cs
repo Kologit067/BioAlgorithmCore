@@ -141,7 +141,7 @@ GROUP BY [Algorithm], [NumberOfSet], [Dimension], [MaxCount]
                 }
                 return algorithmGroups;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Console.WriteLine(ex.ToString());
                 throw;
@@ -149,7 +149,7 @@ GROUP BY [Algorithm], [NumberOfSet], [Dimension], [MaxCount]
             }
         }
 
-        public async Task<List<(string Algorithname,int Count)>> GetGeedyAlgorithmGroupDimensionsAsync(int dimension, int numberOfSet, long maxCount)
+        public async Task<List<(string Algorithname, int Count)>> GetGeedyAlgorithmGroupDimensionsAsync(int dimension, int numberOfSet, long maxCount)
         {
             try
             {
@@ -180,7 +180,7 @@ GROUP BY [Algorithm]
         {
             try
             {
-                
+
                 using (IDbConnection db = new SqlConnection(_connectionString))
                 {
                     string sql = $@"
@@ -286,7 +286,7 @@ INNER JOIN [dbo].[HittingSetInput] AS ri
 ON (rp.HittingSetInputId = ri.HittingSetInputId)
 GROUP BY [Algorithm], [NumberOfSet], [Dimension], [MaxCount]
 ";
-                algorithmWithDimensions = ( await db.QueryAsync<HittingSetAlgorithWithDimension>(query, commandTimeout: 300)).ToList();
+                algorithmWithDimensions = (await db.QueryAsync<HittingSetAlgorithWithDimension>(query, commandTimeout: 300)).ToList();
             }
             return algorithmWithDimensions;
         }
@@ -313,7 +313,7 @@ SELECT [Algorithm],
 	SUM(SumDuration)/SUM(cnt) AS AverageDuration
 FROM CTE
 GROUP BY [Algorithm]";
-                algorithmGroups = ( await db.QueryAsync<HittingSetAlgorithmGroup>(sql,commandTimeout: 600)).ToList();
+                algorithmGroups = (await db.QueryAsync<HittingSetAlgorithmGroup>(sql, commandTimeout: 600)).ToList();
             }
             return algorithmGroups;
         }
@@ -406,7 +406,7 @@ INNER JOIN [dbo].[HittingSetInput] AS ri
 ON (rp.HittingSetInputId = ri.HittingSetInputId)
 {where}
 ORDER BY {order}";
-                hittingSetPerfomances = ( await db.QueryAsync<HittingSetPerfomance>(query, commandTimeout: 300)).ToList();
+                hittingSetPerfomances = (await db.QueryAsync<HittingSetPerfomance>(query, commandTimeout: 300)).ToList();
             }
             return hittingSetPerfomances;
         }
@@ -414,11 +414,6 @@ ORDER BY {order}";
         //----------------------------------------------------------------------------------------------------------------------
         public async Task<List<HittingSetInputDao>> GetHittingSetInputsAsync(HittingSetPerfomanceFilter hittingSetPerfomanceFilter, string order)
         {
-            string top = "";
-            if (hittingSetPerfomanceFilter.Top.HasValue)
-            {
-                top = $"TOP ({hittingSetPerfomanceFilter.Top})";
-            }
             string where = "";
             List<string> whereList = new List<string>();
             if (hittingSetPerfomanceFilter.NumberOfSet.HasValue)
@@ -450,7 +445,7 @@ ORDER BY {order}";
                 whereList.Add("[Isomorphic] <> '0' AND [Isomorphic] <> [InputData]");
             }
 
-            if (hittingSetPerfomanceFilter.TaskTypeFilter != 0 )
+            if (hittingSetPerfomanceFilter.TaskTypeFilter != 0)
             {
                 string[] taskTypeFilterTypeArr = hittingSetPerfomanceFilter.TaskTypeFilterType.Split('/');
                 string whereTaskType = null;
@@ -505,12 +500,21 @@ ORDER BY {order}";
             List<HittingSetInputDao> HittingSetInputs = new List<HittingSetInputDao>();
             using (IDbConnection db = new SqlConnection(_connectionString))
             {
-                string query = $@"SELECT {top} HittingSetInputId, [NumberOfSet],[Dimension],[Step],MaxCount,[InputLen],[InputLenSort]
+                string query = $@"SELECT HittingSetInputId, [NumberOfSet],[Dimension],[Step],MaxCount,[InputLen],[InputLenSort]
       ,[InputLenAvg],[InputData],[InputDataShort],Isomorphic,IsomorphicBipart, IsomorphismResult, IsomorphismBipartResult, TypeTask, GreedyComparison
 FROM [dbo].[HittingSetInput] AS ri
 {where}
-ORDER BY {order}";
-                HittingSetInputs = (await db.QueryAsync<HittingSetInputDao>(query, commandTimeout: 300)).ToList();
+ORDER BY {order}
+OFFSET (@PageNumber - 1) * @PageSize ROWS
+FETCH NEXT @PageSize ROWS ONLY";
+                HittingSetInputs = (await db.QueryAsync<HittingSetInputDao>(
+                    query,
+                    new
+                    {
+                        PageNumber = hittingSetPerfomanceFilter.PageNumber ?? 1,
+                        PageSize = hittingSetPerfomanceFilter.PageSize ?? 1000
+                    },
+                    commandTimeout: 300)).ToList();
             }
             updateIsomorphicDict.Clear();
             return HittingSetInputs;
@@ -578,7 +582,7 @@ FROM [dbo].[HittingSetInput] AS ri
                 }
             }
 
-            if (hittingSetPerfomanceFilter.GreedyComparisonFilter != 0 )
+            if (hittingSetPerfomanceFilter.GreedyComparisonFilter != 0)
             {
                 string[] greedyComparisonFilterTypeArr = hittingSetPerfomanceFilter.GreedyComparisonFilterType.Split('/');
                 string whereGreedyComparison = null;
@@ -769,7 +773,7 @@ ra.[Algorithm] = '{HittingSetPerfomanceCompareFilter.Algorithm1}' AND rb.[Algori
             return hittingSetPerfomancesCompare;
         }
         private int updateIsomorphicBufferSize = 1000;
-        private Dictionary<long, (string,string)> updateIsomorphicDict = new Dictionary<long, (string,string)>();
+        private Dictionary<long, (string, string)> updateIsomorphicDict = new Dictionary<long, (string, string)>();
         //----------------------------------------------------------------------------------------------------------------------
         public async Task<string> UpdateIsomorphicAsync(long HittingSetInputId, string inputData, string result, bool isBipart = false)
         {
