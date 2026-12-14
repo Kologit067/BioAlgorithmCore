@@ -321,11 +321,6 @@ GROUP BY [Algorithm]";
         //----------------------------------------------------------------------------------------------------------------------
         public async Task<List<HittingSetPerfomance>> GetHittingSetPerformanceListAsync(HittingSetPerfomanceFilter hittingSetPerfomanceFilter, string order)
         {
-            string top = "";
-            if (hittingSetPerfomanceFilter.Top.HasValue)
-            {
-                top = $"TOP ({hittingSetPerfomanceFilter.Top})";
-            }
             string where = "";
             List<string> whereList = new List<string>();
             if (!string.IsNullOrWhiteSpace(hittingSetPerfomanceFilter.Algorithm))
@@ -395,7 +390,7 @@ GROUP BY [Algorithm]";
             List<HittingSetPerfomance> hittingSetPerfomances = new List<HittingSetPerfomance>();
             using (IDbConnection db = new SqlConnection(_connectionString))
             {
-                string query = $@"SELECT {top} [HittingSetPerfomanceId]
+                string query = $@"SELECT [HittingSetPerfomanceId]
       ,[NumberOfSet],[Dimension],[Step],MaxCount,[InputLen],[InputLenSort]
       ,[InputLenAvg],[InputData],[InputDataShort],[Algorithm],[NumberOfIteration]
 	  ,[Duration],[DurationMilliSeconds],[DateComplete],[IsComplete]
@@ -405,8 +400,17 @@ FROM [dbo].[HittingSetPerfomance] AS rp
 INNER JOIN [dbo].[HittingSetInput] AS ri
 ON (rp.HittingSetInputId = ri.HittingSetInputId)
 {where}
-ORDER BY {order}";
-                hittingSetPerfomances = (await db.QueryAsync<HittingSetPerfomance>(query, commandTimeout: 300)).ToList();
+ORDER BY {order}
+OFFSET (@PageNumber - 1) * @PageSize ROWS
+FETCH NEXT @PageSize ROWS ONLY";
+                hittingSetPerfomances = (await db.QueryAsync<HittingSetPerfomance>(
+                    query,
+                    new
+                    {
+                        PageNumber = hittingSetPerfomanceFilter.PageNumber ?? 1,
+                        PageSize = hittingSetPerfomanceFilter.PageSize ?? 1000
+                    },
+                    commandTimeout: 300)).ToList();
             }
             return hittingSetPerfomances;
         }
@@ -539,11 +543,6 @@ FROM [dbo].[HittingSetInput] AS ri
         //----------------------------------------------------------------------------------------------------------------------
         public async Task<List<InputDataGreedyComparison>> GetInputDataGreedyComparisonsAsync(HittingSetPerfomanceFilter hittingSetPerfomanceFilter, string order)
         {
-            string top = "";
-            if (hittingSetPerfomanceFilter.Top.HasValue)
-            {
-                top = $"TOP ({hittingSetPerfomanceFilter.Top})";
-            }
             string where = "";
             List<string> whereList = new List<string>();
             whereList.Add($"[NumberOfSet] = {hittingSetPerfomanceFilter.NumberOfSet}");
@@ -683,8 +682,17 @@ FROM [dbo].[HittingSetInput] AS ri
   INNER JOIN [dbo].[HittingSetPerfomance] as rgd
   ON rgd.HittingSetInputId = ri.HittingSetInputId AND rgd.Algorithm = 'HittingSetGreedyImproveRD' AND ri.Dimension = {hittingSetPerfomanceFilter.Dimension} AND ri.NumberOfSet = {hittingSetPerfomanceFilter.NumberOfSet} AND ri.MaxCount = {hittingSetPerfomanceFilter.MaxCount}
 {where}
-ORDER BY {order}";
-                HittingSetInputs = (await db.QueryAsync<InputDataGreedyComparison>(query, commandTimeout: 600)).ToList();
+ORDER BY {order}
+OFFSET (@PageNumber - 1) * @PageSize ROWS
+FETCH NEXT @PageSize ROWS ONLY";
+                HittingSetInputs = (await db.QueryAsync<InputDataGreedyComparison>(
+                    query,
+                    new
+                    {
+                        PageNumber = hittingSetPerfomanceFilter.PageNumber ?? 1,
+                        PageSize = hittingSetPerfomanceFilter.PageSize ?? 1000
+                    },
+                    commandTimeout: 600)).ToList();
             }
             return HittingSetInputs;
         }

@@ -36,9 +36,11 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <Label Grid.Row="0" Grid.Column="2" Content="Top" Margin="2"/>
-                <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding HittingSetPerfomanceFilter.Top}"/>
-                <Button Style="{StaticResource imageButtonStyle}" Grid.Column="4" Command="{Binding RefreshHittingSetPerformanceListCommand}">
+                <Label Grid.Row="0" Grid.Column="2" Content="Page Size" Margin="2"/>
+                <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding HittingSetPerfomanceFilter.PageSize}"/>
+                <Label Grid.Row="0" Grid.Column="4" Content="Page Number" Margin="2"/>
+                <TextBox Grid.Row="0" Grid.Column="5" Text="{Binding HittingSetPerfomanceFilter.PageNumber}"/>
+                <Button Style="{StaticResource imageButtonStyle}" Grid.Column="6" Command="{Binding RefreshHittingSetPerformanceListCommand}">
                     <Image Style="{StaticResource buttonImageStyle}" Source="/Pictures/reload.png" ToolTip="Reload"/>
                 </Button>
                 <Label Grid.Column="0" Content="Sort" Margin="2"/>
