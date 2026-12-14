@@ -15,6 +15,32 @@
                 OnPropertyChanged(nameof(Top));
             }
         }
+        private int? pageSize;
+        public int? PageSize
+        {
+            get
+            {
+                return pageSize;
+            }
+            set
+            {
+                pageSize = value;
+                OnPropertyChanged(nameof(PageSize));
+            }
+        }
+        private int? pageNumber;
+        public int? PageNumber
+        {
+            get
+            {
+                return pageNumber;
+            }
+            set
+            {
+                pageNumber = value;
+                OnPropertyChanged(nameof(PageNumber));
+            }
+        }
         private string inputLen;
         public string InputLen
         {
@@ -106,7 +132,7 @@
                 OnPropertyChanged(nameof(IsComplete));
             }
         }
- 
+
         private int? countTerminalFrom;
         public int? CountTerminalFrom
         {

@@ -47,6 +47,8 @@ namespace BioAlgorithmViewModel.HittingSet
             this.hittingSetService = hittingSetService;
             HittingSetFilter = new HittingSetFilterViewModel();
             HittingSetFilter.Top = 1000;
+            HittingSetFilter.PageSize = 1000;
+            HittingSetFilter.PageNumber = 1;
         }
         //----------------------------------------------------------------------------------------------------------------------
         private ICommand toFilterCommand;

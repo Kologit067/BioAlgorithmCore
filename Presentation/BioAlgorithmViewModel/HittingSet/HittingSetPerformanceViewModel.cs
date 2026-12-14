@@ -101,7 +101,8 @@ namespace BioAlgorithmViewModel.HittingSet
             HittingSetPerfomanceFilter = new HittingSetFilterViewModel();
             Messenger.Default.Register<AlgorithmToFilterMessage>(this, OnAlgorithmToFilterMessageReceived, typeof(AlgorithmToFilterMessage));
             Messenger.Default.Register<AlgorithmGroupToFilterMessage>(this, OnAlgorithmGroupToFilterMessageReceived, typeof(AlgorithmGroupToFilterMessage));
-            HittingSetPerfomanceFilter.Top = 1000;
+            HittingSetPerfomanceFilter.PageSize = 1000;
+            HittingSetPerfomanceFilter.PageNumber = 1;
         }
         //----------------------------------------------------------------------------------------------------------------------
         public HittingSetPerformanceViewModel(IHittingSetService hittingSetService, AlgorithmGroupOpenWindowMessage message)
@@ -114,7 +115,8 @@ namespace BioAlgorithmViewModel.HittingSet
             hittingSetPerfomanceFilter.NumberOfSet = message.NumberOfSet;
             hittingSetPerfomanceFilter.Step = message.Step;
             hittingSetPerfomanceFilter.MaxCount = message.MaxCount;
-            hittingSetPerfomanceFilter.Top = 1000;
+            hittingSetPerfomanceFilter.PageSize = 1000;
+            hittingSetPerfomanceFilter.PageNumber = 1;
         }
         private bool refreshHittingSetAlgorithmGroupEnable = true;
         //----------------------------------------------------------------------------------------------------------------------

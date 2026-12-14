@@ -12,6 +12,8 @@ namespace BioAlgorithmViewModel.Mappings
                 : new HittingSetPerfomanceFilter()
                 {
                     Top = input.Top,
+                    PageSize = input.PageSize,
+                    PageNumber = input.PageNumber,
                     Algorithm = input.Algorithm,
                     NumberOfSet = input.NumberOfSet,
                     Dimension = input.Dimension,
@@ -43,6 +45,8 @@ namespace BioAlgorithmViewModel.Mappings
                 : new HittingSetFilterViewModel()
                 {
                     Top = input.Top,
+                    PageSize = input.PageSize,
+                    PageNumber = input.PageNumber,
                     Algorithm = input.Algorithm,
                     NumberOfSet = input.NumberOfSet,
                     Dimension = input.Dimension,

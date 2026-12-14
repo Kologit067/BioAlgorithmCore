@@ -22,7 +22,7 @@
             <Setter Property="Control.VerticalAlignment" Value="Center" />
         </Style>
     </UserControl.Resources>
-    <Grid x:Name="InputDataGrid" Margin="0,0,-154,0">
+    <Grid x:Name="InputDataGrid">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition/>
@@ -55,10 +55,11 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <Label Grid.Row="0" Grid.Column="2" Content="Top" Margin="2"/>
-                <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding HittingSetFilter.Top}"
-                         Width="70"/>
-                <StackPanel Grid.Column="4" Grid.ColumnSpan="6" Orientation="Horizontal">
+                <Label Grid.Row="0" Grid.Column="2" Content="Page Size" Margin="2"/>
+                <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding HittingSetFilter.PageSize}" />
+                <Label Grid.Row="0" Grid.Column="4" Content="Page Number" Margin="2"/>
+                <TextBox Grid.Row="0" Grid.Column="5" Text="{Binding HittingSetFilter.PageNumber}"/>
+                <StackPanel Grid.Column="6" Grid.ColumnSpan="4" Orientation="Horizontal">
                     <Button Style="{StaticResource imageButtonStyle}"  ToolTip="Reload" Command="{Binding RefreshHittingSetInputListCommand}">
                         <Image Style="{StaticResource buttonImageStyle}" Source="/Pictures/reload.png" ToolTip="Reload"/>
                     </Button>
@@ -124,7 +125,7 @@
                 </StackPanel>
             </Grid>
             <DataGrid Grid.Row="1" ItemsSource="{Binding InputDataList}"
-                           SelectedItem="{Binding SelectedInputItem}">
+                           SelectedItem="{Binding SelectedInputItem}" Margin="5">
                 <DataGrid.Resources>
                     <Style TargetType="{x:Type DataGridCellsPresenter}">
                         <Setter Property="VerticalAlignment" Value="Center"/>
