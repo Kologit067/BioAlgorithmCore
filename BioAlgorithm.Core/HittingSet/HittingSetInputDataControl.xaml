@@ -22,7 +22,7 @@
             <Setter Property="Control.VerticalAlignment" Value="Center" />
         </Style>
     </UserControl.Resources>
-    <Grid x:Name="InputDataGrid" Margin="0,0,-154,0">
+    <Grid x:Name="InputDataGrid">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition/>
@@ -125,7 +125,7 @@
                 </StackPanel>
             </Grid>
             <DataGrid Grid.Row="1" ItemsSource="{Binding InputDataList}"
-                           SelectedItem="{Binding SelectedInputItem}">
+                           SelectedItem="{Binding SelectedInputItem}" Margin="5">
                 <DataGrid.Resources>
                     <Style TargetType="{x:Type DataGridCellsPresenter}">
                         <Setter Property="VerticalAlignment" Value="Center"/>
