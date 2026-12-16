@@ -449,28 +449,36 @@ FETCH NEXT @PageSize ROWS ONLY";
                 whereList.Add("[Isomorphic] <> '0' AND [Isomorphic] <> [InputData]");
             }
 
-            if (hittingSetPerfomanceFilter.TaskTypeFilter != 0)
+            if (hittingSetPerfomanceFilter.ApplyTaskTypeFilter)
             {
-                string[] taskTypeFilterTypeArr = hittingSetPerfomanceFilter.TaskTypeFilterType.Split('/');
-                string whereTaskType = null;
-                if (taskTypeFilterTypeArr[0] == "Or")
+                string whereTaskType;
+                if (hittingSetPerfomanceFilter.TaskTypeFilter == 0)
                 {
-                    whereTaskType = $"(([TypeTask] & {hittingSetPerfomanceFilter.TaskTypeFilter}) != 0)";
+                    whereTaskType = "([TypeTask] = 0)";
                 }
-                if (taskTypeFilterTypeArr[0] == "And")
+                else
                 {
-                    whereTaskType = $"(([TypeTask] & {hittingSetPerfomanceFilter.TaskTypeFilter}) = {hittingSetPerfomanceFilter.TaskTypeFilter})";
-                }
-                if (taskTypeFilterTypeArr[0] == "Exact =")
-                {
-                    whereTaskType = $"([TypeTask] = {hittingSetPerfomanceFilter.TaskTypeFilter})";
-                }
-                if (!string.IsNullOrEmpty(whereTaskType))
-                {
+                    string[] taskTypeFilterTypeArr = hittingSetPerfomanceFilter.TaskTypeFilterType.Split('/');
+                    whereTaskType = null;
+                    if (taskTypeFilterTypeArr[0] == "Or")
+                    {
+                        whereTaskType = $"(([TypeTask] & {hittingSetPerfomanceFilter.TaskTypeFilter}) != 0)";
+                    }
+                    if (taskTypeFilterTypeArr[0] == "And")
+                    {
+                        whereTaskType = $"(([TypeTask] & {hittingSetPerfomanceFilter.TaskTypeFilter}) = {hittingSetPerfomanceFilter.TaskTypeFilter})";
+                    }
+                    if (taskTypeFilterTypeArr[0] == "Exact =")
+                    {
+                        whereTaskType = $"([TypeTask] = {hittingSetPerfomanceFilter.TaskTypeFilter})";
+                    }
                     if (taskTypeFilterTypeArr.Length > 1)
+                    {
                         whereTaskType = $"NOT {whereTaskType}";
-                    whereList.Add(whereTaskType);
+                    }
                 }
+
+                whereList.Add(whereTaskType);
             }
 
             if (hittingSetPerfomanceFilter.GreedyComparisonFilter != 0)
@@ -557,28 +565,36 @@ FROM [dbo].[HittingSetInput] AS ri
                 whereList.Add($"[InputLenSort] = '{hittingSetPerfomanceFilter.InputLenSort}'");
             }
 
-            if (hittingSetPerfomanceFilter.TaskTypeFilter != 0)
+            if (hittingSetPerfomanceFilter.ApplyTaskTypeFilter)
             {
-                string[] taskTypeFilterTypeArr = hittingSetPerfomanceFilter.TaskTypeFilterType.Split('/');
-                string whereTaskType = null;
-                if (taskTypeFilterTypeArr[0] == "Or")
+                string whereTaskType;
+                if (hittingSetPerfomanceFilter.TaskTypeFilter == 0)
                 {
-                    whereTaskType = $"(([TypeTask] & {hittingSetPerfomanceFilter.TaskTypeFilter}) != 0)";
+                    whereTaskType = "([TypeTask] = 0)";
                 }
-                if (taskTypeFilterTypeArr[0] == "And")
+                else
                 {
-                    whereTaskType = $"(([TypeTask] & {hittingSetPerfomanceFilter.TaskTypeFilter}) = {hittingSetPerfomanceFilter.TaskTypeFilter})";
-                }
-                if (taskTypeFilterTypeArr[0] == "Exact =")
-                {
-                    whereTaskType = $"([TypeTask] = {hittingSetPerfomanceFilter.TaskTypeFilter})";
-                }
-                if (!string.IsNullOrEmpty(whereTaskType))
-                {
+                    string[] taskTypeFilterTypeArr = hittingSetPerfomanceFilter.TaskTypeFilterType.Split('/');
+                    whereTaskType = null;
+                    if (taskTypeFilterTypeArr[0] == "Or")
+                    {
+                        whereTaskType = $"(([TypeTask] & {hittingSetPerfomanceFilter.TaskTypeFilter}) != 0)";
+                    }
+                    if (taskTypeFilterTypeArr[0] == "And")
+                    {
+                        whereTaskType = $"(([TypeTask] & {hittingSetPerfomanceFilter.TaskTypeFilter}) = {hittingSetPerfomanceFilter.TaskTypeFilter})";
+                    }
+                    if (taskTypeFilterTypeArr[0] == "Exact =")
+                    {
+                        whereTaskType = $"([TypeTask] = {hittingSetPerfomanceFilter.TaskTypeFilter})";
+                    }
                     if (taskTypeFilterTypeArr.Length > 1)
+                    {
                         whereTaskType = $"NOT {whereTaskType}";
-                    whereList.Add(whereTaskType);
+                    }
                 }
+
+                whereList.Add(whereTaskType);
             }
 
             if (hittingSetPerfomanceFilter.GreedyComparisonFilter != 0)
@@ -692,7 +708,7 @@ FETCH NEXT @PageSize ROWS ONLY";
                         PageNumber = hittingSetPerfomanceFilter.PageNumber ?? 1,
                         PageSize = hittingSetPerfomanceFilter.PageSize ?? 1000
                     },
-                    commandTimeout: 600)).ToList();
+                    commandTimeout: 900)).ToList();
             }
             return HittingSetInputs;
         }

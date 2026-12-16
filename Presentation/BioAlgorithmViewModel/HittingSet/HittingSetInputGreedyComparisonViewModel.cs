@@ -176,6 +176,20 @@ namespace BioAlgorithmViewModel.HittingSet
         }
 
         //----------------------------------------------------------------------------------------------------------------------
+        private bool showAllTaskTypes;
+        public bool ShowAllTaskTypes
+        {
+            get
+            {
+                return showAllTaskTypes;
+            }
+            set
+            {
+                showAllTaskTypes = value;
+                OnPropertyChanged(nameof(ShowAllTaskTypes));
+            }
+        }
+        //----------------------------------------------------------------------------------------------------------------------
         private bool greedySimpleFilter;
         public bool GreedySimpleFilter
         {
@@ -272,6 +286,7 @@ namespace BioAlgorithmViewModel.HittingSet
             HittingSetPerfomanceFilter? hittingSetPerfomanceFilter = HittingSetFilter.Map();
             List<InputDataGreedyComparison> items = await hittingSetService.GetInputDataGreedyComparisonsAsync(hittingSetPerfomanceFilter,
                 TaskTypeFilter1, TaskTypeFilter2, TaskTypeFilter4, TaskTypeFilter8, TaskTypeFilter16, TaskTypeFilter32,
+                ShowAllTaskTypes,
                 GreedyImproveRDFilter, GreedyImproveFilter, GreedyRelationFilter, GreedySimpleFilter,
                 SelectedInputDataSort);
             foreach (InputDataGreedyComparison item in items)

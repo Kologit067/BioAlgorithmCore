@@ -180,11 +180,11 @@ namespace BioAlgorithm.Services.HittingSet
                 {
                     HittingSetInputDao itemOut = items[i];
                     MultiGraph graph = new MultiGraph(itemOut.InputData);
-//                    BipartiteGraph bipartiteGraph1 = new BipartiteGraph(itemOut.InputData);
+                    //                    BipartiteGraph bipartiteGraph1 = new BipartiteGraph(itemOut.InputData);
                     int taskType = graph.DefineType();
                     items[i].TypeTask = taskType;
                     error = await hittingSetRepository.UpdateTypeTaskAsync(items[i].HittingSetInputId, items[i].TypeTask);
-                     if (!string.IsNullOrEmpty(error))
+                    if (!string.IsNullOrEmpty(error))
                     {
                         return error;
                     }
@@ -271,6 +271,7 @@ namespace BioAlgorithm.Services.HittingSet
         //----------------------------------------------------------------------------------------------------------------------
         public async Task<List<InputDataGreedyComparison>> GetInputDataGreedyComparisonsAsync(HittingSetPerfomanceFilter? hittingSetPerfomanceFilter,
             bool taskTypeFilter1, bool taskTypeFilter2, bool taskTypeFilter4, bool taskTypeFilter8, bool taskTypeFilter16, bool taskTypeFilter32,
+            bool showAllTaskTypes,
             bool greedyImproveRDFilter, bool greedyImproveFilter, bool greedyRelationFilter, bool greedySimpleFilter,
             string order)
         {
@@ -301,6 +302,7 @@ namespace BioAlgorithm.Services.HittingSet
             if (hittingSetPerfomanceFilter != null)
             {
                 hittingSetPerfomanceFilter.TaskTypeFilter = taskTypeFilter;
+                hittingSetPerfomanceFilter.ApplyTaskTypeFilter = !showAllTaskTypes;
                 hittingSetPerfomanceFilter.GreedyComparisonFilter = greedyComparisonFilter;
             }
 
@@ -330,6 +332,7 @@ namespace BioAlgorithm.Services.HittingSet
         //----------------------------------------------------------------------------------------------------------------------
         public async Task<List<HittingSetInputDao>> GetHittingSetInputsAsync(HittingSetPerfomanceFilter? hittingSetPerfomanceFilter,
             bool TaskTypeFilter1, bool TaskTypeFilter2, bool TaskTypeFilter4, bool TaskTypeFilter8, bool TaskTypeFilter16, bool TaskTypeFilter32,
+            bool showAllTaskTypes,
             bool greedyImproveRDFilter, bool greedyImproveFilter, bool GreedyRelationFilter, bool GreedySimpleFilter,
             bool isomorphicFilter,
             string SelectedInputDataSort)
@@ -358,10 +361,11 @@ namespace BioAlgorithm.Services.HittingSet
             if (GreedySimpleFilter)
                 greedyComparisonFilter = greedyComparisonFilter | 8;
 
-            
+
             if (hittingSetPerfomanceFilter != null)
             {
                 hittingSetPerfomanceFilter.TaskTypeFilter = taskTypeFilter;
+                hittingSetPerfomanceFilter.ApplyTaskTypeFilter = !showAllTaskTypes;
                 hittingSetPerfomanceFilter.GreedyComparisonFilter = greedyComparisonFilter;
                 hittingSetPerfomanceFilter.IsomorphicFilter = isomorphicFilter;
             }
@@ -369,7 +373,7 @@ namespace BioAlgorithm.Services.HittingSet
             return items;
         }
         //----------------------------------------------------------------------------------------------------------------------
-        public async Task ExecuteAlgorithmAsync(List<(string algorithm,string algorithmDetail)> algorithms, int dimension, int numberOfSet, bool isInputForce)
+        public async Task ExecuteAlgorithmAsync(List<(string algorithm, string algorithmDetail)> algorithms, int dimension, int numberOfSet, bool isInputForce)
         {
             int сardinality = dimension;
             int length = numberOfSet;
@@ -426,18 +430,18 @@ namespace BioAlgorithm.Services.HittingSet
                 }
             }
 
-            
+
         }
         //----------------------------------------------------------------------------------------------------------------------
         private List<IHittingSetAlgorithm> GetAlgorithm(List<(string algorithm, string algorithmDetail)> algorithms, int dimension)
         {
 #pragma warning disable CS8619 // Nullability of reference types in value doesn't match target type.
-            List<IHittingSetAlgorithm> hittingSetAlgorithm = algorithms.Where(a => a.algorithm != "AllGreedy").Select( a =>
+            List<IHittingSetAlgorithm> hittingSetAlgorithm = algorithms.Where(a => a.algorithm != "AllGreedy").Select(a =>
             {
                 IHittingSetAlgorithm? ac = a switch
                 {
                     { algorithm: "BruteForceHittingSetBinaryNumbers", algorithmDetail: _ } => new BruteForceHittingSetBinaryNumbers(),
-                    { algorithm: "BruteForceHittingSetBinaryNumbersVer2", algorithmDetail: _ } => new BruteForceHittingSetBinaryNumbersVer2() ,
+                    { algorithm: "BruteForceHittingSetBinaryNumbersVer2", algorithmDetail: _ } => new BruteForceHittingSetBinaryNumbersVer2(),
                     { algorithm: "BruteForceHittingSetAsTree", algorithmDetail: _ } => new BruteForceHittingSetAsTree(dimension),
                     { algorithm: "BruteForceHittingSetAsTreeDirect", algorithmDetail: _ } => new BruteForceHittingSetAsTreeDirect(dimension),
                     { algorithm: "HittingSetBranchAndBound", algorithmDetail: _ } => new HittingSetBranchAndBound(dimension),

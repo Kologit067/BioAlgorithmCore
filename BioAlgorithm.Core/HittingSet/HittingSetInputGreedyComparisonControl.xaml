@@ -83,13 +83,14 @@
                 <TextBox Grid.Row="1" Grid.Column="5" Text="{Binding HittingSetFilter.MaxCount}"
                          Width="100"/>
                 <StackPanel Grid.Row="1" Grid.Column="6" Grid.ColumnSpan="4" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
-                    <Label Content="Input ask Type"  Width="150"/>
+                    <Label Content="Input Task Type"  Width="150"/>
                     <CheckBox Content="1" ToolTip="with element with only 1 set" IsChecked="{Binding TaskTypeFilter1}"   Style="{StaticResource cbTaskType}"/>
                     <CheckBox Content="2" ToolTip="elemуnt with element.set.count >= sets.count-1" IsChecked="{Binding TaskTypeFilter2}"   Style="{StaticResource cbTaskType}"/>
                     <CheckBox Content="4" ToolTip="set with only 1 element" IsChecked="{Binding TaskTypeFilter4}"   Style="{StaticResource cbTaskType}"/>
                     <CheckBox Content="8" ToolTip="there is set that contans all elements" IsChecked="{Binding TaskTypeFilter8}"   Style="{StaticResource cbTaskType}"/>
                     <CheckBox Content="16" ToolTip="other division on 2 separate part of sets" IsChecked="{Binding TaskTypeFilter16}"   Style="{StaticResource cbTaskType}"/>
                     <CheckBox Content="32" ToolTip="if set of sets that contain element e1 is subset of set of sets that contain element el2" IsChecked="{Binding TaskTypeFilter32}"  Style="{StaticResource cbTaskType}"/>
+                    <CheckBox Content="Show All" ToolTip="Show input data with every task type" IsChecked="{Binding ShowAllTaskTypes}" Width="80"  Style="{StaticResource cbTaskType}"/>
                     <ComboBox Name="cbTaskTypeFilter"  ItemsSource="{Binding TaskTypeFilterTypeSource}"
                     SelectedItem="{Binding HittingSetFilter.TaskTypeFilterType}" IsEditable="true" IsReadOnly="true"/>
                 </StackPanel>

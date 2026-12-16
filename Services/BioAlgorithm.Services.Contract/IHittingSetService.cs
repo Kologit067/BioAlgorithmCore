@@ -13,6 +13,7 @@ namespace BioAlgorithm.Services.Contract
         Task<List<HittingSetPerfomance>> GetHittingSetPerformanceListAsync(HittingSetPerfomanceFilter hittingSetPerfomanceFilter, string order);
         Task<List<InputDataGreedyComparison>> GetInputDataGreedyComparisonsAsync(HittingSetPerfomanceFilter? hittingSetPerfomanceFilter,
             bool taskTypeFilter1, bool taskTypeFilter2, bool taskTypeFilter4, bool taskTypeFilter8, bool taskTypeFilter16, bool taskTypeFilter32,
+            bool showAllTaskTypes,
             bool greedyImproveRDFilter, bool greedyImproveFilter, bool greedyRelationFilter, bool greedySimpleFilter,
             string order);
         Task<List<HittingSetPerfomanceCompare>> GetHittingSetPerformanceCompareListAsync(HittingSetPerfomanceCompareFilter hittingSetPerfomanceCompareFilter);
@@ -27,9 +28,10 @@ namespace BioAlgorithm.Services.Contract
             int dimension, int numberOfSet, long maxCount, bool isInputForce);
         Task<List<HittingSetInputDao>> GetHittingSetInputsAsync(HittingSetPerfomanceFilter? hittingSetPerfomanceFilter,
             bool TaskTypeFilter1, bool TaskTypeFilter2, bool TaskTypeFilter4, bool TaskTypeFilter8, bool TaskTypeFilter16, bool TaskTypeFilter32,
+            bool showAllTaskTypes,
             bool greedyImproveRDFilter, bool greedyImproveFilter, bool GreedyRelationFilter, bool GreedySimpleFilter,
             bool isomorphicFilter,
             string SelectedInputDataSort);
         Task<string> ExecuteTaskAsync(KindOfInputTaskEnum kindOfInputTask, int? dimension, int? numberOfSet, long? maxCount);
- }
+    }
 }

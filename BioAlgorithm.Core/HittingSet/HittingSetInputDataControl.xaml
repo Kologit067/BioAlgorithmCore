@@ -113,6 +113,7 @@
                     <CheckBox Content="8" ToolTip="there is set that contans all elements" IsChecked="{Binding TaskTypeFilter8}"   Style="{StaticResource cbTaskType}"/>
                     <CheckBox Content="16" ToolTip="other division on 2 separate part of sets" IsChecked="{Binding TaskTypeFilter16}"   Style="{StaticResource cbTaskType}"/>
                     <CheckBox Content="32" ToolTip="if set of sets that contain element e1 is subset of set of sets that contain element el2" IsChecked="{Binding TaskTypeFilter32}"   Style="{StaticResource cbTaskType}"/>
+                    <CheckBox Content="Show All" ToolTip="Show input data with every task type" IsChecked="{Binding ShowAllTaskTypes}" Style="{StaticResource cbTaskType}" Width="80"/>
                 </StackPanel>
                 <StackPanel Grid.Row="2" Grid.Column="6" Grid.ColumnSpan="4" Orientation="Horizontal" VerticalAlignment="Center" Margin="5,0,0,0">
                     <Label Content="Differ From Optimap" Width="120"/>

@@ -22,6 +22,7 @@ namespace HittingSet.Data.Contract
         public int? CountTerminalTo { get; set; }
         public int? BestValue { get; set; }
         public int TaskTypeFilter { get; set; }
+        public bool ApplyTaskTypeFilter { get; set; }
         public string TaskTypeFilterType { get; set; }
         public int GreedyComparisonFilter { get; set; }
         public string GreedyComparisonFilterType { get; set; }

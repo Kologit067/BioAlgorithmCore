@@ -180,6 +180,20 @@ namespace BioAlgorithmViewModel.HittingSet
 
 
         //----------------------------------------------------------------------------------------------------------------------
+        private bool showAllTaskTypes;
+        public bool ShowAllTaskTypes
+        {
+            get
+            {
+                return showAllTaskTypes;
+            }
+            set
+            {
+                showAllTaskTypes = value;
+                OnPropertyChanged(nameof(ShowAllTaskTypes));
+            }
+        }
+        //----------------------------------------------------------------------------------------------------------------------
         private bool greedySimpleFilter;
         public bool GreedySimpleFilter
         {
@@ -291,6 +305,7 @@ namespace BioAlgorithmViewModel.HittingSet
             HittingSetPerfomanceFilter? hittingSetPerfomanceFilterDto = HittingSetFilter.Map();
             List<HittingSetInputDao> items = await hittingSetService.GetHittingSetInputsAsync(hittingSetPerfomanceFilterDto,
             TaskTypeFilter1, TaskTypeFilter2, TaskTypeFilter4, TaskTypeFilter8, TaskTypeFilter16, TaskTypeFilter32,
+            ShowAllTaskTypes,
             greedyImproveRDFilter, greedyImproveFilter, GreedyRelationFilter, GreedySimpleFilter, IsomorphicFilter, SelectedInputDataSort);
 
             foreach (HittingSetInputDao item in items)
@@ -468,7 +483,7 @@ namespace BioAlgorithmViewModel.HittingSet
                 KindOfInputTask = KindOfInputTaskEnum.Isomorphism,
                 Dimension = null,
                 NumberOfSet = null,
-                Step = null,
+                Step = null, 
                 MaxCount = null
             }, typeof(StartInputTaskMessage));
 
@@ -530,7 +545,7 @@ namespace BioAlgorithmViewModel.HittingSet
                 KindOfInputTask = KindOfInputTaskEnum.DefineTypeTask,
                 Dimension = null,
                 NumberOfSet = null,
-                Step = null, 
+                Step = null,
                 MaxCount = null
             }, typeof(StartInputTaskMessage));
 
