@@ -19,6 +19,21 @@ namespace BioAlgorithmViewModel.HittingSet
     public class HittingSetPerformanceAlgorithmWithGroupViewModel : ViewModelBase
     {
         private readonly IHittingSetService hittingSetService;
+
+        private int totalNumberRows;
+        public int TotalNumberRows
+        {
+            get
+            {
+                return totalNumberRows;
+            }
+            set
+            {
+                totalNumberRows = value;
+                OnPropertyChanged(nameof(TotalNumberRows));
+            }
+        }
+
         //----------------------------------------------------------------------------------------------------------------------
         private ObservableCollection<HittingSetPerfomanceAsGroup> hittingSetPerformanceAsGroupList;
         public ObservableCollection<HittingSetPerfomanceAsGroup> HittingSetPerformanceAsGroupList
@@ -195,11 +210,14 @@ namespace BioAlgorithmViewModel.HittingSet
             List<HittingSetPerfomance> rp = await hittingSetService.GetHittingSetPerformanceListAsync(
                 hittingSetPerfomanceFilterDto, order);
             List<HittingSetPerfomanceDto> items = rp.Map().ToList();
-            HittingSetPerformanceAsGroupList = items.GroupBy(GetGroupKey(SelectedGroupColumn).Compile()).Select(g => 
-            new HittingSetPerfomanceAsGroup() { 
-                ColumnGroupName = SelectedGroupColumn, 
-                ColumnGroupValue = g.Key, 
-                HittingSetPerfomanceList = g.ToList() }).ToObservable();
+            TotalNumberRows = items.Count;
+            HittingSetPerformanceAsGroupList = items.GroupBy(GetGroupKey(SelectedGroupColumn).Compile()).Select(g =>
+            new HittingSetPerfomanceAsGroup()
+            {
+                ColumnGroupName = SelectedGroupColumn,
+                ColumnGroupValue = g.Key,
+                HittingSetPerfomanceList = g.ToList()
+            }).ToObservable();
 
             ExecutionState = "Query completed.";
             refreshHittingSetAlgorithmGroupEnable = true;

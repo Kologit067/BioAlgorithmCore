@@ -91,3 +91,5 @@ ViewModel Hitting Set освобождены от прямых обращени�
 В форме входных данных Hitting Set пустой фильтр Task Type теперь выбирает только `TypeTask = 0`; для отключения фильтра добавлен флажок `Show All`.
 
 Исправлен SQL-путь формы входных данных: условие `TypeTask = 0` применяется в `GetHittingSetInputsAsync`, который выполняется Dapper-адаптером.
+
+В `HittingSetAlgorithmWithGroupControl` добавлена нижняя status panel: отображает состояние запроса и число полученных строк. Сборка `BioAlgorithmViewModel` успешна (0 ошибок, 225 существующих предупреждений).
