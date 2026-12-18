@@ -46,7 +46,7 @@
         <Setter Property="Margin" Value="1" />
         <Setter Property="AlternationCount" Value="2" />
         <Setter Property="RowBackground" Value="#DDEDFF" />
-        <Setter Property="AlternatingRowBackground" Value="#CCDFFF" />
+        <Setter Property="AlternatingRowBackground" Value="#D0DFFF" />
         <Setter Property="SelectionMode" Value="Single" />
         <Setter Property="SelectionUnit" Value="FullRow" />
         <Setter Property="CanUserAddRows" Value="False" />
