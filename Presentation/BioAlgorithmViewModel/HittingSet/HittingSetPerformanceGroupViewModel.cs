@@ -108,6 +108,7 @@ namespace BioAlgorithmViewModel.HittingSet
 
             HittingSetAlgorithmGroupByDimensions.Clear();
             List<HittingSetAlgorithmGroupDimension> algorithms = await hittingSetService.GetHittingSetAlgorithmGroupDimensionsAsync(AlgorithmGroupListSort);
+            TotalNumberRows = algorithms.Count;
             foreach (HittingSetAlgorithmGroupDimension a in algorithms)
                 HittingSetAlgorithmGroupByDimensions.Add(a);
             ExecutionState = "Query completed.";

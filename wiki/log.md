@@ -93,3 +93,7 @@ ViewModel Hitting Set освобождены от прямых обращени�
 Исправлен SQL-путь формы входных данных: условие `TypeTask = 0` применяется в `GetHittingSetInputsAsync`, который выполняется Dapper-адаптером.
 
 В `HittingSetAlgorithmWithGroupControl` добавлена нижняя status panel: отображает состояние запроса и число полученных строк. Сборка `BioAlgorithmViewModel` успешна (0 ошибок, 225 существующих предупреждений).
+
+В четырёх формах Hitting Set добавлен счётчик строк в status panel. Он скрыт до завершения загрузки и становится видимым только при `Query completed.`.
+
+В формах с paging `TotalNumberRows` теперь отражает число строк, удовлетворяющих фильтрам до применения paging; добавлен отдельный `NumberRowsOnPage` для числа строк текущей страницы.

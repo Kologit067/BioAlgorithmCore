@@ -2,6 +2,7 @@
 {
     public class InputDataGreedyComparison
     {
+        public int TotalNumberRows { get; set; }
         public long HittingSetInputId { get; set; }
         public int NumberOfSet { get; set; }
         public int Dimension { get; set; }

@@ -106,6 +106,7 @@ namespace BioAlgorithmViewModel.HittingSet
 
             HittingSetInputGroups.Clear();
             List<HittingSetInputGroup> algorithms = await hittingSetService.GetHittingSetInputGroupsAsync(HittingSetInputGroupSort);
+            TotalNumberRows = algorithms.Count;
             foreach (HittingSetInputGroup a in algorithms)
                 HittingSetInputGroups.Add(a);
             ExecutionState = "Query completed.";

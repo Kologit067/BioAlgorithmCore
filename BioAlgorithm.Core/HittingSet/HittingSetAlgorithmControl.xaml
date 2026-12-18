@@ -106,6 +106,20 @@
             </DataGrid>
             <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="4">
                 <TextBlock Text="{Binding ExecutionState}"/>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ExecutionState}" Value="Query completed.">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Label Content="Total number of rows" Margin="10,0,5,0"/>
+                    <TextBlock Text="{Binding TotalNumberRows}"/>
+                </StackPanel>
             </StackPanel>
         </Grid>
     </Grid>

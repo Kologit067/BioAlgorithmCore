@@ -13,6 +13,21 @@ namespace BioAlgorithmViewModel.HittingSet
     public class HittingSetPerformanceAlgorithmCompareViewModel : ViewModelBase
     {
         private readonly IHittingSetService hittingSetService;
+
+        private int totalNumberRows;
+        public int TotalNumberRows
+        {
+            get
+            {
+                return totalNumberRows;
+            }
+            set
+            {
+                totalNumberRows = value;
+                OnPropertyChanged(nameof(TotalNumberRows));
+            }
+        }
+
         //----------------------------------------------------------------------------------------------------------------------
         private ObservableCollection<HittingSetAlgorithWithDimension> algorithmWithDimensions;
         public ObservableCollection<HittingSetAlgorithWithDimension> AlgorithmWithDimensions
@@ -423,6 +438,7 @@ namespace BioAlgorithmViewModel.HittingSet
                 ElemenationCountCompare = SelectedElemenationCountCompare
             };
             List<HittingSetPerfomanceCompare> items = await hittingSetService.GetHittingSetPerformanceCompareListAsync(HittingSetPerfomanceCompareFilter);
+            TotalNumberRows = items.Count;
             HittingSetPerfomanceCompareList = items.ToObservable();
             ExecutionState = "Query completed.";
             refreshHittingSetCompareListEnable = true;

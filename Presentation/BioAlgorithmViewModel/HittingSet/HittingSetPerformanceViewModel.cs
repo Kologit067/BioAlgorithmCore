@@ -143,7 +143,8 @@ namespace BioAlgorithmViewModel.HittingSet
             List<HittingSetPerfomance> items = await hittingSetService.GetHittingSetPerformanceListAsync(hittingSetPerfomanceFilterDto, SelectedHittingSetPerformanceSort);
             foreach (HittingSetPerfomance item in items)
                 HittingSetPerformanceList.Add(item);
-            TotalNumberRows = items.Count;
+            TotalNumberRows = items.FirstOrDefault()?.TotalNumberRows ?? 0;
+            NumberRowsOnPage = items.Count;
 
             ExecutionState = "Query completed.";
             refreshHittingSetAlgorithmGroupEnable = true;

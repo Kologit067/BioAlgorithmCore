@@ -3,6 +3,7 @@ namespace HittingSet.Data.Contract
 {
     public class HittingSetPerfomance
     {
+        public int TotalNumberRows { get; set; }
         public long HittingSetPerfomanceId { get; set; }
         public string Algorithm { get; set; }
         public int NumberOfSet { get; set; }

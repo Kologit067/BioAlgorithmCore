@@ -291,7 +291,8 @@ namespace BioAlgorithmViewModel.HittingSet
                 SelectedInputDataSort);
             foreach (InputDataGreedyComparison item in items)
                 InputDataList.Add(item);
-            TotalNumberRows = items.Count;
+            TotalNumberRows = items.FirstOrDefault()?.TotalNumberRows ?? 0;
+            NumberRowsOnPage = items.Count;
 
             ExecutionState = "Query completed.";
             refreshHittingSetAlgorithmGroupEnable = true;
