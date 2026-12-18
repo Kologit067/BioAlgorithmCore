@@ -390,7 +390,7 @@ GROUP BY [Algorithm]";
             List<HittingSetPerfomance> hittingSetPerfomances = new List<HittingSetPerfomance>();
             using (IDbConnection db = new SqlConnection(_connectionString))
             {
-                string query = $@"SELECT [HittingSetPerfomanceId]
+                string query = $@"SELECT COUNT(*) OVER() AS TotalNumberRows, [HittingSetPerfomanceId]
       ,[NumberOfSet],[Dimension],[Step],MaxCount,[InputLen],[InputLenSort]
       ,[InputLenAvg],[InputData],[InputDataShort],[Algorithm],[NumberOfIteration]
 	  ,[Duration],[DurationMilliSeconds],[DateComplete],[IsComplete]
@@ -512,7 +512,7 @@ FETCH NEXT @PageSize ROWS ONLY";
             List<HittingSetInputDao> HittingSetInputs = new List<HittingSetInputDao>();
             using (IDbConnection db = new SqlConnection(_connectionString))
             {
-                string query = $@"SELECT HittingSetInputId, [NumberOfSet],[Dimension],[Step],MaxCount,[InputLen],[InputLenSort]
+                string query = $@"SELECT COUNT(*) OVER() AS TotalNumberRows, HittingSetInputId, [NumberOfSet],[Dimension],[Step],MaxCount,[InputLen],[InputLenSort]
       ,[InputLenAvg],[InputData],[InputDataShort],Isomorphic,IsomorphicBipart, IsomorphismResult, IsomorphismBipartResult, TypeTask, GreedyComparison
 FROM [dbo].[HittingSetInput] AS ri
 {where}
@@ -645,7 +645,7 @@ FROM [dbo].[HittingSetInput] AS ri
             using (IDbConnection db = new SqlConnection(_connectionString))
             {
                 string query = $@"
-  SELECT ri.HittingSetInputId, 
+  SELECT COUNT(*) OVER() AS TotalNumberRows, ri.HittingSetInputId,
      r.[Algorithm], r.BestValue, 
 	 CASE
 		WHEN r.BestValue = rgs.BestValue AND r.BestValue = rgr.BestValue AND r.BestValue = rgi.BestValue AND  r.BestValue = rgd.BestValue

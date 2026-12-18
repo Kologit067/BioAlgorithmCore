@@ -10,17 +10,16 @@
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
                 <RowDefinition />
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <Label Style="{StaticResource labelHeaderStyle}">Hitting Set Algorithm List</Label>
-            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0">
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0">
                 <Button Style="{StaticResource imageButtonStyle}" Command="{Binding RefreshHittingSetAlgorithmListCommand}">
                     <Image Style="{StaticResource buttonImageStyle}" Source="/Pictures/reload.png" ToolTip="Reload"/>
                 </Button>
+                <Label Style="{StaticResource labelHeaderStyle}" Margin="50,1,1,1">Hitting Set Algorithm List</Label>
             </StackPanel>
-            <DataGrid Grid.Row="2" ItemsSource="{Binding HittingSetAlgorithmGroups}"
+            <DataGrid Grid.Row="1" ItemsSource="{Binding HittingSetAlgorithmGroups}"
                            SelectedItem="{Binding SelectedAlgorithm}">
                 <DataGrid.Columns>
                     <DataGridTemplateColumn>
@@ -105,10 +104,23 @@
                 </DataGrid.Columns>
 
             </DataGrid>
-            <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="4">
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="4">
                 <TextBlock Text="{Binding ExecutionState}"/>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ExecutionState}" Value="Query completed.">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Label Content="Total number of rows" Margin="10,0,5,0"/>
+                    <TextBlock Text="{Binding TotalNumberRows}"/>
+                </StackPanel>
             </StackPanel>
         </Grid>
-
     </Grid>
 </UserControl>

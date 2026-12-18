@@ -15,6 +15,21 @@ namespace BioAlgorithmViewModel.HittingSet
     public class HittingSetPerformanceAlgorithmViewModel : ViewModelBase, IInputAlgorithmViewModel
     {
         private readonly IHittingSetService hittingSetService;
+
+        private int totalNumberRows;
+        public int TotalNumberRows
+        {
+            get
+            {
+                return totalNumberRows;
+            }
+            set
+            {
+                totalNumberRows = value;
+                OnPropertyChanged(nameof(TotalNumberRows));
+            }
+        }
+
         //----------------------------------------------------------------------------------------------------------------------
         private ObservableCollection<HittingSetAlgorithmGroup> hittingSetAlgorithmGroups;
         public ObservableCollection<HittingSetAlgorithmGroup> HittingSetAlgorithmGroups
@@ -71,6 +86,7 @@ namespace BioAlgorithmViewModel.HittingSet
 
             HittingSetAlgorithmGroups.Clear();
             List<HittingSetAlgorithmGroup> algorithms = await hittingSetService.GetAlgorithmsAsync();
+            TotalNumberRows = algorithms.Count;
             foreach (HittingSetAlgorithmGroup a in algorithms)
                 HittingSetAlgorithmGroups.Add(a);
             ExecutionState = "Query completed.";
@@ -101,7 +117,7 @@ namespace BioAlgorithmViewModel.HittingSet
             {
                 HittingSetTabName = "HittingSetPerformance"
             }, typeof(HittingSetTabChangeMessage));
-            Messenger.Default.Send<AlgorithmToFilterMessage>(new AlgorithmToFilterMessage() { Algorithm = SelectedAlgorithm.Algorithm}, typeof(AlgorithmToFilterMessage));
+            Messenger.Default.Send<AlgorithmToFilterMessage>(new AlgorithmToFilterMessage() { Algorithm = SelectedAlgorithm.Algorithm }, typeof(AlgorithmToFilterMessage));
         }
         //----------------------------------------------------------------------------------------------------------------------
         private bool CanToFilterAction()

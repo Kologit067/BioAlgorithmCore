@@ -4,6 +4,7 @@ namespace BioAlgorithm.Data.Contract.HittingSet.Data.Contract
 {
     public class HittingSetInputDao
     {
+        public int TotalNumberRows { get; set; }
         public long HittingSetInputId { get; set; }
         public int NumberOfSet { get; set; }
         public int Dimension { get; set; }

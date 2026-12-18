@@ -28,6 +28,20 @@ namespace BioAlgorithmViewModel.HittingSet
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
+        private int numberRowsOnPage;
+        public int NumberRowsOnPage
+        {
+            get
+            {
+                return numberRowsOnPage;
+            }
+            set
+            {
+                numberRowsOnPage = value;
+                OnPropertyChanged(nameof(NumberRowsOnPage));
+            }
+        }
+        //----------------------------------------------------------------------------------------------------------------------
         private HittingSetFilterViewModel hittingSetDataFilter;
         public HittingSetFilterViewModel HittingSetFilter
         {
