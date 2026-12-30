@@ -82,3 +82,6 @@
 - Place `using` directives at the top of the file outside the namespace, sorted alphabetically with `System.*` namespaces first.
 - Keep methods concise and focused on a single responsibility.
 
+
+### Tests
+- Divide each test into three sections marked with `// arrange.`, `// act.`, and `// assert.` comments.

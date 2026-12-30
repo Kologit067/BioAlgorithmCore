@@ -1,4 +1,4 @@
-﻿using System.Threading.Tasks;
+using System.Threading.Tasks;
 using BioAlgorithm.Data.Contract.Enums;
 using BioAlgorithm.Data.Contract.HittingSet.Data.Contract;
 using HittingSet.Data.Contract;
@@ -9,6 +9,7 @@ namespace BioAlgorithm.Services.Contract
     {
         Task<List<HittingSetAlgorithmGroup>> GetAlgorithmsAsync();
         Task<IEnumerable<HittingSetAlgorithWithDimension>> GetHittingSetAlgorithmWithDimensionsAsync();
+        void InvalidateHittingSetAlgorithmDimensionsCache();
         Task<List<HittingSetAlgorithmGroupDimension>> GetHittingSetAlgorithmGroupDimensionsAsync(string order);
         Task<List<HittingSetInputGroup>> GetHittingSetInputGroupsAsync(string order);
         Task<List<HittingSetPerfomance>> GetHittingSetPerformanceListAsync(HittingSetPerfomanceFilter hittingSetPerfomanceFilter, string order);
