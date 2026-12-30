@@ -1,4 +1,4 @@
-﻿using AlgorithmHittingSet;
+using AlgorithmHittingSet;
 using AlgorithmHittingSet.BinaryTreeEnumeration;
 using AlgorithmHittingSet.BranchAndBound;
 using AlgorithmHittingSet.Greedy;
@@ -23,6 +23,10 @@ namespace BioAlgorithm.Services.HittingSet
     public class HittingSetService : IHittingSetService
     {
         private readonly IHittingSetRepository hittingSetRepository;
+        private readonly object _algorithmDimensionsCacheLock = new();
+        private Task<HittingSetAlgorithWithDimension[]>? _algorithmDimensionsTask;
+        private DateTime _algorithmDimensionsCacheExpiresAt;
+        private static readonly TimeSpan AlgorithmDimensionsCacheLifetime = TimeSpan.FromMinutes(5);
         //----------------------------------------------------------------------------------------------------------------------
         public HittingSetService(IHittingSetRepository hittingSetRepository)
         {
@@ -201,6 +205,7 @@ namespace BioAlgorithm.Services.HittingSet
         //----------------------------------------------------------------------------------------------------------------------
         public async Task<string> DefineGreedyComparisonAsync(string algorithmName, int dimension, int numberOfSet, long maxCount)
         {
+            InvalidateHittingSetAlgorithmDimensionsCache();
             string error = string.Empty;
             try
             {
@@ -246,12 +251,69 @@ namespace BioAlgorithm.Services.HittingSet
             {
                 return e.Message;
             }
+            finally
+            {
+                InvalidateHittingSetAlgorithmDimensionsCache();
+            }
             return error;
         }
         //----------------------------------------------------------------------------------------------------------------------
         public async Task<List<HittingSetAlgorithmGroup>> GetAlgorithmsAsync()
         {
             return await hittingSetRepository.GetAlgorithmsAsync();
+        }
+        //----------------------------------------------------------------------------------------------------------------------
+        public async Task<IEnumerable<HittingSetAlgorithWithDimension>> GetHittingSetAlgorithmWithDimensionsAsync()
+        {
+            Task<HittingSetAlgorithWithDimension[]> task;
+            lock (_algorithmDimensionsCacheLock)
+            {
+                if (_algorithmDimensionsTask == null ||
+                    (_algorithmDimensionsTask.IsCompletedSuccessfully && DateTime.UtcNow >= _algorithmDimensionsCacheExpiresAt))
+                {
+                    _algorithmDimensionsTask = LoadAlgorithmDimensionsAsync();
+                    _algorithmDimensionsCacheExpiresAt = DateTime.UtcNow.Add(AlgorithmDimensionsCacheLifetime);
+                }
+                task = _algorithmDimensionsTask;
+            }
+
+            try
+            {
+                HittingSetAlgorithWithDimension[] items = await task.ConfigureAwait(false);
+                return items.Select(item => new HittingSetAlgorithWithDimension
+                {
+                    Algorithm = item.Algorithm,
+                    NumberOfSet = item.NumberOfSet,
+                    Dimension = item.Dimension,
+                    MaxCount = item.MaxCount,
+                    Step = item.Step
+                }).ToArray();
+            }
+            catch
+            {
+                lock (_algorithmDimensionsCacheLock)
+                {
+                    if (ReferenceEquals(_algorithmDimensionsTask, task))
+                    {
+                        _algorithmDimensionsTask = null;
+                    }
+                }
+                throw;
+            }
+        }
+
+        private async Task<HittingSetAlgorithWithDimension[]> LoadAlgorithmDimensionsAsync()
+        {
+            IEnumerable<HittingSetAlgorithWithDimension> items = await hittingSetRepository.GetHittingSetAlgorithmWithDimensionsAsync().ConfigureAwait(false);
+            return items.ToArray();
+        }
+
+        public void InvalidateHittingSetAlgorithmDimensionsCache()
+        {
+            lock (_algorithmDimensionsCacheLock)
+            {
+                _algorithmDimensionsTask = null;
+            }
         }
         //----------------------------------------------------------------------------------------------------------------------
         public async Task<List<HittingSetAlgorithmGroupDimension>> GetHittingSetAlgorithmGroupDimensionsAsync(string order)
@@ -316,17 +378,41 @@ namespace BioAlgorithm.Services.HittingSet
         //----------------------------------------------------------------------------------------------------------------------
         public async Task<string?> DeleteHittingSetAlgorithmAsync(HittingSetAlgorithmGroup algorithm)
         {
-            return await hittingSetRepository.DeleteHittingSetAlgorithmAsync(algorithm);
+            InvalidateHittingSetAlgorithmDimensionsCache();
+            try
+            {
+                return await hittingSetRepository.DeleteHittingSetAlgorithmAsync(algorithm);
+            }
+            finally
+            {
+                InvalidateHittingSetAlgorithmDimensionsCache();
+            }
         }
         //----------------------------------------------------------------------------------------------------------------------
         public async Task<string?> DeleteHittingSetAlgorithmGroupAsync(HittingSetAlgorithmGroupDimension algorithmGroup)
         {
-            return await hittingSetRepository.DeleteHittingSetAlgorithmGroupAsync(algorithmGroup);
+            InvalidateHittingSetAlgorithmDimensionsCache();
+            try
+            {
+                return await hittingSetRepository.DeleteHittingSetAlgorithmGroupAsync(algorithmGroup);
+            }
+            finally
+            {
+                InvalidateHittingSetAlgorithmDimensionsCache();
+            }
         }
         //----------------------------------------------------------------------------------------------------------------------
         public async Task<string?> DeleteHittingSetInputGroupAsync(HittingSetInputGroup inputGroup)
         {
-            return await hittingSetRepository.DeleteHittingSetInputGroupAsync(inputGroup);
+            InvalidateHittingSetAlgorithmDimensionsCache();
+            try
+            {
+                return await hittingSetRepository.DeleteHittingSetInputGroupAsync(inputGroup);
+            }
+            finally
+            {
+                InvalidateHittingSetAlgorithmDimensionsCache();
+            }
         }
 
         //----------------------------------------------------------------------------------------------------------------------
@@ -375,62 +461,76 @@ namespace BioAlgorithm.Services.HittingSet
         //----------------------------------------------------------------------------------------------------------------------
         public async Task ExecuteAlgorithmAsync(List<(string algorithm, string algorithmDetail)> algorithms, int dimension, int numberOfSet, bool isInputForce)
         {
-            int сardinality = dimension;
-            int length = numberOfSet;
-            List<IHittingSetAlgorithm> hittingSetAlgorithms = GetAlgorithm(algorithms, dimension);
-
-            if (isInputForce)
+            InvalidateHittingSetAlgorithmDimensionsCache();
+            try
             {
-                HittingSetAlgorithmRunner enumeration = new HittingSetAlgorithmRunner(hittingSetAlgorithms, hittingSetRepository, сardinality, length, 1000, 1, 1);
-                await enumeration.ExecuteAsync();
-            }
-            else
-            {
-                List<InputDataSlim> inputDataList = await hittingSetRepository.GetInputDataAsync(dimension, numberOfSet, 0);
-                if (inputDataList.Count > 0)
-                {
-                    HittingSetAlgorithmDbRunner enumeration = new HittingSetAlgorithmDbRunner(hittingSetAlgorithms, hittingSetRepository, inputDataList, сardinality, length, 0, 1000, 1, 1);
-                    await enumeration.ExecuteAsync();
+                int сardinality = dimension;
+                int length = numberOfSet;
+                List<IHittingSetAlgorithm> hittingSetAlgorithms = GetAlgorithm(algorithms, dimension);
 
-                }
-                else
+                if (isInputForce)
                 {
                     HittingSetAlgorithmRunner enumeration = new HittingSetAlgorithmRunner(hittingSetAlgorithms, hittingSetRepository, сardinality, length, 1000, 1, 1);
                     await enumeration.ExecuteAsync();
                 }
+                else
+                {
+                    List<InputDataSlim> inputDataList = await hittingSetRepository.GetInputDataAsync(dimension, numberOfSet, 0);
+                    if (inputDataList.Count > 0)
+                    {
+                        HittingSetAlgorithmDbRunner enumeration = new HittingSetAlgorithmDbRunner(hittingSetAlgorithms, hittingSetRepository, inputDataList, сardinality, length, 0, 1000, 1, 1);
+                        await enumeration.ExecuteAsync();
+
+                    }
+                    else
+                    {
+                        HittingSetAlgorithmRunner enumeration = new HittingSetAlgorithmRunner(hittingSetAlgorithms, hittingSetRepository, сardinality, length, 1000, 1, 1);
+                        await enumeration.ExecuteAsync();
+                    }
+                }
+            }
+            finally
+            {
+                InvalidateHittingSetAlgorithmDimensionsCache();
             }
         }
         //----------------------------------------------------------------------------------------------------------------------
         public async Task ExecuteAlgorithmStepAsync(List<(string algorithm, string algorithmDetail)> algorithms, string CalculationStep, string CombinationType,
             int dimension, int numberOfSet, long maxCount, bool isInputForce)
         {
-            int сardinality = dimension;
-            int length = numberOfSet;
-            List<IHittingSetAlgorithm> hittingSetAlgorithms = GetAlgorithm(algorithms, dimension);
+            InvalidateHittingSetAlgorithmDimensionsCache();
+            try
+            {
+                int сardinality = dimension;
+                int length = numberOfSet;
+                List<IHittingSetAlgorithm> hittingSetAlgorithms = GetAlgorithm(algorithms, dimension);
 
-            if (isInputForce)
-            {
-                HittingSetAlgorithmStepRunner enumerationStep = new HittingSetAlgorithmStepRunner(hittingSetAlgorithms, hittingSetRepository,
-                    CalculationStep, CombinationType, сardinality, length, maxCount, 1000, 1, 1);
-                await enumerationStep.ExecuteAsync();
-            }
-            else
-            {
-                List<InputDataSlim> inputDataList = await hittingSetRepository.GetInputDataAsync(dimension, numberOfSet, maxCount);
-                if (inputDataList.Count > 0)
-                {
-                    HittingSetAlgorithmDbRunner enumeration = new HittingSetAlgorithmDbRunner(hittingSetAlgorithms, hittingSetRepository, inputDataList, сardinality, length, maxCount, 1000, 1, 1);
-                    await enumeration.ExecuteAsync();
-                }
-                else
+                if (isInputForce)
                 {
                     HittingSetAlgorithmStepRunner enumerationStep = new HittingSetAlgorithmStepRunner(hittingSetAlgorithms, hittingSetRepository,
                         CalculationStep, CombinationType, сardinality, length, maxCount, 1000, 1, 1);
                     await enumerationStep.ExecuteAsync();
                 }
+                else
+                {
+                    List<InputDataSlim> inputDataList = await hittingSetRepository.GetInputDataAsync(dimension, numberOfSet, maxCount);
+                    if (inputDataList.Count > 0)
+                    {
+                        HittingSetAlgorithmDbRunner enumeration = new HittingSetAlgorithmDbRunner(hittingSetAlgorithms, hittingSetRepository, inputDataList, сardinality, length, maxCount, 1000, 1, 1);
+                        await enumeration.ExecuteAsync();
+                    }
+                    else
+                    {
+                        HittingSetAlgorithmStepRunner enumerationStep = new HittingSetAlgorithmStepRunner(hittingSetAlgorithms, hittingSetRepository,
+                            CalculationStep, CombinationType, сardinality, length, maxCount, 1000, 1, 1);
+                        await enumerationStep.ExecuteAsync();
+                    }
+                }
             }
-
-
+            finally
+            {
+                InvalidateHittingSetAlgorithmDimensionsCache();
+            }
         }
         //----------------------------------------------------------------------------------------------------------------------
         private List<IHittingSetAlgorithm> GetAlgorithm(List<(string algorithm, string algorithmDetail)> algorithms, int dimension)

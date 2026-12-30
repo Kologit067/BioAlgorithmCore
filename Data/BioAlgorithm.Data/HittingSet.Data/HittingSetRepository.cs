@@ -275,7 +275,7 @@ FROM CTE ";
         }
 
         //----------------------------------------------------------------------------------------------------------------------
-        public async Task<List<HittingSetAlgorithWithDimension>> GetHittingSetAlgorithmWithDimensionsAsync()
+        public async Task<IEnumerable<HittingSetAlgorithWithDimension>> GetHittingSetAlgorithmWithDimensionsAsync()
         {
             List<HittingSetAlgorithWithDimension> algorithmWithDimensions = new List<HittingSetAlgorithWithDimension>();
             using (IDbConnection db = new SqlConnection(_connectionString))

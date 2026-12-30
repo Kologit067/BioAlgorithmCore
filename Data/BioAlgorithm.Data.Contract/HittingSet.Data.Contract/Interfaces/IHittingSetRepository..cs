@@ -17,7 +17,7 @@ namespace BioAlgorithm.Data.Contract.HittingSet.Data.Contract.Interfaces
 
         Task<List<HittingSetAlgorithmGroup>> GetAlgorithmsAsync();
 
-        Task<List<HittingSetAlgorithWithDimension>> GetHittingSetAlgorithmWithDimensionsAsync();
+        Task<IEnumerable<HittingSetAlgorithWithDimension>> GetHittingSetAlgorithmWithDimensionsAsync();
 
         Task<List<HittingSetPerfomance>> GetHittingSetPerformanceListAsync(HittingSetPerfomanceFilter hittingSetPerfomanceFilter, string order);
 
