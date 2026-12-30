@@ -47,15 +47,15 @@
                 <ComboBox Grid.Column="1" Name="cbRPOrder"  ItemsSource="{Binding HittingSetPerformanceSortItems}"
                                   SelectedItem="{Binding SelectedHittingSetPerformanceSort}" IsEditable="true" IsReadOnly="true"/>
                 <Label Grid.Row="1" Grid.Column="0" Content="Algorithm" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding HittingSetPerfomanceFilter.Algorithm}"/>
+                <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding AlgorithmItems}" IsEditable="True" IsReadOnly="True" SelectedItem="{Binding HittingSetPerfomanceFilter.Algorithm}"/>
                 <Label Grid.Row="1" Grid.Column="2" Content="Dimension" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding HittingSetPerfomanceFilter.Dimension}"/>
+                <ComboBox Grid.Row="1" Grid.Column="3" ItemsSource="{Binding DimensionItems}" IsEditable="True" IsReadOnly="True" SelectedItem="{Binding HittingSetPerfomanceFilter.Dimension}"/>
                 <Label Grid.Row="1" Grid.Column="4" Content="NumberOfSet" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="5" Text="{Binding HittingSetPerfomanceFilter.NumberOfSet}"/>
+                <ComboBox Grid.Row="1" Grid.Column="5" ItemsSource="{Binding NumberOfSetItems}" IsEditable="True" IsReadOnly="True" SelectedItem="{Binding HittingSetPerfomanceFilter.NumberOfSet}"/>
                 <Label Grid.Row="1" Grid.Column="6" Content="MaxCount" Margin="2"/>
-                <TextBox Grid.Row="1" Grid.Column="7" Text="{Binding HittingSetPerfomanceFilter.MaxCount}"/>
+                <ComboBox Grid.Row="1" Grid.Column="7" ItemsSource="{Binding MaxCountItems}" IsEditable="True" IsReadOnly="True" SelectedItem="{Binding HittingSetPerfomanceFilter.MaxCount}"/>
                 <Label Grid.Row="2" Grid.Column="6" Content="Step" Margin="2"/>
-                <TextBox Grid.Row="2" Grid.Column="7" Text="{Binding HittingSetPerfomanceFilter.Step}"/>
+                <ComboBox Grid.Row="2" Grid.Column="7" ItemsSource="{Binding StepItems}" IsEditable="True" IsReadOnly="True" SelectedItem="{Binding HittingSetPerfomanceFilter.Step}"/>
                 <Label Grid.Row="2" Grid.Column="0" Content="InputLen" Margin="2"/>
                 <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding HittingSetPerfomanceFilter.InputLen}"/>
                 <Label Grid.Row="2" Grid.Column="2" Content="InputLenSort" Margin="2"/>
@@ -70,7 +70,7 @@
                 <TextBox Grid.Row="3" Grid.Column="5" Text="{Binding HittingSetPerfomanceFilter.DurationFrom}"/>
                 <Label Grid.Row="3" Grid.Column="6" Content="To" Margin="2"/>
                 <TextBox Grid.Row="3" Grid.Column="7" Text="{Binding HittingSetPerfomanceFilter.DurationTo}"/>
-                <Label Grid.Row="4" Grid.Column="0" Content="CountTermina lFrom" Margin="2"/>
+                <Label Grid.Row="4" Grid.Column="0" Content="CountTerminal From" Margin="2"/>
                 <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding HittingSetPerfomanceFilter.CountTerminalFrom}"/>
                 <Label Grid.Row="4" Grid.Column="2" Content="To" Margin="2"/>
                 <TextBox Grid.Row="4" Grid.Column="3" Text="{Binding HittingSetPerfomanceFilter.CountTerminalTo}"/>
