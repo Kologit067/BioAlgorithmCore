@@ -254,6 +254,11 @@ namespace BioAlgorithm.Services.HittingSet
             return await hittingSetRepository.GetAlgorithmsAsync();
         }
         //----------------------------------------------------------------------------------------------------------------------
+        public async Task<IEnumerable<HittingSetAlgorithWithDimension>> GetHittingSetAlgorithmWithDimensionsAsync()
+        {
+            return await hittingSetRepository.GetHittingSetAlgorithmWithDimensionsAsync();
+        }
+        //----------------------------------------------------------------------------------------------------------------------
         public async Task<List<HittingSetAlgorithmGroupDimension>> GetHittingSetAlgorithmGroupDimensionsAsync(string order)
         {
             return await hittingSetRepository.GetHittingSetAlgorithmGroupDimensionsAsync(order);

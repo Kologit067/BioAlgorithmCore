@@ -158,9 +158,9 @@ public sealed class HittingSetRepository : IHittingSetRepository
         return _queries.GetAlgorithmsAsync();
     }
 
-    public Task<List<HittingSetAlgorithWithDimension>> GetHittingSetAlgorithmWithDimensionsAsync()
+    public async Task<IEnumerable<HittingSetAlgorithWithDimension>> GetHittingSetAlgorithmWithDimensionsAsync()
     {
-        return _queries.GetHittingSetAlgorithmWithDimensionsAsync();
+        return await _queries.GetHittingSetAlgorithmWithDimensionsAsync();
     }
 
     public Task<List<HittingSetPerfomance>> GetHittingSetPerformanceListAsync(HittingSetPerfomanceFilter filter, string order)

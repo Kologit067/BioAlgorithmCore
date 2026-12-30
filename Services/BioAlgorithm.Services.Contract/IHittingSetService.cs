@@ -8,6 +8,7 @@ namespace BioAlgorithm.Services.Contract
     public interface IHittingSetService
     {
         Task<List<HittingSetAlgorithmGroup>> GetAlgorithmsAsync();
+        Task<IEnumerable<HittingSetAlgorithWithDimension>> GetHittingSetAlgorithmWithDimensionsAsync();
         Task<List<HittingSetAlgorithmGroupDimension>> GetHittingSetAlgorithmGroupDimensionsAsync(string order);
         Task<List<HittingSetInputGroup>> GetHittingSetInputGroupsAsync(string order);
         Task<List<HittingSetPerfomance>> GetHittingSetPerformanceListAsync(HittingSetPerfomanceFilter hittingSetPerfomanceFilter, string order);

@@ -327,16 +327,17 @@ namespace BioAlgorithmViewModel.HittingSet
             SelectedDurationCompare = "N/A";
             SelectedElemenationCountCompare = "N/A";
             refreshHittingSetCompareListEnable = false;
-            //task.ContinueWith(async antedecent =>
-            //{
-            //    List<HittingSetAlgorithWithDimension> listAlgorithms = await task;
-            //    AlgorithmWithDimensions = listAlgorithms.ToObservable();
-            //    IEnumerable<int> list = AlgorithmWithDimensions.GroupBy(a => a.NumberOfSet).OrderBy(n => n.Key).Select(n => n.Key);
-            //    NumberOfSetItems = list.ToObservable<int>();
-            //    if (NumberOfSetItems.Count > 0)
-            //        SelectedNumberOfSet = NumberOfSetItems[0];
-            //    refreshHittingSetCompareListEnable = true;
-            //});
+            var task =  hittingSetService.GetHittingSetAlgorithmWithDimensionsAsync();
+            task.ContinueWith(async antedecent =>
+            {
+                IEnumerable<HittingSetAlgorithWithDimension> listAlgorithms = await task;
+                AlgorithmWithDimensions = listAlgorithms.ToObservable();
+                IEnumerable<int> list = AlgorithmWithDimensions.GroupBy(a => a.NumberOfSet).OrderBy(n => n.Key).Select(n => n.Key);
+                NumberOfSetItems = list.ToObservable<int>();
+                if (NumberOfSetItems.Count > 0)
+                    SelectedNumberOfSet = NumberOfSetItems[0];
+                refreshHittingSetCompareListEnable = true;
+            });
 
         }
         //----------------------------------------------------------------------------------------------------------------------
